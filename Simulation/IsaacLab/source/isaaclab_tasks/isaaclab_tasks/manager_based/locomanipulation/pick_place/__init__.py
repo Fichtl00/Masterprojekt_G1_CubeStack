@@ -14,6 +14,7 @@ from . import (
     fixed_base_upper_body_ik_g1_env_cfg,
     fixed_base_upper_body_ik_g1_env_cfg_CubeStack,
     fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace,
+    fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace_v2,
     fixed_base_upper_body_ik_g1_env_cfg_CubeStack_ParallelGripper,
     fixed_base_upper_body_ik_g1_env_cfg_1_cube_stack,
     locomanipulation_g1_env_cfg,
@@ -52,6 +53,15 @@ gym.register(
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     kwargs={
         "env_cfg_entry_point": fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace.FixedBaseUpperBodyIKG1EnvCfg,
+    },
+    disable_env_checker=True,
+)
+
+gym.register(
+    id="Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    kwargs={
+        "env_cfg_entry_point": fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace_v2.FixedBaseUpperBodyIKG1EnvCfg,
     },
     disable_env_checker=True,
 )

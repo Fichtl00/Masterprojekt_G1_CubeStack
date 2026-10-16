@@ -6,8 +6,9 @@ Vision-Language-Action-Finetuning (UnifoLM-VLA) für Unitree G1 + Dex3-Hand auf 
 
 - **Aufgabe:** G1 + Dex3-Hand stapelt drei Würfel in fester Reihenfolge (rot → gelb → grün) auf einem Tisch.
 - **Datenaufnahme:** Teleoperation per CloudXR/OpenXR-Handtracking in Isaac Lab (Pink-IK-Steuerung).
-- **Training:** UnifoLM-VLA, VLM-Backbone eingefroren, nur Action-Head trainiert ("from scratch" auf `unitreerobotics/G1_Dex3_BlockStacking_Dataset`, kein vortrainierter G1-Checkpoint).
-- **Evaluation:** Open-Loop (MSE/MAE gegen Ground-Truth-Trajektorien) und Closed-Loop (Policy steuert die Simulation live über einen HTTP-Server).
+- **Training:** UnifoLM-VLA, VLM-Backbone eingefroren, nur Action-Head trainiert ("from scratch" auf `unitreerobotics/G1_Dex3_BlockStacking_Dataset`, kein vortrainierter G1-Checkpoint). Zusätzlich: GR00T N1.7 Finetuning, sowohl CubeStack-only als auch ein grosses Multitask-"Megamix"-Finetuning auf allen 13 öffentlichen `unitreerobotics/G1_Dex3_*`-Datensätzen (siehe [`Dokumentation/Training/groot_n17_megamix_finetuning.md`](Dokumentation/Training/groot_n17_megamix_finetuning.md)).
+- **Evaluation:** Open-Loop (MSE/MAE gegen Ground-Truth-Trajektorien) und Closed-Loop (Policy steuert die Simulation live über einen HTTP-Server bzw. ZMQ-Verbindung zum GR00T-Inferenz-Server).
+- **Modelle (Hugging Face):** 4 CubeStack-only GR00T-Checkpoints (synth abs/rel, Co-Training abs/rel) + 1 Megamix-Checkpoint, siehe Tabelle unten.
 
 ## Schnellstart
 
@@ -35,9 +36,23 @@ bash scripts/run_scripts/run_unifolm_vla_train_g1_dex3.sh
 | UnifoLM-VLA Finetuning von scratch (vollständige Vorgehensweise) | [`Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md`](Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md) |
 | UnifoLM-VLA lokaler Trainingsbefehl (Action-Head-Finetuning) | [`Dokumentation/Training/unifolm_vla_local_training.md`](Dokumentation/Training/unifolm_vla_local_training.md) |
 | GR00T vs. UnifoLM-VLA -- Architekturvergleich | [`Dokumentation/Training/groot_vs_unifolm_vla_vergleich.md`](Dokumentation/Training/groot_vs_unifolm_vla_vergleich.md) |
+| GR00T N1.7 Multitask-Finetuning (Megamix) + Closed-Loop-Stabilitäts-Untersuchung | [`Dokumentation/Training/groot_n17_megamix_finetuning.md`](Dokumentation/Training/groot_n17_megamix_finetuning.md) |
 | Eval-Videos/-Ergebnisse (Action-Head-only) | [`Dokumentation/Training/eval_videos_unifolm_vla_action_head_only/`](Dokumentation/Training/eval_videos_unifolm_vla_action_head_only/) |
 | Warum KISSKI HPC für das volle Finetuning | [`Dokumentation/Training/kisski_hpc_ausweichen.md`](Dokumentation/Training/kisski_hpc_ausweichen.md) |
 | Datensätze (Quellen + eigene Aufnahmen) | [`Data/README.md`](Data/README.md) |
+
+## GR00T-Modelle (Hugging Face)
+
+| Modell | Daten | Aktionsformat | Closed-Loop-Erfolg |
+|---|---|---|---|
+| [GR00T-N1.7-CubeStack-synth-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-abs) | 16 Synth-Episoden | absolut | 0/5 |
+| [GR00T-N1.7-CubeStack-synth-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-rel) | 16 Synth-Episoden | Arme relativ | 0/5 |
+| [GR00T-N1.7-CubeStack-cotrain-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-abs) | 16 Synth + 50 real | absolut | 0/5 |
+| [GR00T-N1.7-CubeStack-cotrain-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-rel) | 16 Synth + 50 real | Arme relativ | 0/5 |
+| [GR00T-N1.7-CubeStack-megamix](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-megamix) | 16 Synth + alle 13 `unitreerobotics/G1_Dex3_*`-Datensätze (3168 Episoden) | absolut | 0/5 (23 Configs getestet) |
+
+Alle Closed-Loop-Eval-Videos (volle 5 Episoden pro Konfiguration, alle Versuchsreihen):
+https://huggingface.co/datasets/Fichtl00/Masterprojekt_G1_CubeStack_Eval_Videos
 
 ## Struktur
 
