@@ -31,6 +31,7 @@ bash scripts/run_scripts/run_unifolm_vla_train_g1_dex3.sh
 
 | Thema | Datei |
 |---|---|
+| **Gesamt-Validierung (alle Modelle/Configs, beide Modellfamilien)** | [`Dokumentation/Training/gesamt_validierung.md`](Dokumentation/Training/gesamt_validierung.md) |
 | Teleop-Umgebung `1_cube_stack` (Portierung, Tuning, Aufnahme-Workflow) | [`Dokumentation/Simulation/1_cube_stack_teleop_env.md`](Dokumentation/Simulation/1_cube_stack_teleop_env.md) |
 | Cube-Stack-Eval-Umgebung (Beobachtungs-/Aktionsformat) | [`Dokumentation/Simulation/cube_stack_eval_env.md`](Dokumentation/Simulation/cube_stack_eval_env.md) |
 | UnifoLM-VLA Finetuning von scratch (vollständige Vorgehensweise) | [`Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md`](Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md) |
@@ -41,7 +42,7 @@ bash scripts/run_scripts/run_unifolm_vla_train_g1_dex3.sh
 | Warum KISSKI HPC für das volle Finetuning | [`Dokumentation/Training/kisski_hpc_ausweichen.md`](Dokumentation/Training/kisski_hpc_ausweichen.md) |
 | Datensätze (Quellen + eigene Aufnahmen) | [`Data/README.md`](Data/README.md) |
 
-## GR00T-Modelle (Hugging Face)
+## Modelle (Hugging Face)
 
 | Modell | Daten | Aktionsformat | Closed-Loop-Erfolg |
 |---|---|---|---|
@@ -50,6 +51,11 @@ bash scripts/run_scripts/run_unifolm_vla_train_g1_dex3.sh
 | [GR00T-N1.7-CubeStack-cotrain-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-abs) | 16 Synth + 50 real | absolut | 0/5 |
 | [GR00T-N1.7-CubeStack-cotrain-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-rel) | 16 Synth + 50 real | Arme relativ | 0/5 |
 | [GR00T-N1.7-CubeStack-megamix](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-megamix) | 16 Synth + alle 13 `unitreerobotics/G1_Dex3_*`-Datensätze (3168 Episoden) | absolut | 0/5 (23 Configs getestet) |
+| [Unifolm-VLA_real](https://huggingface.co/Fichtl00/Unifolm-VLA_real) | Nur real (`G1_Dex3_BlockStacking_Dataset`) | 28-dim Joint-Space | 0/5 (3 Iterationen) |
+| [Unifolm-VLA_mix](https://huggingface.co/Fichtl00/Unifolm-VLA_mix) | 75% real / 25% Synth-Mix, volles Finetuning | 28-dim Joint-Space | 0/5 (6 Checkpoints getestet) |
+
+Vollständige Auswertung aller ~46 Konfigurationen beider Modellfamilien:
+[`Dokumentation/Training/gesamt_validierung.md`](Dokumentation/Training/gesamt_validierung.md)
 
 Alle Closed-Loop-Eval-Videos (volle 5 Episoden pro Konfiguration, alle Versuchsreihen):
 https://huggingface.co/datasets/Fichtl00/Masterprojekt_G1_CubeStack_Eval_Videos

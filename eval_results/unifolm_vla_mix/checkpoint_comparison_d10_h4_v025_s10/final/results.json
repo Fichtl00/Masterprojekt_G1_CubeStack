@@ -1,0 +1,45 @@
+{
+  "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+  "num_episodes": 5,
+  "num_success": 0,
+  "success_rate": 0.0,
+  "action_horizon": 4,
+  "action_smoothing_alpha": 1.0,
+  "episodes": [
+    {
+      "episode": 1,
+      "success": false,
+      "num_steps": 500,
+      "duration_s": 70.8,
+      "success_step": -1
+    },
+    {
+      "episode": 2,
+      "success": false,
+      "num_steps": 500,
+      "duration_s": 70.26,
+      "success_step": -1
+    },
+    {
+      "episode": 3,
+      "success": false,
+      "num_steps": 500,
+      "duration_s": 68.02,
+      "success_step": -1
+    },
+    {
+      "episode": 4,
+      "success": false,
+      "num_steps": 500,
+      "duration_s": 69.22,
+      "success_step": -1
+    },
+    {
+      "episode": 5,
+      "success": false,
+      "num_steps": 500,
+      "duration_s": 68.45,
+      "success_step": -1
+    }
+  ]
+}
