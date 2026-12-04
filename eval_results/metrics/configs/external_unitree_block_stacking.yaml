@@ -1,0 +1,22 @@
+model_name: UnifoLM-Group2
+task_name: Isaac-Stack-RgyBlock-G129-Dex1-Joint
+control_hz: 20.0
+max_steps: 400
+episodes_per_scenario: 30
+record_steps: true
+sample_resources_every_n_steps: 1
+output_dir: outputs/external_unitree_block_stacking
+stack:
+  block_order: [red_block, yellow_block, green_block]
+  block_height_m: 0.05
+  xy_tolerance_m: 0.025
+  z_tolerance_m: 0.015
+  tilt_tolerance_deg: 12.0
+  max_linear_speed_mps: 0.025
+  max_angular_speed_radps: 0.35
+  hold_steps: 20
+  quaternion_order: wxyz
+  workspace_min_xyz: [-5.4, -5.05, 0.50]
+  workspace_max_xyz: [-2.9, -2.8, 2.00]
+  target_xy: [-4.19, -3.945]
+  target_xy_tolerance_m: 0.04

@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+WORKDIR /evaluation
+COPY . /evaluation
+RUN pip install --no-cache-dir '.[mlflow]'
+ENTRYPOINT ["python", "scripts/run_external_unitree_benchmark.py"]

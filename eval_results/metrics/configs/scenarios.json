@@ -1,0 +1,42 @@
+[
+  {
+    "name": "baseline",
+    "seed": 1000,
+    "parameters": {
+      "instruction": "stack the red, yellow, and green blocks",
+      "object_pose_noise_m": 0.0,
+      "camera_noise_std": 0.0,
+      "latency_injection_ms": 0.0
+    }
+  },
+  {
+    "name": "small_object_pose_shift",
+    "seed": 2000,
+    "parameters": {
+      "instruction": "stack the red, yellow, and green blocks",
+      "object_pose_noise_m": 0.02,
+      "camera_noise_std": 0.0,
+      "latency_injection_ms": 0.0
+    }
+  },
+  {
+    "name": "camera_noise",
+    "seed": 3000,
+    "parameters": {
+      "instruction": "stack the red, yellow, and green blocks",
+      "object_pose_noise_m": 0.0,
+      "camera_noise_std": 0.02,
+      "latency_injection_ms": 0.0
+    }
+  },
+  {
+    "name": "latency_50ms",
+    "seed": 4000,
+    "parameters": {
+      "instruction": "stack the red, yellow, and green blocks",
+      "object_pose_noise_m": 0.0,
+      "camera_noise_std": 0.0,
+      "latency_injection_ms": 50.0
+    }
+  }
+]
