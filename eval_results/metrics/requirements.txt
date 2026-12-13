@@ -1,0 +1,6 @@
+numpy>=1.24
+psutil>=5.9
+PyYAML>=6.0
+# Optional graphical experiment tracking: pip install mlflow>=3,<4
+# Optional GPU process/device monitoring:
+# nvidia-ml-py>=12.535

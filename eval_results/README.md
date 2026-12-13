@@ -21,6 +21,8 @@ für die vollständige Auswertung, Tabellen und Einordnung.
 - `groot_cubestack/validation_v4_grid_search/` -- Damping x Horizon x Velocity x Smoothing Gittersuche
 - `unifolm_vla_real_kisski_*/` -- UnifoLM-VLA Closed-Loop-Eval (Szenen-/Arm-Iterationen)
 
-## Gesamtergebnis
+## Metriken und Gesamtergebnis
 
-0/5 erfolgreiche Stapel-Episoden über alle ~27 getesteten Modelle/Konfigurationen hinweg.
+Die [Vergleichsmatrix](metrics/results/matrix.csv) enthält eine Zeile pro gespeicherter Ergebnisdatei.
+Der [Bericht](metrics/results/report.md) fasst Episoden und Erfolge nach Abzug identischer Dateien zusammen.
+Die [Anleitung](metrics/README.md) beschreibt Berechnung, Tests und Grenzen.

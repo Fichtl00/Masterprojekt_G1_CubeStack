@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "group2-vla-evaluation"
+version = "0.3.0"
+description = "Model-agnostic evaluation framework for Unitree G1 VLA experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "psutil>=5.9",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+gpu = ["nvidia-ml-py>=12.535"]
+test = ["pytest>=8.0"]
+mlflow = ["mlflow>=3.0,<4.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["group2_eval*"]
