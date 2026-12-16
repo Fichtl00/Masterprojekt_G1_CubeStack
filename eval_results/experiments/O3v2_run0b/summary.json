@@ -1,0 +1,831 @@
+{
+ "run": "O3v2_run0b",
+ "kind": "eval",
+ "n": 10,
+ "success": 0,
+ "phase_rates": {
+  "reach": 0.9,
+  "contact": 0.9,
+  "grip_closed": 0.0,
+  "lift": 0.2,
+  "place_2": 0.0,
+  "place_3": 0.0
+ },
+ "max_hold_s_median": 0.0,
+ "max_lift_m_median": 0.0,
+ "max_closure_median": [
+  0.226,
+  0.475
+ ],
+ "reset_max_dev_rad": [
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753,
+  0.0753
+ ],
+ "arm_jerk_rms_median": 3703.79150390625,
+ "executor": {
+  "env_fps": 50.0,
+  "policy_fps": 30.0,
+  "exec_horizon": 8,
+  "replan_every_env_steps": 13,
+  "temporal_ensemble_m": 0.01,
+  "ema_alpha": 1.0,
+  "hand_mode": "latest",
+  "hand_resample": "hold",
+  "hand_threshold": null
+ },
+ "episodes": [
+  {
+   "episode": 1,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 119.55,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.7964741587638855,
+   "arm_jerk_rms": 3132.55126953125,
+   "arm_target_jump_max": 0.22161096334457397,
+   "arm_target_jump_p99": 0.13801324188709244,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 28,
+   "phase_contact_step": 28,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 322,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.081,
+   "max_hold_s": 5.92,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 14.12,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0401,
+   "max_closure": [
+    0.226,
+    0.472
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 149.0,
+   "infer_ms_p95": 223.0,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     290,
+     "right",
+     "close",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 2,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 110.67,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.8725641369819641,
+   "arm_jerk_rms": 3841.373291015625,
+   "arm_target_jump_max": 0.25321948528289795,
+   "arm_target_jump_p99": 0.18667068243026724,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 115,
+   "phase_contact_step": 406,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.0,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0401,
+   "max_closure": [
+    0.226,
+    0.226
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.207
+   ],
+   "infer_ms_median": 149.8,
+   "infer_ms_p95": 189.7,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": []
+  },
+  {
+   "episode": 3,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 112.73,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.8472423553466797,
+   "arm_jerk_rms": 3594.56005859375,
+   "arm_target_jump_max": 0.22635090351104736,
+   "arm_target_jump_p99": 0.15956792354583735,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 47,
+   "phase_contact_step": 47,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.0,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0398,
+   "max_closure": [
+    0.226,
+    0.477
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 153.3,
+   "infer_ms_p95": 193.7,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     44,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     74,
+     "right",
+     "miss",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 4,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 112.63,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.9018110632896423,
+   "arm_jerk_rms": 3401.79345703125,
+   "arm_target_jump_max": 0.20564553141593933,
+   "arm_target_jump_p99": 0.10249045267701141,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 39,
+   "phase_contact_step": 39,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 71,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0669,
+   "max_hold_s": 1.28,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 1.8,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0444,
+   "max_closure": [
+    0.226,
+    0.475
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 152.7,
+   "infer_ms_p95": 197.3,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     29,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     135,
+     "right",
+     "miss",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 5,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 112.84,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.8851580619812012,
+   "arm_jerk_rms": 3754.312255859375,
+   "arm_target_jump_max": 0.2985211908817291,
+   "arm_target_jump_p99": 0.17882832288742065,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 39,
+   "phase_contact_step": 41,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.1,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0376,
+   "max_closure": [
+    0.226,
+    0.475
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 154.3,
+   "infer_ms_p95": 190.4,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     60,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     90,
+     "right",
+     "miss",
+     "cube_red"
+    ],
+    [
+     616,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     646,
+     "right",
+     "miss",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 6,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 114.05,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.9569063782691956,
+   "arm_jerk_rms": 3492.7998046875,
+   "arm_target_jump_max": 0.17086255550384521,
+   "arm_target_jump_p99": 0.12066585481166839,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 63,
+   "phase_contact_step": 100,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.0,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0457,
+   "max_closure": [
+    0.226,
+    0.226
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.207
+   ],
+   "infer_ms_median": 148.5,
+   "infer_ms_p95": 203.8,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": []
+  },
+  {
+   "episode": 7,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 114.73,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.9922283291816711,
+   "arm_jerk_rms": 3725.385498046875,
+   "arm_target_jump_max": 0.26455754041671753,
+   "arm_target_jump_p99": 0.15698297828435898,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 36,
+   "phase_contact_step": 75,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.4,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0414,
+   "max_closure": [
+    0.392,
+    0.475
+   ],
+   "max_cmd_closure": [
+    0.392,
+    0.475
+   ],
+   "infer_ms_median": 151.8,
+   "infer_ms_p95": 188.9,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     369,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     418,
+     "right",
+     "miss",
+     "cube_red"
+    ],
+    [
+     550,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     612,
+     "right",
+     "miss",
+     "cube_red"
+    ],
+    [
+     642,
+     "left",
+     "close",
+     "cube_yellow"
+    ],
+    [
+     672,
+     "left",
+     "miss",
+     "cube_yellow"
+    ]
+   ]
+  },
+  {
+   "episode": 8,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 114.77,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.9279769659042358,
+   "arm_jerk_rms": 3967.233154296875,
+   "arm_target_jump_max": 0.2772080898284912,
+   "arm_target_jump_p99": 0.21673282384872436,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 50,
+   "phase_contact_step": 51,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.16,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0383,
+   "max_closure": [
+    0.226,
+    0.475
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 153.8,
+   "infer_ms_p95": 192.9,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     86,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     184,
+     "right",
+     "miss",
+     "cube_red"
+    ],
+    [
+     684,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     714,
+     "right",
+     "miss",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 9,
+   "success": false,
+   "num_steps": 1000,
+   "duration_s": 112.54,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 0.8665885925292969,
+   "arm_jerk_rms": 3682.197509765625,
+   "arm_target_jump_max": 0.25619617104530334,
+   "arm_target_jump_p99": 0.19088132381439196,
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 33,
+   "phase_contact_step": 33,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.02,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.036,
+   "max_closure": [
+    0.226,
+    0.495
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.475
+   ],
+   "infer_ms_median": 155.5,
+   "infer_ms_p95": 200.4,
+   "n_queries": 77,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.99,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": [
+    [
+     29,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     112,
+     "right",
+     "miss",
+     "cube_red"
+    ],
+    [
+     592,
+     "right",
+     "close",
+     "cube_red"
+    ],
+    [
+     745,
+     "right",
+     "miss",
+     "cube_red"
+    ]
+   ]
+  },
+  {
+   "episode": 10,
+   "success": false,
+   "num_steps": 20,
+   "duration_s": 2.35,
+   "success_step": -1,
+   "reset_max_dev_rad": 0.0753,
+   "arm_vel_rms": 3.226485013961792,
+   "arm_jerk_rms": 8719.197265625,
+   "arm_target_jump_max": 0.10969088226556778,
+   "arm_target_jump_p99": 0.09798958316445353,
+   "phase_reach": false,
+   "phase_contact": false,
+   "phase_grip_closed": false,
+   "phase_lift": false,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": -1,
+   "phase_contact_step": -1,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": -1,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0,
+   "max_hold_s": 0.0,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.0,
+   "hand_moved": [
+    false,
+    false
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0409,
+   "max_closure": [
+    0.226,
+    0.226
+   ],
+   "max_cmd_closure": [
+    0.204,
+    0.207
+   ],
+   "infer_ms_median": 164.9,
+   "infer_ms_p95": 175.8,
+   "n_queries": 2,
+   "chunk_len_env_steps": 26,
+   "te_overlap_mean": 1.35,
+   "te_overlap_min": 1,
+   "te_overlap_max": 2,
+   "oracle_events": []
+  }
+ ]
+}

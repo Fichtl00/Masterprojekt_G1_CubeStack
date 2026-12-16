@@ -1,0 +1,18 @@
+lauf,modell,datum,daten,schritte,hardware,gpus,laufzeit_h,gpu_h,checkpoint_lokal,bemerkung,quelle
+synth-abs,GR00T N1.7,15.09.2026,16 Synth (Teleop),3000,1× L40S,1,0.41,0.41,gelöscht,,Groot/outputs/finetune_cubestack_abs.log (train_runtime)
+synth-rel,GR00T N1.7,15.09.2026,16 Synth (Teleop),3000,1× L40S,1,0.41,0.41,gelöscht,,Groot/outputs/finetune_cubestack_rel.log (train_runtime)
+cotrain-abs,GR00T N1.7,15.09.2026,16 Synth + 50 Real,6000,1× L40S,1,0.74,0.74,gelöscht,,Groot/outputs/finetune_cubestack_cotrain_abs.log (train_runtime)
+cotrain-rel,GR00T N1.7,15.09.2026,16 Synth + 50 Real,6000,1× L40S,1,0.74,0.74,gelöscht,,Groot/outputs/finetune_cubestack_cotrain_rel.log (train_runtime)
+Multitask-Megamix Probelauf (val1h),GR00T N1.7,09.10.2026,Megamix (3168 Ep.),nicht dokumentiert,1× L40S,1,0.98,0.98,vorhanden,Testlauf ~1 h vor dem vollen Megamix-Lauf,Groot/outputs/finetune_megamix_val1h.log (train_runtime)
+Multitask-Megamix 324k,GR00T N1.7,09.–11.10.2026,Megamix (3168 Ep.),324000,1× L40S,1,38.22,38.22,vorhanden,,Groot/outputs/finetune_megamix_full.log (train_runtime)
+Synth-abs Hand-Kommandos (S1),GR00T N1.7,13.12.2026,"16 Synth, Hände korrigiert, 30 Hz",3000,1× L40S,1,0.37,0.37,vorhanden,,Groot/outputs/finetune_cubestack_abs_handcmd_30hz.log (train_runtime)
+Co-Training Hand-Kommandos (Run 0),GR00T N1.7,13.12.2026,"16 Synth + 50 Real, korrigiert",6000,1× L40S,1,0.75,0.75,vorhanden,,Groot/outputs/finetune_cubestack_cotrain_handcmd_30hz.log (train_runtime)
+Co-Training Hand-Hold (Run 0b),GR00T N1.7,14.12.2026,v2hold (66 Ep.),6000,1× L40S,1,0.75,0.75,vorhanden,,Groot/outputs/finetune_cubestack_cotrain_v2hold_run0b.log (train_runtime)
+Co-Training Hand-Hold Synth×3 (Run 0c),GR00T N1.7,14.12.2026,v2hold Synth ×3 (98 Ep.),6000,1× L40S,1,0.76,0.76,vorhanden,,Groot/outputs/finetune_cubestack_cotrain_v2hold_synthx3_run0c.log (train_runtime)
+Expert-Mix 30k (X1),GR00T N1.7,15.12.2026,541 Experte + 50 Real,30000,1× L40S,1,3.5,3.5,vorhanden,,Groot/outputs/finetune_cubestack_x1.log (train_runtime)
+Expert-Mix bis 90k (X1c),GR00T N1.7,15.12.2026,541 Experte + 50 Real,60000,1× L40S,1,6.9,6.9,vorhanden,Weitertraining ab Expert-Mix 30k,Groot/outputs/finetune_cubestack_x1c.log (train_runtime)
+Expert-Mix Chunk-40 30k (X1h40),GR00T N1.7,16.12.2026,541 Experte + 50 Real,30000,1× L40S,1,3.46,3.46,vorhanden,"Action-Chunk 40, ab Basis",Groot/outputs/finetune_cubestack_x1h40.log (train_runtime)
+Expert-Mix bis 150k (X1c2),GR00T N1.7,16.12.2026,541 Experte + 50 Real,60000,1× L40S,1,6.86,6.86,vorhanden,Weitertraining ab Expert-Mix 90k; Abgabemodell = Expert-Mix 150k,Groot/outputs/finetune_cubestack_x1c2.log (train_runtime)
+UnifoLM nur Action-Head,UnifoLM-VLA,15.08.2026,301 Real,"24.000 (Abbruch, Platte voll)",1× L40S,1,2.05,2.05,vorhanden (steps_2000–24000 laut Doku),"TensorBoard-Spanne bis Schritt 26.000; Doku schätzt 2,3 h für 30k",Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/tensorboard/events.out.tfevents.1786811585.*
+UnifoLM real,UnifoLM-VLA,09.–10.09.2026,301 Real,30000,4× A100 (KISSKI),4,9.86,39.43,HF (Fichtl00/Unifolm-VLA_real),GPU-h = 4 × Wandzeit,HF-Repo Fichtl00/Unifolm-VLA_real tensorboard/ (lokale Kopie scratchpad/hf_real/)
+UnifoLM mix,UnifoLM-VLA,18.09.2026,301 Real + 16 Synth (3:1),30000,4× A100 (KISSKI),4,9.8,39.19,HF (Fichtl00/Unifolm-VLA_mix),GPU-h = 4 × Wandzeit,HF-Repo Fichtl00/Unifolm-VLA_mix tensorboard/ (lokale Kopie scratchpad/hf_mix/)

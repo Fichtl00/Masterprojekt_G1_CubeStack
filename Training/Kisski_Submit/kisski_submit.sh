@@ -78,7 +78,7 @@ set -euo pipefail
 # `/scratch/` wurde am 2026-03-31 abgeschaltet). SIF-Image bevorzugt in $HOME/images
 # (klein, pro Nutzer eh schon getrennt), sonst im Projektverzeichnis.
 #
-# KISSKI_PROJECT_DIR ist das GEMEINSAME Projektverzeichnis (z.B. kisski-humrob) --
+# KISSKI_PROJECT_DIR ist das GEMEINSAME Projektverzeichnis (z.B. <kisski-projekt>) --
 # dort liegen ggf. schon Daten/Repos einer ANDEREN Gruppe (Gruppe 1, GR00T-Workflow).
 # Alles, was diesem Projekt (UnifoLM-VLA, "Gruppe 2") gehoert, liegt bewusst in einem
 # eigenen Unterordner (KISSKI_GROUP_SUBDIR), damit nichts mit Gruppe 1's data/,

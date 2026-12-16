@@ -25,7 +25,7 @@ from conversion_utils import MultiThreadedDatasetBuilder
 # IMPORTANT: update this path to the directory containing the converted *.hdf5 files
 # before running `tfds build` -- entrypoint.sh patches this via sed, siehe dortigen
 # Kommentar zu HDF5_DATA_DIR.
-HDF5_DATA_DIR = "/home/omniverse-2/IsaacLab/Datasets/g1_dex3_cubestacking_synth_hdf5"
+HDF5_DATA_DIR = os.environ.get("G1_DEX3_SYNTH_HDF5_DIR", os.path.join(os.environ.get("DATA_ROOT", "."), "g1_dex3_cubestacking_synth_hdf5"))
 
 
 def _generate_examples(paths) -> Iterator[Tuple[str, Any]]:

@@ -1,0 +1,14 @@
+aufgabe,start,ende,dauer_h,status,ergebnis_inhalt,quelle
+Training Expert-Mix bis 90k (+60k),2026-12-15 13:46,2026-12-15 20:41,6.92,erledigt,"exit 0, Checkpoints 10k–60k",scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 40k,2026-12-15 20:46,2026-12-15 21:19,0.55,erledigt,0/10,scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 50k,2026-12-15 21:19,2026-12-15 21:54,0.58,erledigt,0/10,scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 60k,2026-12-15 21:54,2026-12-15 22:26,0.53,erledigt,1/10,scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 70k,2026-12-15 22:26,2026-12-15 23:01,0.58,erledigt,1/10,scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 80k,2026-12-15 23:01,2026-12-15 23:34,0.55,erledigt,1/10,scratchpad/chain_x1c_h40.log
+Eval Expert-Mix 90k,2026-12-15 23:34,2026-12-16 00:15,0.68,läuft,offen (Ende ca. 00:15),scratchpad/chain_x1c_h40.log; Orchestrator
+Training Expert-Mix Chunk-40 30k (neu ab Basis),2026-12-16 00:15,2026-12-16 03:50,3.58,geplant,"~3,5 h",scratchpad/chain_x1c_h40.sh; Orchestrator
+Evals Expert-Mix Chunk-40 10k/20k/30k (je ~33 min),2026-12-16 03:50,2026-12-16 05:30,1.67,geplant,Ende ca. 05:30,scratchpad/chain_x1c_h40.sh; Orchestrator
+OL_all: Open Loop 15 Checkpoints × 3 Sets,2026-12-16 05:30,2026-12-16 07:00,1.5,geplant,"Expert, Real gesehen, Real ungesehen; Ende ca. 07:00",scratchpad/openloop_all.sh; Orchestrator
+Training Expert-Mix bis 150k (+60k ab 90k),2026-12-16 07:00,2026-12-16 14:00,7.0,geplant,~7 h,scratchpad/chain_x1c2.sh; Orchestrator
+Evals Expert-Mix 100k–150k (6 × ~35 min),2026-12-16 14:00,2026-12-16 17:30,3.5,geplant,Ende ca. 17:30,scratchpad/chain_x1c2.sh; Orchestrator
+Multitask-Megamix-Weitertraining auf Expert-Mix-Daten,,,,nicht eingeplant,nur Ausblick,Nutzerentscheid (Orchestrator)

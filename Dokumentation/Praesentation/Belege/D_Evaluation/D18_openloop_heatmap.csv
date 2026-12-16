@@ -1,0 +1,46 @@
+Modell,Checkpoint_ID,Set,n_Trajektorien,MSE_Arm,MSE_Hand,MSE_gesamt_(Arm+Hand)/2,Quelle
+Multitask-Megamix 324k,megamix_324000,expert,5,0.030615537955675898,0.07089569607044646,0.05075561701306118,eval_results/experiments/OL_all/megamix_324000/expert/open_loop.json
+Multitask-Megamix 324k,megamix_324000,real_seen,5,0.0027568779225443495,0.008558209626624949,0.005657543774584649,eval_results/experiments/OL_all/megamix_324000/real_seen/open_loop.json
+Multitask-Megamix 324k,megamix_324000,real_unseen,5,0.003088404798573312,0.008587546325391587,0.005837975561982449,eval_results/experiments/OL_all/megamix_324000/real_unseen/open_loop.json
+Co-Training Hand-Kommandos,run0_6000,expert,5,0.0719809024321525,0.09335676423744214,0.08266883333479733,eval_results/experiments/OL_all/run0_6000/expert/open_loop.json
+Co-Training Hand-Kommandos,run0_6000,real_seen,5,0.005254862832648867,0.009563814721686487,0.007409338777167677,eval_results/experiments/OL_all/run0_6000/real_seen/open_loop.json
+Co-Training Hand-Kommandos,run0_6000,real_unseen,5,0.015918347423762837,0.013748215625827457,0.014833281524795147,eval_results/experiments/OL_all/run0_6000/real_unseen/open_loop.json
+Co-Training Hand-Hold,run0b_6000,expert,5,0.0747605861256744,0.09222949882068918,0.08349504247318179,eval_results/experiments/OL_all/run0b_6000/expert/open_loop.json
+Co-Training Hand-Hold,run0b_6000,real_seen,5,0.004754586524231715,0.009279608829887025,0.00701709767705937,eval_results/experiments/OL_all/run0b_6000/real_seen/open_loop.json
+Co-Training Hand-Hold,run0b_6000,real_unseen,5,0.015889025002658683,0.013790343451786573,0.014839684227222628,eval_results/experiments/OL_all/run0b_6000/real_unseen/open_loop.json
+Co-Training Hand-Hold Synth×3,run0c_6000,expert,5,0.07025327834910586,0.08726832126797371,0.07876079980853978,eval_results/experiments/OL_all/run0c_6000/expert/open_loop.json
+Co-Training Hand-Hold Synth×3,run0c_6000,real_seen,5,0.004887207596042216,0.009892518409377382,0.007389863002709799,eval_results/experiments/OL_all/run0c_6000/real_seen/open_loop.json
+Co-Training Hand-Hold Synth×3,run0c_6000,real_unseen,5,0.014042518224627324,0.013216628719990641,0.013629573472308983,eval_results/experiments/OL_all/run0c_6000/real_unseen/open_loop.json
+"Expert-Mix 27,5k",x1_27500,expert,5,0.0024325809389682596,0.002312004692721295,0.0023722928158447774,eval_results/experiments/OL_all/x1_27500/expert/open_loop.json
+"Expert-Mix 27,5k",x1_27500,real_seen,5,0.004926693339504906,0.018674562692417147,0.011800628015961026,eval_results/experiments/OL_all/x1_27500/real_seen/open_loop.json
+"Expert-Mix 27,5k",x1_27500,real_unseen,5,0.017752137878587287,0.016152135737759626,0.01695213680817346,eval_results/experiments/OL_all/x1_27500/real_unseen/open_loop.json
+Expert-Mix 30k,x1_30000,expert,5,0.0023559511972468345,0.001770278393403412,0.002063114795325123,eval_results/experiments/OL_all/x1_30000/expert/open_loop.json
+Expert-Mix 30k,x1_30000,real_seen,5,0.004640251856213468,0.018915345674345607,0.011777798765279537,eval_results/experiments/OL_all/x1_30000/real_seen/open_loop.json
+Expert-Mix 30k,x1_30000,real_unseen,5,0.01749468064674794,0.015237987737784989,0.016366334192266463,eval_results/experiments/OL_all/x1_30000/real_unseen/open_loop.json
+Expert-Mix 40k,x1c_10000,expert,5,0.005859396419269111,0.004099966573451469,0.004979681496360289,eval_results/experiments/OL_all/x1c_10000/expert/open_loop.json
+Expert-Mix 40k,x1c_10000,real_seen,5,0.011726483888825205,0.023692450167419853,0.017709467028122528,eval_results/experiments/OL_all/x1c_10000/real_seen/open_loop.json
+Expert-Mix 40k,x1c_10000,real_unseen,5,0.03215942763229698,0.023035478783451167,0.027597453207874073,eval_results/experiments/OL_all/x1c_10000/real_unseen/open_loop.json
+Expert-Mix 50k,x1c_20000,expert,5,0.005263091747994791,0.004088564815298492,0.004675828281646642,eval_results/experiments/OL_all/x1c_20000/expert/open_loop.json
+Expert-Mix 50k,x1c_20000,real_seen,5,0.011560832527352556,0.040966676304434645,0.0262637544158936,eval_results/experiments/OL_all/x1c_20000/real_seen/open_loop.json
+Expert-Mix 50k,x1c_20000,real_unseen,5,0.027822939597960495,0.0431142387827123,0.035468589190336394,eval_results/experiments/OL_all/x1c_20000/real_unseen/open_loop.json
+Expert-Mix 60k,x1c_30000,expert,5,0.003243046572813651,0.0030655697153377168,0.003154308144075684,eval_results/experiments/OL_all/x1c_30000/expert/open_loop.json
+Expert-Mix 60k,x1c_30000,real_seen,5,0.007045973508743209,0.022136969017778032,0.01459147126326062,eval_results/experiments/OL_all/x1c_30000/real_seen/open_loop.json
+Expert-Mix 60k,x1c_30000,real_unseen,5,0.024422507769720575,0.018423807780581454,0.021423157775151015,eval_results/experiments/OL_all/x1c_30000/real_unseen/open_loop.json
+Expert-Mix 70k,x1c_40000,expert,5,0.0026429248918046536,0.00200380494535758,0.002323364918581117,eval_results/experiments/OL_all/x1c_40000/expert/open_loop.json
+Expert-Mix 70k,x1c_40000,real_seen,5,0.0049416472455241596,0.020382723399514933,0.012662185322519547,eval_results/experiments/OL_all/x1c_40000/real_seen/open_loop.json
+Expert-Mix 70k,x1c_40000,real_unseen,5,0.020215795846676272,0.01984563891309359,0.020030717379884933,eval_results/experiments/OL_all/x1c_40000/real_unseen/open_loop.json
+Expert-Mix 80k,x1c_50000,expert,5,0.0018984004504333375,0.001860516380504823,0.0018794584154690802,eval_results/experiments/OL_all/x1c_50000/expert/open_loop.json
+Expert-Mix 80k,x1c_50000,real_seen,5,0.003731042727611658,0.018475212728291134,0.011103127727951396,eval_results/experiments/OL_all/x1c_50000/real_seen/open_loop.json
+Expert-Mix 80k,x1c_50000,real_unseen,5,0.019974672953183448,0.018940108252656233,0.01945739060291984,eval_results/experiments/OL_all/x1c_50000/real_unseen/open_loop.json
+Expert-Mix 90k,x1c_60000,expert,5,0.001618426487051839,0.0017157651308155897,0.0016670958089337142,eval_results/experiments/OL_all/x1c_60000/expert/open_loop.json
+Expert-Mix 90k,x1c_60000,real_seen,5,0.003419159915663445,0.01640563150318936,0.009912395709426402,eval_results/experiments/OL_all/x1c_60000/real_seen/open_loop.json
+Expert-Mix 90k,x1c_60000,real_unseen,5,0.017947021994341093,0.018025955278784447,0.01798648863656277,eval_results/experiments/OL_all/x1c_60000/real_unseen/open_loop.json
+Expert-Mix Chunk-40 10k,x1h40_10000,expert,5,0.007213150658099113,0.00576941364316773,0.006491282150633422,eval_results/experiments/OL_all/x1h40_10000/expert/open_loop.json
+Expert-Mix Chunk-40 10k,x1h40_10000,real_seen,5,0.02396779682140899,0.031769062955355684,0.027868429888382337,eval_results/experiments/OL_all/x1h40_10000/real_seen/open_loop.json
+Expert-Mix Chunk-40 10k,x1h40_10000,real_unseen,5,0.04883200557918404,0.030488956586178294,0.039660481082681165,eval_results/experiments/OL_all/x1h40_10000/real_unseen/open_loop.json
+Expert-Mix Chunk-40 20k,x1h40_20000,expert,5,0.004193364305210679,0.003106448549815619,0.0036499064275131495,eval_results/experiments/OL_all/x1h40_20000/expert/open_loop.json
+Expert-Mix Chunk-40 20k,x1h40_20000,real_seen,5,0.009226489761748963,0.02111766621104455,0.015172077986396757,eval_results/experiments/OL_all/x1h40_20000/real_seen/open_loop.json
+Expert-Mix Chunk-40 20k,x1h40_20000,real_unseen,5,0.02762748878070021,0.020853962414370018,0.024240725597535116,eval_results/experiments/OL_all/x1h40_20000/real_unseen/open_loop.json
+Expert-Mix Chunk-40 30k,x1h40_30000,expert,5,0.0021885333652607105,0.0017040306978452116,0.001946282031552961,eval_results/experiments/OL_all/x1h40_30000/expert/open_loop.json
+Expert-Mix Chunk-40 30k,x1h40_30000,real_seen,5,0.0057186571297638406,0.01922980027222087,0.012474228700992355,eval_results/experiments/OL_all/x1h40_30000/real_seen/open_loop.json
+Expert-Mix Chunk-40 30k,x1h40_30000,real_unseen,5,0.023080752993681897,0.016562597374245765,0.01982167518396383,eval_results/experiments/OL_all/x1h40_30000/real_unseen/open_loop.json

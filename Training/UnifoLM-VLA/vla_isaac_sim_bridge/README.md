@@ -1,3 +1,5 @@
+> **Hinweis (Abschluss 12/2026):** Diese Notizen beschreiben die frühe SHM/DDS-Brücke zu den **externen** Repos `unitree_sim_isaaclab` und `xr_teleoperate` (nicht Teil dieses Repos; `sim_main.py`, `reset_pose_test.py` liegen dort). Die Brücke wurde durch `Simulation/IsaacLab/scripts/tools/eval_cubestack_unifolm_vla.py` ersetzt. Platzhalter: `<UNITREE_SIM_ROOT>`, `<XR_TELEOPERATE_ROOT>`, `<UNIFOLM_VLA_ROOT>`, `<MODELS>`.
+
 **Architecture Overview**
 
 - **Repositories involved:**
@@ -38,7 +40,7 @@ Reset categories:
 | `2` | Reset all |
 | `3` | Reset assembly |
 
-Environment: simulation env name used in examples is `unitree_sim_env` (prompt: `(unitree_sim_env) root@omniverse-2:/home/code/unitree_sim_isaaclab#`).
+Environment: simulation env name used in examples is `unitree_sim_env` (prompt: `(unitree_sim_env) root@<host>:/home/code/unitree_sim_isaaclab#`).
 
 Overview — two steps
 - Step A (Debug): verify SHMs, camera frames and robot state; run sim and client with logging to confirm data flow.
@@ -60,7 +62,7 @@ python sim_main.py \
 
 ```bash
 python deployment/isaaclab_bridge/vla_dds_client.py \
-  --ckpt_path /home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
+  --ckpt_path <MODELS>/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
   --vlm_pretrained_path unitreerobotics/UnifoLM-VLM-Base \
   --instruction "grab the red cube with the left arm" \
   --device cuda --camera_color_space bgr --image_order head left right \
@@ -91,7 +93,7 @@ python sim_main.py \
 
 ```bash
 python deployment/isaaclab_bridge/vla_dds_client.py \
-  --ckpt_path /home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
+  --ckpt_path <MODELS>/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
   --vlm_pretrained_path unitreerobotics/UnifoLM-VLM-Base \
   --instruction "grab the red cube with the left arm" \
   --device cuda --camera_color_space bgr --image_order head left right
@@ -162,14 +164,14 @@ Wenn du bereits ein Start-Pattern für den Container verwendest (z. B. mit deine
 
 Wichtige Voraussetzung für den Sim-Start:
 - `teleimager` muss als importierbares Python-Paket verfügbar sein.
-- In deinem Setup liegt es bereits hier: `/home/omniverse-2/xr_teleoperate/teleop/teleimager`.
+- In deinem Setup liegt es bereits hier: `<XR_TELEOPERATE_ROOT>/teleop/teleimager`.
 - Wenn der Sim-Container nur das leere Submodule-Verzeichnis hat, schlägt `from teleimager.image_server import run_isaacsim_server` beim Start fehl.
 - Deshalb musst du entweder dein vorhandenes `teleimager` mounten oder das Submodule im Sim-Repo initialisieren, bevor du den Sim startest.
 
 Wenn du dein vorhandenes Teleop-Repo nutzt, installiere direkt aus diesem Pfad:
 
 ```bash
-cd /home/omniverse-2/xr_teleoperate/teleop/teleimager
+cd <XR_TELEOPERATE_ROOT>/teleop/teleimager
 pip install -e ".[server]"
 ```
 
@@ -186,7 +188,7 @@ Wenn das Submodule noch nicht einmal gezogen wurde, sollte `teleimager/` danach 
 
 Warum dein Fehler passiert (Kurzfassung):
 - `--user $(id -u):$(id -g)` sorgt dafür, dass Prozesse im Container mit deiner Host-UID laufen. Das ist normalerweise gut, aber viele Container-Images erwarten, dass die UID in `/etc/passwd` existiert; fehlt der Eintrag, erscheint `I have no name!` und einige Tools (z. B. `conda init`) versuchen `sudo` auszuführen oder auf Dateien im Home zuzugreifen, die nicht vorhanden oder nicht schreibbar sind.
-- In deinem Log ruft `conda init` `sudo` auf, das in dem Image nicht installiert ist, daher schlägt `conda init` fehl. Außerdem ist das gemountete Repo-Verzeichnis nicht an der erwarteten Stelle im Container, daher `cd /home/omniverse-2/unitree_sim_isaaclab: No such file or directory`.
+- In deinem Log ruft `conda init` `sudo` auf, das in dem Image nicht installiert ist, daher schlägt `conda init` fehl. Außerdem ist das gemountete Repo-Verzeichnis nicht an der erwarteten Stelle im Container, daher `cd <UNITREE_SIM_ROOT>: No such file or directory`.
 
 
 Option A — Empfohlen (einfach, verlässlich): Asset-Import einmalig, dann Simulation starten
@@ -196,7 +198,7 @@ Option A — Empfohlen (einfach, verlässlich): Asset-Import einmalig, dann Simu
 ```bash
 # one-off: run fetch_assets inside a short-lived container (no GPU needed)
 docker run --rm \
-  -v /home/omniverse-2/unitree_sim_isaaclab:/home/code/unitree_sim_isaaclab \
+  -v <UNITREE_SIM_ROOT>:/home/code/unitree_sim_isaaclab \
   unitree-sim:latest \
   bash -lc "cd /home/code/unitree_sim_isaaclab && ./fetch_assets.sh"
 ```
@@ -206,9 +208,9 @@ docker run --rm \
 ```bash
 sudo docker run -it --rm \
   --gpus all \
-  -v /home/omniverse-2/.config/xr_teleoperate:/root/.config/xr_teleoperate \
-  -v /home/omniverse-2/unitree_sim_isaaclab:/home/code/unitree_sim_isaaclab \
-  -v /home/omniverse-2/xr_teleoperate/teleop/teleimager:/home/code/unitree_sim_isaaclab/teleimager \
+  -v ~/.config/xr_teleoperate:/root/.config/xr_teleoperate \
+  -v <UNITREE_SIM_ROOT>:/home/code/unitree_sim_isaaclab \
+  -v <XR_TELEOPERATE_ROOT>/teleop/teleimager:/home/code/unitree_sim_isaaclab/teleimager \
   --network host \
   --ipc=host \
   --shm-size=8g \
@@ -234,8 +236,8 @@ Option B — Nicht-root Ausführung (wenn du Prozesse im Container als deine Hos
 ```bash
 sudo docker run -it --rm \
   --gpus all \
-  -v /home/omniverse-2/.config/xr_teleoperate:/root/.config/xr_teleoperate \
-  -v /home/omniverse-2/unitree_sim_isaaclab:/home/code/unitree_sim_isaaclab \
+  -v ~/.config/xr_teleoperate:/root/.config/xr_teleoperate \
+  -v <UNITREE_SIM_ROOT>:/home/code/unitree_sim_isaaclab \
   --network host \
   --ipc=host \
   --shm-size=8g \
@@ -247,7 +249,7 @@ sudo docker run -it --rm \
 Erläuterung: dieser Einzeiler erstellt zur Laufzeit einen Benutzer mit deiner UID/GID im Container und wechselt zu diesem User, bevor die Simulation gestartet wird. Das vermeidet `I have no name!` und erzeugt Dateien mit deiner UID. Manche Images fehlen jedoch Tools (z. B. `useradd`/`groupadd`); in diesem Fall musst du das Image leicht anpassen (Dockerfile) oder Option A verwenden.
 
 Zusätzliche Hinweise:
-- Achte darauf, dass du das richtige Verzeichnis in den Container mountest (`-v /home/omniverse-2/unitree_sim_isaaclab:/home/code/unitree_sim_isaaclab`), nicht nur `/tasks`. Sonst fehlen Dateien wie `sim_main.py`.
+- Achte darauf, dass du das richtige Verzeichnis in den Container mountest (`-v <UNITREE_SIM_ROOT>:/home/code/unitree_sim_isaaclab`), nicht nur `/tasks`. Sonst fehlen Dateien wie `sim_main.py`.
 - Wenn `conda init` in Container-Image Probleme macht, nutze `conda run -n <env> python ...` statt `conda activate`.
 - Langfristig: ändere die `SharedMemoryManager`-Erzeugung (in `unitree_sim_isaaclab/dds/sharedmemorymanager.py`), sodass der Sim die SHMs nach Erzeugung per `os.chmod(..., 0o666)` setzt. Dann braucht der Host-Client keine manuellen `chmod`-Schritte.
 
@@ -277,10 +279,10 @@ Start the VLA client in the `unifolm-vla` environment:
 
 ```bash
 conda activate unifolm-vla
-cd /home/omniverse-2/unifolm-vla/unifolm-vla
+cd <UNIFOLM_VLA_ROOT>
 
 python deployment/isaaclab_bridge/vla_dds_client.py \
-  --ckpt_path /home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
+  --ckpt_path <MODELS>/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
   --vlm_pretrained_path unitreerobotics/UnifoLM-VLM-Base \
   --instruction "move the robot arm" \
   --device cuda \
@@ -347,7 +349,7 @@ ls -l /dev/shm | egrep 'isaac_head_image_shm|isaac_left_image_shm|isaac_right_im
 3. Wenn du die Bilddaten direkt prüfen willst, lies die SHMs mit einem kleinen Python-Snippet aus und kontrolliere Form und Inhalt:
 
 ```bash
-cd /home/omniverse-2/unitree_sim_isaaclab
+cd <UNITREE_SIM_ROOT>
 PYTHONPATH=. python - <<'PY'
 from tools.shared_memory_utils import MultiImageReader
 import numpy as np
@@ -402,8 +404,8 @@ Wenn du testen willst, ob der Kamera-Observation-Term überhaupt ausgeführt wir
 docker run --gpus all --ipc=host --shm-size=8g --rm \
   --name unitree-sim \
   --user "$(id -u):$(id -g)" \
-  -v /home/omniverse-2/unitree_sim_isaaclab:/workspace \
-  -v /home/omniverse-2/xr_teleoperate/teleop/teleimager:/workspace/teleimager \
+  -v <UNITREE_SIM_ROOT>:/workspace \
+  -v <XR_TELEOPERATE_ROOT>/teleop/teleimager:/workspace/teleimager \
   <your-sim-image> \
   bash -lc "cd /workspace && python sim_main.py --device cpu --enable_cameras \
     --task Isaac-Stack-RgyBlock-G129-Dex1-Joint --enable_dex1_dds --robot_type g129 --no_render"
@@ -468,15 +470,15 @@ unifolm-vla/
 
 **Repositories & Änderungen (Kurzüberblick)**
 
-- **`unitree_sim_isaaclab`** (path: `/home/omniverse-2/unitree_sim_isaaclab`)
+- **`unitree_sim_isaaclab`** (path: `<UNITREE_SIM_ROOT>`)
   - Rolle: Isaac Sim + DDS bridge, schreibt Kamera‑SHMs (`isaac_*_image_shm`) und `isaac_robot_state`, liest `dds_robot_cmd`.
   - Änderungen: Anpassung/Validierung des Reset‑Flows; Beispiel‑Publisher `reset_pose_test.py` erweitert um `--category/-c` (1/2/3); DDS→SHM Reset‑Bridge geprüft.
 
-- **`unifolm-vla`** (path: `/home/omniverse-2/unifolm-vla/unifolm-vla`)
+- **`unifolm-vla`** (path: `<UNIFOLM_VLA_ROOT>`)
   - Rolle: VLA‑Client/inferenz, `deployment/isaaclab_bridge/vla_dds_client.py` liest SHMs, führt Modell aus, schreibt `dds_robot_cmd`.
   - Änderungen: `README.md` erweitert (Architecture, Mermaid); clientseitige Diagnose‑Logging vorhanden (`--log_image_presence`); `reset_pose_test.py` usage/examples added to docs.
 
-- **`xr_teleoperate/teleop/teleimager`** (path: `/home/omniverse-2/xr_teleoperate/teleop/teleimager`)
+- **`xr_teleoperate/teleop/teleimager`** (path: `<XR_TELEOPERATE_ROOT>/teleop/teleimager`)
   - Rolle: Kamera/teleimager – erzeugt die Frames, die in die SHMs geschrieben werden.
   - Änderungen: keine Codeänderungen vorgenommen; Beachte: muss in Container eingebunden werden (mount).
 
@@ -484,7 +486,7 @@ unifolm-vla/
   - Rolle: DDS/SHM Hilfsbibliothek (ChannelPublisher/Subscriber) — notwendig für `reset_pose_test.py` und sim DDS‑Bridge.
   - Änderungen: keine Änderungen im Code, jedoch empfohlen: Installation im Host/Container (siehe Run‑Anweisungen).
 
-- **Checkpoints / Modelle** (lokal: `/home/omniverse-2/UnifoLM-VLA-*`)
+- **Checkpoints / Modelle** (lokal: `<MODELS>/UnifoLM-VLA-*`)
   - Hinweise: große Dateien (pytorch checkpoints) werden nicht im Repo versioniert — nutze Git LFS or an external artifact store.
 
 
@@ -497,8 +499,8 @@ Wähle eine Struktur:
   2. Falls nicht, initialisieren, committen und ein neues GitHub‑Repo erstellen und pushen.
 
 ```bash
-# Beispiel (in /home/omniverse-2/unitree_sim_isaaclab)
-cd /home/omniverse-2/unitree_sim_isaaclab
+# Beispiel (in <UNITREE_SIM_ROOT>)
+cd <UNITREE_SIM_ROOT>
 git init                        # nur falls noch kein Repo
 git add .
 git commit -m "Initial import / changes: reset_pose_test.py adjusted"
@@ -506,7 +508,7 @@ git commit -m "Initial import / changes: reset_pose_test.py adjusted"
 gh repo create your-org/unitree_sim_isaaclab --public --source=. --remote=origin --push
 
 # Wiederhole für unifolm-vla (falls noch nicht im git)
-cd /home/omniverse-2/unifolm-vla/unifolm-vla
+cd <UNIFOLM_VLA_ROOT>
 git init
 git add .
 git commit -m "Add architecture diagram, README updates"
@@ -517,7 +519,7 @@ gh repo create your-org/unifolm-vla --public --source=. --remote=origin --push
   - Einfacher: erzeuge ein neues Repo im Workspace‑Root, füge die Projektordner als Unterverzeichnisse und committe. (Hinweis: verliert die einzelne Repo‑History.)
 
 ```bash
-cd /home/omniverse-2
+cd ~
 git init
 git add unitree_sim_isaaclab unifolm-vla xr_teleoperate
 git commit -m "Monorepo import: sim, vla, teleimager"

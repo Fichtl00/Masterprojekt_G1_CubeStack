@@ -1,0 +1,17 @@
+replay,batch,physik,erfolg,n,quote,diag,datei
+Labels (actions),A1,A,22,25,0.88,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_labels/replay_A1.json
+Labels (actions),A2,A,21,25,0.84,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_labels/replay_A2.json
+Labels (actions),A3,A,20,25,0.8,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_labels/replay_A3.json
+Labels (actions),A4,A,23,25,0.92,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_labels/replay_A4.json
+Labels (actions),B1,B,25,25,1.0,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_labels/replay_B1.json
+Labels (actions),B2,B,23,25,0.92,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_labels/replay_B2.json
+Labels (actions),B3,B,25,25,1.0,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_labels/replay_B3.json
+Labels (actions),B4,B,22,25,0.88,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_labels/replay_B4.json
+ausgeführte Aktionen (actions_executed),A1,A,24,25,0.96,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_executed/replay_exec_A1.json
+ausgeführte Aktionen (actions_executed),A2,A,24,25,0.96,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_executed/replay_exec_A2.json
+ausgeführte Aktionen (actions_executed),A3,A,23,25,0.92,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_executed/replay_exec_A3.json
+ausgeführte Aktionen (actions_executed),A4,A,25,25,1.0,"{""diag_cube_friction"": null, ""diag_finger_friction"": null, ""diag_cube_mass"": null}",eval_results/experiments/E4_gate/replay_executed/replay_exec_A4.json
+ausgeführte Aktionen (actions_executed),B1,B,25,25,1.0,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_executed/replay_exec_B1.json
+ausgeführte Aktionen (actions_executed),B2,B,25,25,1.0,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_executed/replay_exec_B2.json
+ausgeführte Aktionen (actions_executed),B3,B,25,25,1.0,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_executed/replay_exec_B3.json
+ausgeführte Aktionen (actions_executed),B4,B,24,25,0.96,"{""diag_cube_friction"": 1.0, ""diag_finger_friction"": 1.0, ""diag_cube_mass"": 0.1}",eval_results/experiments/E4_gate/replay_executed/replay_exec_B4.json

@@ -1,0 +1,14 @@
+datensatz,kurzname,task_text,megamix_episoden_von,megamix_episoden_bis,episoden,frames,dauer_h_bei_30fps,mittlere_episodenlaenge_s,hf_total_episodes,hf_total_frames,hf_fps,hf_codebase,anmerkung
+unitreerobotics/G1_Dex3_BlockStacking_Dataset,BlockStacking,stack three block,16,316,301,281196,2.6,31.1,301,281196,30.0,v3.0,
+unitreerobotics/G1_Dex3_CameraPackaging_Dataset,CameraPackaging,camera packaging,317,517,201,256253,2.37,42.5,201,256253,30.0,v3.0,
+unitreerobotics/G1_Dex3_GraspSquare_Dataset,GraspSquare,camera packaging,518,818,301,281196,2.6,31.1,301,281196,30.0,v3.0,"Task-Text im Original 'camera packaging'; Daten und Videos byte-identisch zu BlockStacking (gleiche LFS-Hashes auf HF, gleiche MD5 in Megamix)"
+unitreerobotics/G1_Dex3_ObjectPlacement_Dataset,ObjectPlacement,object placement,819,1028,210,98266,0.91,15.6,210,98266,30.0,v3.0,
+unitreerobotics/G1_Dex3_Pouring_Dataset,Pouring,pour water,1029,1339,311,121587,1.13,13.0,311,121587,30.0,v3.0,
+unitreerobotics/G1_Dex3_ToastedBread_Dataset,ToastedBread,toasted bread,1340,1757,418,352022,3.26,28.1,418,352022,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickApple_Dataset,PickApple,Put the apple into the plate.,1758,1958,201,152569,1.41,25.3,201,152569,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickBottle_Dataset,PickBottle,Put the bottle into the plate.,1959,2160,202,176774,1.64,29.2,202,176774,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickCharger_Dataset,PickCharger,Put the charger into the plate.,2161,2360,200,123260,1.14,20.5,200,123260,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickGum_Dataset,PickGum,Put the gum into the plate.,2361,2559,199,113592,1.05,19.0,199,113592,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickSnack_Dataset,PickSnack,Put the snack into the plate.,2560,2759,200,163487,1.51,27.2,200,163487,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickTissue_Dataset,PickTissue,Put the tissue paper into the plate.,2760,2964,205,166756,1.54,27.1,205,166756,30.0,v3.0,
+unitreerobotics/G1_Dex3_PickDoll_Dataset,PickDoll,Put the doll into the plate.,2965,3167,203,300557,2.78,49.4,203,300557,30.0,v3.0,

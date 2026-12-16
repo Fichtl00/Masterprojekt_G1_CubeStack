@@ -33,6 +33,7 @@ eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v025_s03/results.
 eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v025_s10/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,1.0,20.0,0.25,5,0,0.0,0.0,43.45,500,71.68,
 eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v10_s03/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,0.3,1.0,20.0,1.0,5,0,0.0,0.0,43.45,500,75.02,
 eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v10_s10/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,1.0,20.0,1.0,5,0,0.0,0.0,43.45,500,77.73,
+eval_results/unifolm_vla_action_head_only/eval_results_unifolm_vla_action_head_only.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpace,,,,,,2,0,0.0,0.0,65.76,112,13.16,
 eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,1.0,0.25,5,0,0.0,0.0,43.45,500,69.35,
 eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_14000/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,1.0,0.25,5,0,0.0,0.0,43.45,500,68.78,
 eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_2000/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,1.0,0.25,5,0,0.0,0.0,43.45,500,71.34,
@@ -40,6 +41,7 @@ eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_20000/r
 eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_26000/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,1.0,0.25,5,0,0.0,0.0,43.45,500,71.07,
 eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_8000/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,1.0,0.25,5,0,0.0,0.0,43.45,500,72.43,
 eval_results/unifolm_vla_mix/eval_videos_unifolm_mix_final_default/results.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,4,1.0,,,,5,0,0.0,0.0,43.45,500,69.35,eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/results.json
+eval_results/unifolm_vla_real_kisski_v1_baseline/eval_results_unifolm_vla_real_v1_baseline.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpace,,,,,,5,0,0.0,0.0,43.45,512,52.11,
 eval_results/unifolm_vla_real_kisski_v2_blackhands/eval_results_unifolm_vla_real_v3_blackhands.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,,,,,,5,0,0.0,0.0,43.45,512,50.9,
 eval_results/unifolm_vla_real_kisski_v3_scenefix/eval_results_unifolm_vla_real_v4.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,,,,,,5,0,0.0,0.0,43.45,512,50.48,
 eval_results/unifolm_vla_real_kisski_v4_softarms/eval_results_unifolm_vla_real_v5_softarms.json,Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2,,,,,,5,0,0.0,0.0,43.45,512,52.96,

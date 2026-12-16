@@ -1,0 +1,82 @@
+{
+ "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+ "args": {
+  "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+  "num_trials": 1,
+  "seed": 0,
+  "cube": "cube_red",
+  "side": "auto",
+  "xy_range": 0.03,
+  "hand": "template",
+  "hand_poses_json": "/workspace/mp/eval_results/data_diff/hand_poses.json",
+  "grasp_rel": "/workspace/mp/exp/grasp_rel.npy",
+  "grasp_offset": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tcp": "thumb_index",
+  "open_extra": 0.5,
+  "grasp_rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yaw_range": 0.0,
+  "pre_dz": 0.08,
+  "lift_dz": 0.1,
+  "success_dz": 0.08,
+  "t_pre": 1.5,
+  "t_descend": 0.6,
+  "t_close": 0.5,
+  "t_lift": 1.0,
+  "t_hold": 2.0,
+  "urdf": "/workspace/mp/exp/g1_29dof_with_hand_only_kinematics.urdf",
+  "diag_cube_friction": null,
+  "diag_finger_friction": null,
+  "diag_cube_mass": null,
+  "results_file": "/workspace/mp/exp/E1v_tcp_ti_A_video/grasp.json",
+  "log_dir": "/workspace/mp/exp/E1v_tcp_ti_A_video/logs",
+  "video_dir": "/workspace/mp/exp/E1v_tcp_ti_A_video/videos",
+  "contact_diag": false,
+  "enable_pinocchio": true,
+  "enable_cameras": true,
+  "xr": false,
+  "device": "cuda:0",
+  "cpu": false,
+  "verbose": false,
+  "info": false,
+  "rendering_mode": null,
+  "kit_args": "",
+  "anim_recording_enabled": false,
+  "anim_recording_start_time": 0,
+  "anim_recording_stop_time": 10,
+  "headless": true,
+  "hide_ui": true,
+  "create_new_stage": false,
+  "physics_gpu": 0,
+  "active_gpu": 0
+ },
+ "lift_rate": 0.0,
+ "num_trials": 1,
+ "trials": [
+  {
+   "trial": 0,
+   "side": "right",
+   "shift_xy": [
+    0.0082,
+    -0.0138
+   ],
+   "yaw_deg": 0.0,
+   "slip_m": null,
+   "lift": false,
+   "dz_end_m": 0.0,
+   "dz_max_m": 0.0073,
+   "dz_min_hold_m": 0.0,
+   "ik_err_max_m": 0.0,
+   "closure_state_hold": 0.913,
+   "cube_xy_push_before_lift_m": 0.0127
+  }
+ ],
+ "diag": {}
+}

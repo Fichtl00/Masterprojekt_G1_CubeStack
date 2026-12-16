@@ -11,7 +11,7 @@ Zweite Variante von fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py (dort: G1 m
 Dex3-Dreifingerhand + Pink-IK, fuer GR00T). Diese Datei portiert dieselbe
 Cube-Stacking-Szene auf den Unitree-G1-Parallelgreifer ("dex1", 2 Gelenke pro Hand), wie
 er bereits in unitree_sim_isaaclab/tasks/g1_tasks/stack_rgyblock_g1_29dof_dex1/ fuer
-denselben Task verwendet wird -- siehe Anleitung/Masterprojekt/cube_stack_eval_env.md fuer
+denselben Task verwendet wird -- siehe Dokumentation/Simulation/cube_stack_eval_env.md fuer
 den Vergleich beider Varianten (Dex3/GR00T vs. Parallelgreifer/UniVLA) sowie die komplette
 Debug-Historie dieser Datei.
 
@@ -56,7 +56,7 @@ Debug-Historie (chronologisch, alle per Teleop-Testlauf gefunden):
    Gelenken. Die URDF wurde fuer die Dex3-Hand generiert (14 Fingergelenke); die Dex1-USD
    hat andere Gelenknamen -- daher auf JointPositionActionCfg umgestellt (siehe oben).
 
-Noch zu verifizieren (siehe Anleitung/Masterprojekt/cube_stack_eval_env.md):
+Noch zu verifizieren (siehe Dokumentation/Simulation/cube_stack_eval_env.md):
 - Der Wechsel auf JointPositionActionCfg ist noch NICHT per Teleop/Env-Erstellung
   gegengetestet.
 - `left_wrist_yaw_link`/`right_wrist_yaw_link` (fuer die eef-Observations) sowie

@@ -232,7 +232,7 @@ class VLATrainer(TrainerUtils):
                 mode = "offline",
             )
             # No native TensorBoard support in this trainer (only offline wandb) -- add it
-            # alongside wandb for local monitoring, analogous to gr00t_finetuning_anleitung.md Schritt 5.
+            # alongside wandb for local monitoring (as in the GR00T finetuning setup).
             self.tb_writer = SummaryWriter(log_dir=os.path.join(self.config.output_dir, "tensorboard"))
         else:
             self.tb_writer = None

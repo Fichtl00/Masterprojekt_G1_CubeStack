@@ -15,6 +15,16 @@ Fall ist das Reach-Verhalten (Hand bewegt sich zum richtigen Objekt) plausibel; 
 Griff-Ausführung scheitert konsistent -- die Hand bleibt zu offen, schliesst zu einer kompletten
 Faust, oder stoesst das Objekt beim Kontakt weg.
 
+> **Update 2026-12-13 — Ursache gefunden:** Die Synth-Trainingsdaten aller GR00T-Modelle (und der
+> Synth-Anteil von UnifoLM-VLA mix) haben als Hand-Action den *erreichten* Folgezustand
+> `state[t+1]`. Darin steckt keine Greifkraft. Selbst ein perfektes Replay dieser Labels in
+> der Eval-Env schafft 0/16 Demos, mit den kommandierten Teleop-Handzielen 10/16. Dazu kommen
+> gemischte Datenraten (Synth 50 Hz, real 30 Hz) und eine veraltete `stats.json` im
+> Cotrain-Datensatz. Diagnose, gemessene Stabilisierungs-Hebel und die korrigierten Datensätze
+> stehen in [`closed_loop_stabilitaet.md`](closed_loop_stabilitaet.md). Die Ergebnisse unten
+> gelten für die alten Daten und die alte Eval-Env (weiche Arme, schwere Würfel mit wenig
+> Reibung).
+
 ## 1. GR00T N1.7
 
 ### 1.1 Einzelmodelle (CubeStack-only)
@@ -30,7 +40,7 @@ Dieselben 4, zusaetzlich mit Hand-Action-Multiplier 1.2 getestet: ebenfalls 0/5 
 (fuehrte zu kuerzeren Episoden bei den Synth-only-Modellen -- aktivere, aber weiterhin erfolglose
 Kontaktversuche).
 
-### 1.2 Megamix (Multitask, 3168 Episoden: 13 unitreerobotics-Datensaetze + eigene Synth-Daten)
+### 1.2 Multitask-Megamix 324k ( 3168 Episoden: 13 unitreerobotics-Datensaetze + eigene Synth-Daten)
 
 Details: [`groot_n17_megamix_finetuning.md`](groot_n17_megamix_finetuning.md).
 
@@ -59,10 +69,15 @@ Drei konkrete technische Funde aus dieser Reihe (Details in
 
 ### 2.1 Unifolm-VLA_real (nur reale Trainingsdaten)
 
-3 iterative Closed-Loop-Durchlaeufe waehrend der Sim-Visuals-Angleichung an die echten Trainingsfotos:
+Vorlauf: lokales Action-Head-only-Finetuning (Backbone eingefroren), 2 Episoden a 100 Steps,
+0/2 -- [`eval_results/unifolm_vla_action_head_only/`](../../eval_results/unifolm_vla_action_head_only/).
+
+Danach volles Finetuning auf KISSKI und 4 iterative Closed-Loop-Durchlaeufe waehrend der
+Sim-Visuals-Angleichung an die echten Trainingsfotos (Ergebnisse unter `eval_results/unifolm_vla_real_kisski_v*/`):
 
 | Iteration | Aenderung | Ergebnis |
 |---|---|---|
+| v1_baseline | Ausgangszustand (Standard-Szene, weisse Haende) | 0/5 |
 | v2_blackhands | Schwarze Dex3-Haende (statt Standard-Material) | 0/5 |
 | v3_scenefix | Tisch/Wuerfel/Hintergrund an Teleop-Referenzfoto angeglichen | 0/5 |
 | v4_softarms | Arm-Actuator-Gains weicher gestellt | 0/5 |

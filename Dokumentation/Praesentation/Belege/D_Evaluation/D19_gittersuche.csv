@@ -1,0 +1,17 @@
+Zelle,Arm_Damping,Horizon,Geschwindigkeit_%,Glaettung_alpha,Erfolge,Episoden,Schritte_Mittel,Episoden_vor_Zeitlimit_beendet,Quelle
+d10_h16_v025_s03,1.0,16,25,0.3,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h16_v025_s03/results.json
+d10_h16_v025_s10,1.0,16,25,1.0,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h16_v025_s10/results.json
+d10_h16_v10_s03,1.0,16,100,0.3,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h16_v10_s03/results.json
+d10_h16_v10_s10,1.0,16,100,1.0,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h16_v10_s10/results.json
+d10_h4_v025_s03,1.0,4,25,0.3,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h4_v025_s03/results.json
+d10_h4_v025_s10,1.0,4,25,1.0,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h4_v025_s10/results.json
+d10_h4_v10_s03,1.0,4,100,0.3,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h4_v10_s03/results.json
+d10_h4_v10_s10,1.0,4,100,1.0,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d10_h4_v10_s10/results.json
+d200_h16_v025_s03,20.0,16,25,0.3,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h16_v025_s03/results.json
+d200_h16_v025_s10,20.0,16,25,1.0,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h16_v025_s10/results.json
+d200_h16_v10_s03,20.0,16,100,0.3,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h16_v10_s03/results.json
+d200_h16_v10_s10,20.0,16,100,1.0,0,5,512.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h16_v10_s10/results.json
+d200_h4_v025_s03,20.0,4,25,0.3,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v025_s03/results.json
+d200_h4_v025_s10,20.0,4,25,1.0,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v025_s10/results.json
+d200_h4_v10_s03,20.0,4,100,0.3,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v10_s03/results.json
+d200_h4_v10_s10,20.0,4,100,1.0,0,5,500.0,0,eval_results/groot_cubestack/validation_v4_grid_search/d200_h4_v10_s10/results.json

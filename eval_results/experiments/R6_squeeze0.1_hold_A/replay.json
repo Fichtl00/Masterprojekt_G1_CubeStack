@@ -1,0 +1,1049 @@
+{
+ "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+ "hand_source": "recorded_action",
+ "hand_gain": 1.0,
+ "label_fps": 30.0,
+ "label_phase": "dataset",
+ "hand_label_resample": "hold",
+ "exec_hand_resample": "hold",
+ "hand_squeeze_label": 0.1,
+ "hand_grip_template": false,
+ "hand_poses_json": "/workspace/mp/eval_results/data_diff/hand_poses.json",
+ "diag": {
+  "cube_friction": null,
+  "finger_friction": null,
+  "cube_mass": null
+ },
+ "hand_joint_limits_env_order": [
+  [
+   -0.942477822303772,
+   0.942477822303772
+  ],
+  [
+   -0.6357361078262329,
+   0.9586220979690552
+  ],
+  [
+   0.08726650476455688,
+   1.6580626964569092
+  ],
+  [
+   -1.49225652217865,
+   -0.07853984832763672
+  ],
+  [
+   -1.6580626964569092,
+   -0.08726650476455688
+  ],
+  [
+   -1.49225652217865,
+   -0.07853984832763672
+  ],
+  [
+   -1.6580626964569092,
+   -0.08726650476455688
+  ],
+  [
+   -0.942477822303772,
+   0.942477822303772
+  ],
+  [
+   -0.9586220979690552,
+   0.6357361078262329
+  ],
+  [
+   -1.6580626964569092,
+   -0.08726650476455688
+  ],
+  [
+   0.07853984832763672,
+   1.49225652217865
+  ],
+  [
+   0.08726650476455688,
+   1.6580626964569092
+  ],
+  [
+   0.07853984832763672,
+   1.49225652217865
+  ],
+  [
+   0.08726650476455688,
+   1.6580626964569092
+  ]
+ ],
+ "num_episodes": 16,
+ "num_success": 7,
+ "arm_tracking_mae_rad": 0.003553222623928801,
+ "hand_tracking_mae_rad": 0.03702084964606911,
+ "phase_rates": {
+  "reach": 1.0,
+  "contact": 1.0,
+  "grip_closed": 0.062,
+  "lift": 1.0,
+  "place_2": 0.812,
+  "place_3": 0.438
+ },
+ "episodes": [
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_1",
+   "demo_steps": 418,
+   "steps": 468,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0032293363475621607,
+   "arm_tracking_max_rad": 0.009069137196777212,
+   "hand_tracking_mae_rad": 0.037422653287649155,
+   "hand_tracking_max_rad": 0.0478023961186409,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0127,
+    "cube_yellow": 0.049,
+    "cube_green": 0.1048
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 54,
+   "phase_contact_step": 54,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 62,
+   "phase_place_2_step": 179,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.07,
+   "max_hold_s": 1.14,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 1.16,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0446,
+   "max_closure": [
+    0.466,
+    0.51
+   ],
+   "max_cmd_closure": [
+    0.475,
+    0.507
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_3",
+   "demo_steps": 357,
+   "steps": 330,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004124704025892987,
+   "arm_tracking_max_rad": 0.27943805120996246,
+   "hand_tracking_mae_rad": 0.03296544402837753,
+   "hand_tracking_max_rad": 0.2270498275756836,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1531,
+    "cube_yellow": 0.151,
+    "cube_green": 0.0653
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 36,
+   "phase_contact_step": 39,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 75,
+   "phase_place_2_step": 187,
+   "phase_place_3_step": 329,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1332,
+   "max_hold_s": 0.96,
+   "max_grip_closed_s": 0.2,
+   "max_pinch_s": 1.1,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0415,
+   "max_closure": [
+    0.418,
+    0.968
+   ],
+   "max_cmd_closure": [
+    0.421,
+    1.094
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_4",
+   "demo_steps": 334,
+   "steps": 384,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0030332456724665746,
+   "arm_tracking_max_rad": 0.01411858031393162,
+   "hand_tracking_mae_rad": 0.028749680146574974,
+   "hand_tracking_max_rad": 0.037982743233442307,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0845,
+    "cube_yellow": 0.0512,
+    "cube_green": 0.0857
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 34,
+   "phase_contact_step": 34,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 43,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0815,
+   "max_hold_s": 0.68,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.8,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0414,
+   "max_closure": [
+    0.441,
+    0.603
+   ],
+   "max_cmd_closure": [
+    0.443,
+    0.688
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_6",
+   "demo_steps": 330,
+   "steps": 316,
+   "success": true,
+   "arm_tracking_mae_rad": 0.0034532533358215163,
+   "arm_tracking_max_rad": 0.19695916120517293,
+   "hand_tracking_mae_rad": 0.03385770693421364,
+   "hand_tracking_max_rad": 0.19283251464366913,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1507,
+    "cube_yellow": 0.1945,
+    "cube_green": 0.0741
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 52,
+   "phase_contact_step": 52,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 62,
+   "phase_place_2_step": 154,
+   "phase_place_3_step": 315,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1626,
+   "max_hold_s": 1.18,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 1.44,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0377,
+   "max_closure": [
+    0.432,
+    0.482
+   ],
+   "max_cmd_closure": [
+    0.435,
+    0.487
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_0",
+   "demo_steps": 360,
+   "steps": 410,
+   "success": false,
+   "arm_tracking_mae_rad": 0.002832097007615791,
+   "arm_tracking_max_rad": 0.00772350408535982,
+   "hand_tracking_mae_rad": 0.032915905117988586,
+   "hand_tracking_max_rad": 0.050411101430654526,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0124,
+    "cube_yellow": 0.041,
+    "cube_green": 0.0059
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 33,
+   "phase_contact_step": 48,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 82,
+   "phase_place_2_step": 183,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1186,
+   "max_hold_s": 1.74,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 2.06,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0457,
+   "max_closure": [
+    0.411,
+    0.477
+   ],
+   "max_cmd_closure": [
+    0.417,
+    0.642
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_1",
+   "demo_steps": 289,
+   "steps": 277,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003970451595567037,
+   "arm_tracking_max_rad": 0.2949382409819269,
+   "hand_tracking_mae_rad": 0.03876961022615433,
+   "hand_tracking_max_rad": 0.15720193088054657,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1753,
+    "cube_yellow": 0.1418,
+    "cube_green": 0.0596
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": true,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 48,
+   "phase_contact_step": 48,
+   "phase_grip_closed_step": 58,
+   "phase_lift_step": 58,
+   "phase_place_2_step": 154,
+   "phase_place_3_step": 276,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1346,
+   "max_hold_s": 0.92,
+   "max_grip_closed_s": 0.4,
+   "max_pinch_s": 1.04,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.044,
+   "max_closure": [
+    0.427,
+    0.905
+   ],
+   "max_cmd_closure": [
+    0.44,
+    0.932
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_10",
+   "demo_steps": 333,
+   "steps": 383,
+   "success": false,
+   "arm_tracking_mae_rad": 0.002658194495035805,
+   "arm_tracking_max_rad": 0.007686787952912884,
+   "hand_tracking_mae_rad": 0.03956174850463867,
+   "hand_tracking_max_rad": 0.05159442499279976,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0075,
+    "cube_yellow": 0.0709,
+    "cube_green": 0.0041
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 60,
+   "phase_contact_step": 60,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 64,
+   "phase_place_2_step": 158,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1073,
+   "max_hold_s": 2.3,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 2.54,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0421,
+   "max_closure": [
+    0.419,
+    0.504
+   ],
+   "max_cmd_closure": [
+    0.432,
+    0.496
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_11",
+   "demo_steps": 303,
+   "steps": 286,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004323579908503228,
+   "arm_tracking_max_rad": 0.3087501755549706,
+   "hand_tracking_mae_rad": 0.04060569778084755,
+   "hand_tracking_max_rad": 0.2210884988307953,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1347,
+    "cube_yellow": 0.1805,
+    "cube_green": 0.0731
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 34,
+   "phase_contact_step": 37,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 135,
+   "phase_place_2_step": 148,
+   "phase_place_3_step": 285,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1315,
+   "max_hold_s": 0.82,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.98,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0402,
+   "max_closure": [
+    0.419,
+    0.521
+   ],
+   "max_cmd_closure": [
+    0.427,
+    0.521
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_2",
+   "demo_steps": 422,
+   "steps": 472,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0028069712688600723,
+   "arm_tracking_max_rad": 0.008632333793987833,
+   "hand_tracking_mae_rad": 0.03722226992249489,
+   "hand_tracking_max_rad": 0.04155625030398369,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0206,
+    "cube_yellow": 0.0454,
+    "cube_green": 0.0413
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 34,
+   "phase_contact_step": 34,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 67,
+   "phase_place_2_step": 177,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1246,
+   "max_hold_s": 1.44,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 2.0,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0455,
+   "max_closure": [
+    0.427,
+    0.497
+   ],
+   "max_cmd_closure": [
+    0.436,
+    0.496
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_3",
+   "demo_steps": 336,
+   "steps": 309,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004191873643956364,
+   "arm_tracking_max_rad": 0.3398292766739836,
+   "hand_tracking_mae_rad": 0.03897930681705475,
+   "hand_tracking_max_rad": 0.26307934522628784,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1369,
+    "cube_yellow": 0.1325,
+    "cube_green": 0.0632
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 53,
+   "phase_contact_step": 53,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 63,
+   "phase_place_2_step": 158,
+   "phase_place_3_step": 308,
+   "grip_closed_available": true,
+   "max_lift_m": 0.1208,
+   "max_hold_s": 0.82,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 1.02,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0477,
+   "max_closure": [
+    0.432,
+    0.53
+   ],
+   "max_cmd_closure": [
+    0.44,
+    0.532
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_4",
+   "demo_steps": 279,
+   "steps": 329,
+   "success": false,
+   "arm_tracking_mae_rad": 0.004825657384903129,
+   "arm_tracking_max_rad": 0.010364838218083606,
+   "hand_tracking_mae_rad": 0.03266950696706772,
+   "hand_tracking_max_rad": 0.04415953531861305,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0397,
+    "cube_yellow": 0.0455,
+    "cube_green": 0.1404
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 41,
+   "phase_contact_step": 41,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 49,
+   "phase_place_2_step": 119,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0619,
+   "max_hold_s": 0.64,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.74,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0425,
+   "max_closure": [
+    0.477,
+    0.496
+   ],
+   "max_cmd_closure": [
+    0.497,
+    0.497
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_5",
+   "demo_steps": 308,
+   "steps": 275,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004190381220475883,
+   "arm_tracking_max_rad": 0.3119728265053016,
+   "hand_tracking_mae_rad": 0.03753558173775673,
+   "hand_tracking_max_rad": 0.26058152318000793,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1254,
+    "cube_yellow": 0.1643,
+    "cube_green": 0.0657
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 31,
+   "phase_contact_step": 36,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 156,
+   "phase_place_2_step": 168,
+   "phase_place_3_step": 274,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0933,
+   "max_hold_s": 0.92,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.94,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.043,
+   "max_closure": [
+    0.426,
+    0.468
+   ],
+   "max_cmd_closure": [
+    0.433,
+    0.468
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_6",
+   "demo_steps": 325,
+   "steps": 375,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0031047531330361936,
+   "arm_tracking_max_rad": 0.009539604674847355,
+   "hand_tracking_mae_rad": 0.040768615901470184,
+   "hand_tracking_max_rad": 0.049189548939466476,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0077,
+    "cube_yellow": 0.1816,
+    "cube_green": 0.0927
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 49,
+   "phase_contact_step": 49,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 59,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0317,
+   "max_hold_s": 0.62,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.78,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0399,
+   "max_closure": [
+    0.442,
+    0.489
+   ],
+   "max_cmd_closure": [
+    0.44,
+    0.487
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_7",
+   "demo_steps": 311,
+   "steps": 361,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0030033019769179227,
+   "arm_tracking_max_rad": 0.009090122862142483,
+   "hand_tracking_mae_rad": 0.040721505880355835,
+   "hand_tracking_max_rad": 0.047463078051805496,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0167,
+    "cube_yellow": 0.0609,
+    "cube_green": 0.1155
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": false,
+   "phase_place_3": false,
+   "phase_reach_step": 57,
+   "phase_contact_step": 57,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 66,
+   "phase_place_2_step": -1,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.0985,
+   "max_hold_s": 2.2,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 2.54,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0441,
+   "max_closure": [
+    0.423,
+    0.478
+   ],
+   "max_cmd_closure": [
+    0.421,
+    0.475
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_8",
+   "demo_steps": 319,
+   "steps": 369,
+   "success": false,
+   "arm_tracking_mae_rad": 0.003040308263356194,
+   "arm_tracking_max_rad": 0.006656992228402358,
+   "hand_tracking_mae_rad": 0.03969931975007057,
+   "hand_tracking_max_rad": 0.055605608969926834,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.025,
+    "cube_yellow": 0.0525,
+    "cube_green": 0.0993
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": false,
+   "phase_reach_step": 59,
+   "phase_contact_step": 59,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 76,
+   "phase_place_2_step": 170,
+   "phase_place_3_step": -1,
+   "grip_closed_available": true,
+   "max_lift_m": 0.052,
+   "max_hold_s": 0.68,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 0.9,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0468,
+   "max_closure": [
+    0.406,
+    0.505
+   ],
+   "max_cmd_closure": [
+    0.412,
+    0.504
+   ]
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_9",
+   "demo_steps": 301,
+   "steps": 280,
+   "success": true,
+   "arm_tracking_mae_rad": 0.00406345270288995,
+   "arm_tracking_max_rad": 0.3002809465180949,
+   "hand_tracking_mae_rad": 0.03988904133439064,
+   "hand_tracking_max_rad": 0.23230719566345215,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1298,
+    "cube_yellow": 0.1888,
+    "cube_green": 0.0612
+   },
+   "phase_reach": true,
+   "phase_contact": true,
+   "phase_grip_closed": false,
+   "phase_lift": true,
+   "phase_place_2": true,
+   "phase_place_3": true,
+   "phase_reach_step": 61,
+   "phase_contact_step": 61,
+   "phase_grip_closed_step": -1,
+   "phase_lift_step": 150,
+   "phase_place_2_step": 159,
+   "phase_place_3_step": 279,
+   "grip_closed_available": true,
+   "max_lift_m": 0.094,
+   "max_hold_s": 0.78,
+   "max_grip_closed_s": 0.0,
+   "max_pinch_s": 1.04,
+   "hand_moved": [
+    true,
+    true
+   ],
+   "phase_thresholds": {
+    "cube_size": 0.04,
+    "reach_d": 0.08,
+    "contact_d": 0.065,
+    "moved_d": 0.03,
+    "lift_closure_th": 0.36,
+    "lift_dz": 0.02,
+    "settle_steps": 25,
+    "force_gap": 0.02,
+    "hold_steps": 10,
+    "grip_closure_th": 0.7,
+    "grip_steps": 15,
+    "step_dt": 0.02
+   },
+   "min_hand_cube_dist_m": 0.0427,
+   "max_closure": [
+    0.407,
+    0.477
+   ],
+   "max_cmd_closure": [
+    0.414,
+    0.479
+   ]
+  }
+ ]
+}

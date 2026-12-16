@@ -1,7 +1,9 @@
 # GR00T vs. UniFolm-VLA: Architektur- und Modellvergleich
 
 Vergleich der beiden Closed-Loop-Eval-Setups fuer G1-Manipulation in Isaac Lab -- NVIDIA
-GR00T N1.7 (Referenz Korb ausladen) vs. UniFolm-VLA (Cube Stacking). Ergaenzt
+GR00T N1.7 (fruehes Pose-Space-Setup mit Pink-IK, nicht oeffentliche Pick-and-Place-Umgebung) vs.
+UniFolm-VLA (Cube Stacking). Das GR00T-Eval-Skript dieses Vergleichs ist der Vorlaeufer von
+`scripts/tools/eval_cubestack_groot.py` und wird hier mit diesem Namen bezeichnet. Ergaenzt
 `cube_stack_eval_env.md` (dort die Detail-Debug-Historie der Cube-Stack-Envs) um eine
 fokussierte Gegenueberstellung der beiden Kommunikationsarchitekturen UND der beiden
 Modelle/Aktionsformate.
@@ -53,7 +55,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   subgraph C2["Container: isaac-lab-base"]
-    EV["eval_referenz_korb_ausladen.py<br/>(EIN Prozess: Sim + Eval-Loop<br/>im selben Python-Prozess)"]
+    EV["eval_cubestack_groot.py (Vorlaeufer)<br/>(EIN Prozess: Sim + Eval-Loop<br/>im selben Python-Prozess)"]
   end
   subgraph H2["Host: conda env 'Isaac-GR00T'"]
     GS["run_gr00t_server.py<br/>(GR00T N1.7 Policy Server)"]
@@ -107,7 +109,7 @@ flowchart LR
 | | A) Unitree Sim + UniFolm-VLA | B) Isaac Sim + GR00T | C) Isaac Sim + UniFolm-VLA |
 |---|---|---|---|
 | Sim-Framework | unitree_sim_isaaclab (eigen) | isaaclab_tasks (unser Env) | isaaclab_tasks (unser Env) |
-| Sim-seitiges Script | `sim_main.py` (vorhanden) | `eval_referenz_korb_ausladen.py` (unser Script, treibt alles) | neue Bruecke (unser Script, nur Sim-Seite) |
+| Sim-seitiges Script | `sim_main.py` (vorhanden) | `eval_cubestack_groot.py` bzw. Vorlaeufer (unser Script, treibt alles) | neue Bruecke (unser Script, nur Sim-Seite) |
 | Transport | SHM | ZMQ | SHM |
 | Prozess-Modell | 2 unabhaengige Prozesse | 1 Prozess (Sim=Eval-Loop) + Remote-Server | 2 unabhaengige Prozesse |
 | Action-Space-Match | Unklar/moeglicherweise falsch (s.o.) | Perfekt (purpose-built) | Kein Match -- braucht Konvertierung |
@@ -117,7 +119,7 @@ flowchart LR
 
 ## 1. Kommunikationsarchitektur
 
-|  | **GR00T** (`eval_referenz_korb_ausladen.py`) | **UniFolm-VLA** (`cubestack_jointspace_unifolm_vla_bridge.py` + `vla_dds_client.py`) |
+|  | **GR00T** (`eval_cubestack_groot.py` bzw. Vorlaeufer) | **UniFolm-VLA** (`cubestack_jointspace_unifolm_vla_bridge.py` + `vla_dds_client.py`) |
 |---|---|---|
 | Transport | ZMQ (REQ/REP, msgpack, Netzwerk-Socket) | `multiprocessing.shared_memory` (`/dev/shm`) |
 | Muster | Synchrones Request/Response (RPC) | Asynchrones Publish/Poll (kein Request/Response) |
@@ -142,7 +144,7 @@ Der eigentliche Unterschied liegt aber nicht in der Transportschicht, sondern im
 **Aktionsformat der beiden Modelle** -- und hier gab es waehrend der Entwicklung einen
 echten Irrtum, der erst durch einen Live-Test aufgedeckt wurde.
 
-|  | **GR00T N1.7** (Referenz Korb ausladen) | **UniFolm-VLA** (`g1_stack_block`, `UnifoLM-VLA-Base`) |
+|  | **GR00T N1.7** (fruehes Pose-Space-Setup) | **UniFolm-VLA** (`g1_stack_block`, `UnifoLM-VLA-Base`) |
 |---|---|---|
 | Aktionsraum | Pose-Space -- Pink-IK-basiert | Pose-Space -- **ebenfalls**, aber anderes Encoding |
 | Dimensionen | 28: `left_arm`(7=pos3+quat4) + `right_arm`(7) + `left_hand`(7 rohe Fingerziele) + `right_hand`(7) | **23** (per Live-Check bestaetigt: `Model action dim: 23 \| proprio dim: 23`): `left_xyz`(3) + `left_rot6d`(6) + `right_xyz`(3) + `right_rot6d`(6) + `waist5`(5, buendelt Taille + beide Greifer-Skalare) |

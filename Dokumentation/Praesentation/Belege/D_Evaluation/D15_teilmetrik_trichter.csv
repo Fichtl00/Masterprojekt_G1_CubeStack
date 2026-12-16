@@ -1,0 +1,162 @@
+Modell,Ordner,Teilmetrik,Anzahl,n,Anteil,Quelle
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,reach,3,3,1.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,contact,3,3,1.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,grip_closed,0,3,0.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,lift,3,3,1.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,place_2,0,3,0.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,place_3,0,3,0.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (A)
+3 Ep.",X1_short2_wide_A,success,0,3,0.0,eval_results/experiments/X1_short2_wide_A/results.json
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,reach,6,6,1.0,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,contact,6,6,1.0,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,grip_closed,0,6,0.0,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,lift,5,6,0.833,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,place_2,1,6,0.167,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,place_3,0,6,0.0,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+"Expert-Mix 30k (B)
+6 Ep.
+(npz)",X1_s20_wide_B,success,0,6,0.0,eval_results/experiments/X1_s20_wide_B/logs/episode_*.npz + eval_results/experiments/X1_s20_wide_B/logs/eval_v6_X1_s20_wide_B.log
+Expert-Mix 40k (B),X1c_10000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,contact,8,10,0.8,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,lift,0,10,0.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,place_2,0,10,0.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 40k (B),X1c_10000_wide_B,success,0,10,0.0,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,reach,9,10,0.9,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,contact,9,10,0.9,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,lift,2,10,0.2,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,place_2,0,10,0.0,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 50k (B),X1c_20000_wide_B,success,0,10,0.0,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,reach,9,10,0.9,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,contact,9,10,0.9,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,lift,3,10,0.3,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,place_2,1,10,0.1,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 60k (B),X1c_30000_wide_B,success,1,10,0.1,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,lift,7,10,0.7,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,place_2,1,10,0.1,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 70k (B),X1c_40000_wide_B,success,1,10,0.1,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,lift,5,10,0.5,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,place_2,2,10,0.2,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 80k (B),X1c_50000_wide_B,success,1,10,0.1,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,lift,7,10,0.7,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,place_2,3,10,0.3,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 90k (B),X1c_60000_wide_B,success,1,10,0.1,eval_results/experiments/X1c_60000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,reach,9,10,0.9,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,contact,6,10,0.6,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,lift,0,10,0.0,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,place_2,0,10,0.0,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 10k (B)",X1h40_10000_wide_B,success,0,10,0.0,eval_results/experiments/X1h40_10000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,reach,10,10,1.0,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,contact,10,10,1.0,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,lift,4,10,0.4,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,place_2,2,10,0.2,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 20k (B)",X1h40_20000_wide_B,success,0,10,0.0,eval_results/experiments/X1h40_20000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,reach,10,10,1.0,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,contact,10,10,1.0,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,lift,4,10,0.4,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,place_2,3,10,0.3,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,place_3,3,10,0.3,eval_results/experiments/X1h40_30000_wide_B/results.json
+"Expert-Mix
+Chunk-40 30k (B)",X1h40_30000_wide_B,success,3,10,0.3,eval_results/experiments/X1h40_30000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,contact,8,10,0.8,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,lift,0,10,0.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,place_2,0,10,0.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 100k (B),X1c2_10000_wide_B,success,0,10,0.0,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,lift,5,10,0.5,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,place_2,1,10,0.1,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 110k (B),X1c2_20000_wide_B,success,0,10,0.0,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,lift,7,10,0.7,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,place_2,1,10,0.1,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,place_3,0,10,0.0,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 120k (B),X1c2_30000_wide_B,success,0,10,0.0,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,lift,5,10,0.5,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,place_2,1,10,0.1,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 130k (B),X1c2_40000_wide_B,success,1,10,0.1,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,lift,7,10,0.7,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,place_2,6,10,0.6,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,place_3,1,10,0.1,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 140k (B),X1c2_50000_wide_B,success,1,10,0.1,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,reach,10,10,1.0,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,contact,10,10,1.0,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,grip_closed,0,10,0.0,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,lift,9,10,0.9,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,place_2,5,10,0.5,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,place_3,5,10,0.5,eval_results/experiments/X1c2_60000_wide_B/results.json
+Expert-Mix 150k (B),X1c2_60000_wide_B,success,5,10,0.5,eval_results/experiments/X1c2_60000_wide_B/results.json

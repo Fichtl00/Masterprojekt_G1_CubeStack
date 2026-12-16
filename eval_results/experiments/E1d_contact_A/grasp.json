@@ -1,0 +1,110 @@
+{
+ "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+ "args": {
+  "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+  "num_trials": 1,
+  "seed": 0,
+  "cube": "cube_red",
+  "side": "auto",
+  "xy_range": 0.03,
+  "hand": "template",
+  "hand_poses_json": "/workspace/mp/eval_results/data_diff/hand_poses.json",
+  "grasp_rel": "/workspace/mp/exp/grasp_rel.npy",
+  "grasp_offset": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pre_dz": 0.08,
+  "lift_dz": 0.1,
+  "success_dz": 0.08,
+  "t_pre": 1.5,
+  "t_descend": 0.6,
+  "t_close": 0.5,
+  "t_lift": 1.0,
+  "t_hold": 2.0,
+  "urdf": "/workspace/mp/exp/g1_29dof_with_hand_only_kinematics.urdf",
+  "diag_cube_friction": null,
+  "diag_finger_friction": null,
+  "diag_cube_mass": null,
+  "results_file": "/workspace/mp/exp/E1d_contact_A/grasp.json",
+  "log_dir": "/workspace/mp/exp/E1d_contact_A/logs",
+  "video_dir": null,
+  "contact_diag": true,
+  "enable_pinocchio": true,
+  "enable_cameras": false,
+  "xr": false,
+  "device": "cuda:0",
+  "cpu": false,
+  "verbose": false,
+  "info": false,
+  "rendering_mode": null,
+  "kit_args": "",
+  "anim_recording_enabled": false,
+  "anim_recording_start_time": 0,
+  "anim_recording_stop_time": 10,
+  "headless": true,
+  "hide_ui": true,
+  "create_new_stage": false,
+  "physics_gpu": 0,
+  "active_gpu": 0
+ },
+ "lift_rate": 0.0,
+ "num_trials": 1,
+ "trials": [
+  {
+   "trial": 0,
+   "side": "right",
+   "shift_xy": [
+    0.0082,
+    -0.0138
+   ],
+   "lift": false,
+   "dz_end_m": 0.0773,
+   "dz_max_m": 0.0783,
+   "dz_min_hold_m": 0.0773,
+   "ik_err_max_m": 0.022,
+   "closure_state_hold": 0.869,
+   "cube_xy_push_before_lift_m": 0.0025
+  }
+ ],
+ "diag": {
+  "robot_shape_materials_unique": [
+   [
+    0.5,
+    0.5,
+    0.0
+   ],
+   [
+    1.5,
+    1.2000000476837158,
+    0.0
+   ]
+  ],
+  "cube_shape_materials": [
+   [
+    3.0,
+    2.5,
+    0.0
+   ]
+  ],
+  "cube_friction_combine_mode": "max",
+  "cube_contact_offset": 0.01,
+  "cube_rest_offset": 0.0,
+  "cube_mass": 0.05000000074505806,
+  "robot_solver_position_iterations": 8,
+  "robot_solver_velocity_iterations": 1,
+  "finger_friction_event": {
+   "static_friction_range": [
+    1.5,
+    1.5
+   ],
+   "dynamic_friction_range": [
+    1.2,
+    1.2
+   ]
+  },
+  "physics_dt": 0.005,
+  "decimation": 4
+ }
+}

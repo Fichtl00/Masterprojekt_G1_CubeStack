@@ -34,7 +34,7 @@ Die Auswertung prüft Episodenzahl, eindeutige Episoden-IDs, boolesche Erfolgswe
 
 ## Neue Simulation und frühere Evaluator-Version
 
-Die vorliegenden Rollouts stammen aus den [Projekt-Evaluatoren](../../Simulation/Custom_Scripts_Env_Anpassungen/). Für neue GR00T- oder UnifoLM-Läufe die dortigen Skripte und passenden Modellserver verwenden. Die obige Offline-Auswertung benötigt weder GPU noch Checkpoint. Datengrundlage dieses Berichts ist der Ordner `eval_results/` im Commit `23e71440ec04f1f0de2526143a5e7d57a6bd5f7d`.
+Die vorliegenden Rollouts stammen aus den [Projekt-Evaluatoren](../../Simulation/README.md) (`Simulation/IsaacLab/scripts/tools/eval_cubestack_*.py`). Für neue GR00T- oder UnifoLM-Läufe die dortigen Skripte und passenden Modellserver verwenden. Die obige Offline-Auswertung benötigt weder GPU noch Checkpoint. Datengrundlage dieses Berichts ist der Ordner `eval_results/` im Commit `23e71440ec04f1f0de2526143a5e7d57a6bd5f7d`.
 
 Das frühere modulare Framework v0.3 liegt mit seinen Tests bei. Einen lokalen Funktionstest mit künstlicher Umgebung aus diesem Ordner starten:
 

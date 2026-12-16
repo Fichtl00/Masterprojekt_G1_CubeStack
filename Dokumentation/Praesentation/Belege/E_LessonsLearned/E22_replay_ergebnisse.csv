@@ -1,0 +1,19 @@
+id,variante,physik,erfolg,episoden,zeit,gruppe,quelle
+R1,"Hand = erreichter Folgezustand q[t+1] (altes Label), 50 Hz",A,0,16,2026-12-13 17:20,alt,eval_results/replay_upper_bound/replay_hand_next_state.json
+R2,"R1 × Gain 1,2",A,0,16,2026-12-13 17:28,alt,eval_results/replay_upper_bound/replay_hand_next_state_gain_1.2.json
+R2,"R1 × Gain 1,5",A,0,16,2026-12-13 17:33,alt,eval_results/replay_upper_bound/replay_hand_next_state_gain_1.5.json
+R2,"R1 × Gain 2,0",A,0,16,2026-12-13 17:38,alt,eval_results/replay_upper_bound/replay_hand_next_state_gain_2.0.json
+R3,"Hand = kommandiertes Teleop-Ziel, 50 Hz",A,10,16,2026-12-13 17:20,fix,eval_results/replay_upper_bound/replay_hand_recorded_action.json
+R4,"R3 auf 30 Hz, linear zurück auf 50 Hz",A,6,16,2026-12-13 17:44,30hz,eval_results/replay_upper_bound/replay_hand_recorded_action_30hz.json
+R3b,"R3 wiederholt, mit Phasenmetrik",A,10,16,2026-12-13 21:05,fix,eval_results/experiments/R3b_calib/summary.json
+R5c,"30 Hz linear, Ausführung mit Hold",A,9,16,2026-12-13 23:40,30hz,eval_results/experiments/R5c_linear_A/summary.json
+R5b,30 Hz Max-Schließen,A,7,16,2026-12-13 23:47,30hz,eval_results/experiments/R5b_maxclose_A/summary.json
+R5a,30 Hz Hold-Abtastung (Sieger),A,11,16,2026-12-14 00:09,30hz,eval_results/experiments/R5a_hold_A/summary.json
+R5a_rep,R5a identisch wiederholt,A,11,16,2026-12-14 00:09,30hz,eval_results/experiments/R5a_hold_A_rep/summary.json
+R6t,Real-Greifvorlage (starker Griff),A,0,16,2026-12-13 23:51,stark,eval_results/experiments/R6t_template_hold_A/summary.json
+R6i,"Intervall-Squeeze δ 0,5",A,0,16,2026-12-14 00:20,stark,eval_results/experiments/R6i_squeeze0.5_A/summary.json
+D4,"Datensatz v2hold, Replay aus den Datensatz-Dateien",A,11,16,2026-12-14 00:43,30hz,eval_results/experiments/V2hold_replay_A/summary.json
+E4_gate,"Experte synth_expert_v1, Labels (Physik A)",A,86,100,2026-12-15 05:12,experte,eval_results/experiments/E4_gate/gate.json
+E4_gate,"Experte synth_expert_v1, Labels (Physik B)",B,95,100,2026-12-15 05:12,experte,eval_results/experiments/E4_gate/gate.json
+E4_gate_exec,"Experte, ausgeführte Aktionen (Physik A)",A,96,100,2026-12-15 04:58,experte,eval_results/experiments/E4_gate/replay_executed/replay_exec_A1-4.json
+E4_gate_exec,"Experte, ausgeführte Aktionen (Physik B)",B,99,100,2026-12-15 05:11,experte,eval_results/experiments/E4_gate/replay_executed/replay_exec_B1-4.json

@@ -1,0 +1,80 @@
+{
+  "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+  "num_episodes": 5,
+  "num_success": 0,
+  "success_rate": 0.0,
+  "hand_action_multiplier": 1.0,
+  "action_smoothing_alpha": 1.0,
+  "action_horizon": 16,
+  "executor": {
+    "env_fps": 50.0,
+    "policy_fps": 30.0,
+    "exec_horizon": 16,
+    "replan_every_env_steps": 27,
+    "temporal_ensemble_m": null,
+    "ema_alpha": 1.0
+  },
+  "actuators": "teleop",
+  "episodes": [
+    {
+      "episode": 1,
+      "success": false,
+      "num_steps": 600,
+      "duration_s": 136.16,
+      "success_step": -1,
+      "reset_max_dev_rad": 0.0753,
+      "arm_vel_rms": 0.5452398657798767,
+      "arm_jerk_rms": 2403.048828125,
+      "arm_target_jump_max": 0.16683429479599,
+      "arm_target_jump_p99": 0.09305645674467053
+    },
+    {
+      "episode": 2,
+      "success": false,
+      "num_steps": 600,
+      "duration_s": 123.83,
+      "success_step": -1,
+      "reset_max_dev_rad": 0.0753,
+      "arm_vel_rms": 0.5540499687194824,
+      "arm_jerk_rms": 2445.64013671875,
+      "arm_target_jump_max": 0.16116219758987427,
+      "arm_target_jump_p99": 0.09792791903018934
+    },
+    {
+      "episode": 3,
+      "success": false,
+      "num_steps": 600,
+      "duration_s": 133.07,
+      "success_step": -1,
+      "reset_max_dev_rad": 0.0753,
+      "arm_vel_rms": 0.509613037109375,
+      "arm_jerk_rms": 2214.2255859375,
+      "arm_target_jump_max": 0.1498979926109314,
+      "arm_target_jump_p99": 0.07602876394987104
+    },
+    {
+      "episode": 4,
+      "success": false,
+      "num_steps": 600,
+      "duration_s": 110.05,
+      "success_step": -1,
+      "reset_max_dev_rad": 0.0753,
+      "arm_vel_rms": 0.5366382002830505,
+      "arm_jerk_rms": 2403.7802734375,
+      "arm_target_jump_max": 0.11968910694122314,
+      "arm_target_jump_p99": 0.09270958095788953
+    },
+    {
+      "episode": 5,
+      "success": false,
+      "num_steps": 600,
+      "duration_s": 60.32,
+      "success_step": -1,
+      "reset_max_dev_rad": 0.0753,
+      "arm_vel_rms": 0.5198277235031128,
+      "arm_jerk_rms": 2208.233154296875,
+      "arm_target_jump_max": 0.0970083475112915,
+      "arm_target_jump_p99": 0.0821375760436057
+    }
+  ]
+}

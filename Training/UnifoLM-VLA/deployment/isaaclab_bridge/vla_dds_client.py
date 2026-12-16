@@ -22,8 +22,9 @@ from PIL import Image
 from qwen_vl_utils import process_vision_info
 
 
-VLA_ROOT = Path("/home/omniverse-2/unifolm-vla/unifolm-vla")
-SIM_ROOT = Path("/home/omniverse-2/unitree_sim_isaaclab")
+# Pfade per Umgebungsvariable: UNIFOLM_VLA_ROOT (Default: dieses Repo-Unterverzeichnis), UNITREE_SIM_ROOT (unitree_sim_isaaclab-Checkout)
+VLA_ROOT = Path(os.environ.get("UNIFOLM_VLA_ROOT", Path(__file__).resolve().parents[2]))
+SIM_ROOT = Path(os.environ.get("UNITREE_SIM_ROOT", "unitree_sim_isaaclab"))
 
 for path in (SIM_ROOT, VLA_ROOT / "src"):
     path_str = str(path)

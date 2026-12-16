@@ -1,0 +1,13 @@
+diff --git a/gr00t/experiment/experiment.py b/gr00t/experiment/experiment.py
+index 990d915..38503cb 100755
+--- a/gr00t/experiment/experiment.py
++++ b/gr00t/experiment/experiment.py
+@@ -227,7 +227,7 @@ def run(config: Config):
+         gradient_checkpointing=config.training.gradient_checkpointing,
+         optim=config.training.optim,
+         dataloader_num_workers=config.training.dataloader_num_workers,
+-        report_to="wandb" if config.training.use_wandb else "none",
++        report_to=["wandb", "tensorboard"] if config.training.use_wandb else ["tensorboard"],
+         seed=config.data.seed,
+         deepspeed=deepspeed_config,
+         ddp_find_unused_parameters=False,

@@ -3,7 +3,7 @@
 ## Modell
 - Checkpoint: `cubestack_abs/checkpoint-3000` (16 synthetische Episoden, absolute Arm- und Hand-Aktionen)
 - HF: [Fichtl00/GR00T-N1.7-CubeStack-synth-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-abs)
-- Modality Config: `examples/CubeStack/cubestack_config_abs.py`
+- Modality Config: `examples/CubeStack/cubestack_config_abs.py` (im Isaac-GR00T-Checkout; Kopie in `Training/GR00T_Configs/`)
 
 ## Geänderte Settings gegenüber vorheriger Validierungsreihe
 - **Hand-Action-Multiplier: 1.2** (neu) — die 14 Handgelenk-Dimensionen der vom Modell empfangenen

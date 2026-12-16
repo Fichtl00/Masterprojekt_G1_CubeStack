@@ -1,0 +1,9 @@
+# Leichtgewichtige Umgebung für Auswertung, Datensatz-Werkzeuge und Präsentationsbelege (CPU, kein Isaac Sim).
+# Isaac Lab, GR00T und UnifoLM-VLA bringen eigene Umgebungen mit, siehe README.md, Abschnitt „Setup“.
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14
+matplotlib>=3.8
+pillow>=10
+pyyaml>=6.0
+huggingface_hub>=0.36

@@ -5,26 +5,25 @@
 checkpoint steps_24000) on the CubeStack-JointSpace task (G1 + Dex3, direct joint-space
 control, no Pink-IK).
 
-Same architecture as eval_referenz_korb_ausladen_agile.py (GR00T): ONE process drives both
-env.step() and the eval loop, talking synchronously to a policy server on the host. Unlike
-the Referenz scripts, the server here is UnifoLM-VLA's own FastAPI HTTP server
+Architecture: ONE process drives both env.step() and the eval loop, talking synchronously to
+a policy server on the host. The server here is UnifoLM-VLA's own FastAPI HTTP server
 (deployment/model_server/run_real_eval_server.py), not a ZMQ GR00T server -- and the env's
 observation/action are already in the model's training order (arm_hand_joint_pos_ordered /
 upper_body_joint_pos, see fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace.py), so no
-joint-name remap is needed the way the Referenz agile script needed one for hands.
+hand joint-name remap is needed (unlike eval_cubestack_groot.py).
 
 This replaces the async SHM bridge (cubestack_jointspace_unifolm_vla_bridge.py +
 vla_dds_client.py) for closed-loop testing: that bridge hung indefinitely in scene
 initialization with unbounded host RAM growth (~90GB before being killed), reproducible with
 both --device cpu and --device cuda, and was never actually verified end-to-end (see
-Anleitung/Masterprojekt/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md, Section 8).
+Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md, Section 8).
 
 Terminal 1 - UnifoLM-VLA HTTP server (auf dem HOST):
     conda activate unifolm-vla
-    cd /home/omniverse-2/unifolm-vla/unifolm-vla
+    cd <UNIFOLM_VLA_ROOT>   # = Training/UnifoLM-VLA
     python deployment/model_server/run_real_eval_server.py \
-        --ckpt_path /home/omniverse-2/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt \
-        --vlm_pretrained_path /home/omniverse-2/UnifoLM-VLM-Base \
+        --ckpt_path <UNIFOLM_OUTPUTS>/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt \
+        --vlm_pretrained_path <UNIFOLM_VLM_BASE> \
         --unnorm_key g1_dex3_blockstacking \
         --host 0.0.0.0 --port 8777
 
@@ -46,6 +45,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -65,6 +65,16 @@ parser.add_argument("--save_video", action="store_true", default=False, help="Sp
 parser.add_argument("--video_dir", type=str, default="/workspace/isaaclab/eval_videos_unifolm_vla")
 parser.add_argument("--video_fps", type=int, default=25)
 parser.add_argument(
+    "--action_smoothing_alpha",
+    type=float,
+    default=1.0,
+    help=(
+        "Exponential smoothing factor applied to each received action, across the whole episode"
+        " (persists across chunk boundaries): smoothed = alpha*raw + (1-alpha)*prev_smoothed."
+        " 1.0 = no smoothing (raw action)."
+    ),
+)
+parser.add_argument(
     "--enable_pinocchio",
     action="store_true",
     default=False,
@@ -74,6 +84,10 @@ parser.add_argument(
         "without Pinocchio available -- keep this flag on, same as cubestack_jointspace_unifolm_vla_bridge.py."
     ),
 )
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cubestack_chunk_executor import ChunkExecutor, add_executor_args, motion_metrics  # noqa: E402
+
+add_executor_args(parser)
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
@@ -94,6 +108,10 @@ if args_cli.enable_pinocchio:
     import isaaclab_tasks.manager_based.locomanipulation.pick_place  # noqa: F401  (registers gym task ids)
 import gymnasium as gym
 from isaaclab_tasks.utils.parse_cfg import parse_env_cfg
+from isaaclab_tasks.manager_based.locomanipulation.pick_place.g1_dex3_cfg_1_cube_stack import DATASET_INIT_STATE
+
+INIT_STATE = np.asarray(DATASET_INIT_STATE, dtype=np.float32)
+executor = None
 
 # The model was trained on 3 of the dataset's 4 cameras -- cam_right_high was deliberately
 # left out (see Masterprojekt doc, Abschnitt 2: matches Unitree's own G1 pretraining, which
@@ -207,36 +225,43 @@ def run_episode(env, client, episode):
     if args_cli.save_video:
         frames.append(make_grid_frame(env))
 
+    executor.reset()
+    q_log, a_log = [], []
+    init_q = env.obs_buf["policy"]["arm_hand_joint_pos_ordered"][0].cpu().numpy()
+    reset_max_dev = float(np.abs(init_q - INIT_STATE).max())
+    if reset_max_dev > 0.05:
+        print(f"  WARNUNG: Roboter nach Reset {reset_max_dev:.3f} rad von der Startpose entfernt")
+
     while step < args_cli.max_steps:
-        observation = build_observation(env, args_cli.instruction, args_cli.task_name)
-
-        try:
-            action_chunk = client.get_action(observation)
-        except Exception as e:
-            print(f"  Fehler bei get_action (Step {step}): {e}")
-            break
-
-        for t in range(min(args_cli.action_horizon, len(action_chunk))):
-            action = torch.tensor(action_chunk[t], dtype=torch.float32, device=env.device).unsqueeze(0)
-            _obs, _reward, terminated, truncated, _info = env.step(action)
-            step += 1
-
-            if args_cli.save_video:
-                frames.append(make_grid_frame(env))
-
-            if step % 50 == 0:
-                print(f"    Step {step}/{args_cli.max_steps}...", flush=True)
-
-            if env.termination_manager.get_term("success").any() and not success:
-                success = True
-                success_step = step
-                print(f"  Erfolg bei Step {step}!")
-
-            if terminated.any() or truncated.any():
+        if executor.needs_query(step):
+            observation = build_observation(env, args_cli.instruction, args_cli.task_name)
+            try:
+                action_chunk = client.get_action(observation)
+            except Exception as e:
+                print(f"  Fehler bei get_action (Step {step}): {e}")
                 break
-        else:
-            continue
-        break
+            executor.add_chunk(step, action_chunk)
+
+        a = executor.action(step)
+        action = torch.tensor(a, dtype=torch.float32, device=env.device).unsqueeze(0)
+        _obs, _reward, terminated, truncated, _info = env.step(action)
+        step += 1
+        a_log.append(a)
+        q_log.append(env.obs_buf["policy"]["arm_hand_joint_pos_ordered"][0].cpu().numpy())
+
+        if args_cli.save_video:
+            frames.append(make_grid_frame(env))
+
+        if step % 50 == 0:
+            print(f"    Step {step}/{args_cli.max_steps}...", flush=True)
+
+        if env.termination_manager.get_term("success").any() and not success:
+            success = True
+            success_step = step
+            print(f"  Erfolg bei Step {step}!")
+
+        if terminated.any() or truncated.any():
+            break
 
     duration = time.perf_counter() - t_start
     status = "ERFOLG" if success else "nicht erfolgreich"
@@ -251,6 +276,8 @@ def run_episode(env, client, episode):
         "num_steps": step,
         "duration_s": round(duration, 2),
         "success_step": success_step,
+        "reset_max_dev_rad": round(reset_max_dev, 4),
+        **motion_metrics(np.asarray(q_log), np.asarray(a_log), executor.env_fps),
     }
 
 
@@ -273,6 +300,18 @@ def main():
     env_cfg = parse_env_cfg(args_cli.task, device=args_cli.device, num_envs=1)
     env = gym.make(args_cli.task, cfg=env_cfg).unwrapped
     env.reset()
+
+    global executor
+    env_fps = 1.0 / env.step_dt
+    executor = ChunkExecutor(
+        env_fps=env_fps,
+        policy_fps=args_cli.policy_fps or env_fps,
+        exec_horizon=args_cli.action_horizon,
+        temporal_ensemble_m=args_cli.temporal_ensemble_m,
+        ema_alpha=args_cli.action_smoothing_alpha,
+    )
+    print(f"  Executor:    {executor.describe()}")
+    print(f"  Aktuatoren:  CUBESTACK_ACTUATORS={os.environ.get('CUBESTACK_ACTUATORS', 'teleop')}")
 
     print(f"Verbinde mit UnifoLM-VLA Server {args_cli.server_host}:{args_cli.server_port}...")
     client = UnifolmVlaHttpClient(host=args_cli.server_host, port=args_cli.server_port, timeout_s=30.0)
@@ -301,6 +340,10 @@ def main():
         "num_episodes": len(results),
         "num_success": n_success,
         "success_rate": success_rate,
+        "action_horizon": args_cli.action_horizon,
+        "executor": executor.describe(),
+        "actuators": os.environ.get("CUBESTACK_ACTUATORS", "teleop"),
+        "action_smoothing_alpha": args_cli.action_smoothing_alpha,
         "episodes": results,
     }
     Path(args_cli.results_file).parent.mkdir(parents=True, exist_ok=True)

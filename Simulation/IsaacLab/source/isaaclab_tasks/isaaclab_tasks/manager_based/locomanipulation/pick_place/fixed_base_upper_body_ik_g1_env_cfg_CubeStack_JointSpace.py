@@ -9,12 +9,12 @@
 
 Dritte Variante neben:
 - fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py (Dex3 + Pink-IK/6D-Pose, fuer GR00T --
-  bleibt UNVERAENDERT, siehe Anleitung/Masterprojekt/cube_stack_eval_env.md).
+  bleibt UNVERAENDERT, siehe Dokumentation/Simulation/cube_stack_eval_env.md).
 - fixed_base_upper_body_ik_g1_env_cfg_CubeStack_ParallelGripper.py (Dex1-Parallelgreifer +
   Gelenkwinkel-Steuerung).
 
 GRUNDLAGE (per LeRobot-Dataset-Metadaten des Nutzers verifiziert, nicht geraten -- siehe
-Anleitung/Masterprojekt/cube_stack_eval_env.md fuer das vollstaendige Metadaten-JSON):
+Dokumentation/Simulation/cube_stack_eval_env.md fuer das vollstaendige Metadaten-JSON):
 Der UniFolm-VLA-Checkpoint wurde auf einem Datensatz trainiert, dessen
 `observation.state`- UND `action`-Feld exakt 28-dim sind, mit expliziter Namensliste:
 
@@ -75,7 +75,7 @@ from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sensors import CameraCfg
-from isaaclab.sim.spawners.from_files.from_files_cfg import GroundPlaneCfg, UsdFileCfg
+from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 
@@ -83,6 +83,8 @@ from isaaclab_tasks.manager_based.locomanipulation.pick_place import mdp as loco
 from isaaclab_tasks.manager_based.manipulation.pick_place import mdp as manip_mdp
 
 from isaaclab_assets.robots.unitree import G1_29DOF_CFG
+
+from isaaclab_tasks.manager_based.locomanipulation.pick_place import g1_dex3_cubestack_visuals as visuals
 
 ##
 # Action/Observation-Gelenkreihenfolge -- EXAKT wie im LeRobot-Trainingsdatensatz des
@@ -311,7 +313,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 0.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("red"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -332,7 +334,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 1.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("yellow"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -353,7 +355,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.0, 1.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("green"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -367,72 +369,19 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
     # Unitree G1 Humanoid mit Dex3-Hand - fixed base
     robot: ArticulationCfg = G1_29DOF_CFG
 
-    ground = AssetBaseCfg(
-        prim_path="/World/GroundPlane",
-        spawn=GroundPlaneCfg(),
-    )
+    ground = visuals.ground_cfg()
+    floor = visuals.floor_cfg()
 
-    light = AssetBaseCfg(
-        prim_path="/World/light",
-        spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=3000.0),
-    )
+    # Licht, Kameras und Wuerfelfarben aus g1_dex3_cubestack_visuals.py (gemeinsam mit
+    # 1_cube_stack und CubeStack-JointSpaceV2); Handgelenkskameras auf reale Dex3-Bilder
+    # kalibriert, siehe Dokumentation/Simulation/camera_calibration.md.
+    light = visuals.dome_light_cfg()
+    ceiling_light = visuals.ceiling_light_cfg(table_center_xy=(PACKING_TABLE_POS[0], PACKING_TABLE_POS[1]))
 
-    # Kopf-Stereokameras (identische Kalibrierung wie in der Pink-IK-CubeStack-Variante)
-    cam_left_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_left_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
-
-    cam_right_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_right_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
-
-    cam_left_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/left_wrist_yaw_link/cam_left_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, -0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
-
-    cam_right_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/right_wrist_yaw_link/cam_right_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, 0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
+    cam_left_high = visuals.head_camera_cfg("left")
+    cam_right_high = visuals.head_camera_cfg("right")
+    cam_left_wrist = visuals.wrist_camera_cfg("left")
+    cam_right_wrist = visuals.wrist_camera_cfg("right")
 
     # Top-Down-Kamera -- NUR zur Visualisierung/Video-Aufzeichnung (z.B.
     # cubestack_jointspace_unifolm_vla_bridge.py), bewusst NICHT Teil von ObservationsCfg,
@@ -455,6 +404,8 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
     def __post_init__(self):
         """Post initialization."""
         self.robot.spawn.articulation_props.fix_root_link = True
+        # Schwarze Dex3-Haende wie am realen Roboter (Kinematik identisch zum Nucleus-g1.usd).
+        self.robot.spawn.usd_path = visuals.G1_DEX3_BLACKHANDS_USD_PATH
 
         # Greifkraft/Reibung der Hand erhoehen (identisch zur Pink-IK-CubeStack-Variante),
         # damit die Wuerfel sicher gehalten werden koennen.

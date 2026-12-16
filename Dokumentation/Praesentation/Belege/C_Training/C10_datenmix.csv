@@ -1,0 +1,12 @@
+Lauf,Real_Episoden,Real_Frames,Synth_Art,Synth_Episoden,Synth_Frames,Frames_gesamt,Synth_Anteil_Frames_Prozent,Notiz,Quelle
+UnifoLM nur Action-Head,301,281196,–,0,0,281196,0.0,,~/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/dataset_statistics.json
+UnifoLM real,301,281196,–,0,0,281196,0.0,,~/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_full/dataset_statistics.json
+UnifoLM mix,301,281196,Teleop,16,5325,286521,1.9,Sampling-Gewicht real:synth 3:1,~/Groot/outputs_unifolm_vla/unifolm_vla_mix/dataset_statistics.json
+GR00T synth-abs/-rel,0,0,Teleop,16,5325,5325,100.0,50 Hz,~/IsaacLab/Datasets/lerobot_cubestack_groot_abs/meta/episodes.jsonl
+GR00T cotrain-abs/-rel,50,49304,Teleop,16,5325,54629,9.7,Synth 50 Hz,~/IsaacLab/Datasets/lerobot_cubestack_groot_cotrain/meta/episodes.jsonl
+Multitask-Megamix,3152,2587515,Teleop,16,5325,2592840,0.2,Real = 12 Task-Prompts / 13 Unitree-Datensätze,~/IsaacLab/Datasets/lerobot_groot_megamix/meta/episodes.jsonl
+Synth-abs Hand-Kommandos,0,0,Teleop,16,3195,3195,100.0,"Hand-Labels neu, 30 Hz",~/IsaacLab/Datasets/lerobot_cubestack_groot_abs_handcmd_30hz/meta/episodes.jsonl
+Co-Training Hand-Kommandos,50,49304,Teleop,16,3195,52499,6.1,,~/IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz/meta/episodes.jsonl
+Co-Training Hand-Hold,50,49304,Teleop,16,3195,52499,6.1,Hand-Labels hold,~/IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold/meta/episodes.jsonl
+Co-Training Hand-Hold Synth×3,50,49304,Teleop,48,9585,58889,16.3,Synth ×3,~/IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold_synthx3/meta/episodes.jsonl
+Expert-Mix (alle Stufen),50,49304,Experte,541,285329,334633,85.3,,~/IsaacLab/Datasets/lerobot_cubestack_x1/meta/episodes.jsonl

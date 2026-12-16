@@ -4,7 +4,7 @@
 - Checkpoint: `cubestack_rel/checkpoint-3000` (16 synthetische Episoden, Arm-Aktionen relativ,
   Hand-Aktionen absolut)
 - HF: [Fichtl00/GR00T-N1.7-CubeStack-synth-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-rel)
-- Modality Config: `examples/CubeStack/cubestack_config_rel.py`
+- Modality Config: `examples/CubeStack/cubestack_config_rel.py` (im Isaac-GR00T-Checkout; Kopie in `Training/GR00T_Configs/`)
 
 ## Geänderte Settings gegenüber vorheriger Validierungsreihe
 - **Hand-Action-Multiplier: 1.2** (neu, siehe `synth_abs/README.md` für Begründung)

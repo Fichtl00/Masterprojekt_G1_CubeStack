@@ -1,0 +1,569 @@
+[
+ {
+  "episode": 1,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 11.8,
+    "cmd_closure": 0.522,
+    "state_closure": 0.477,
+    "dist_m": 0.0379,
+    "cmd_jitter": 0.011
+   }
+  ],
+  "first_attempt": {
+   "t_s": 11.8,
+   "cmd_closure": 0.522,
+   "state_closure": 0.477,
+   "dist_m": 0.0379,
+   "cmd_jitter": 0.011
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.522,
+  "median_dist_m": 0.0379,
+  "median_cmd_jitter": 0.011
+ },
+ {
+  "episode": 2,
+  "lift": false,
+  "left": [
+   {
+    "t_s": 15.54,
+    "cmd_closure": 0.275,
+    "state_closure": 0.235,
+    "dist_m": 0.0708,
+    "cmd_jitter": 0.011
+   },
+   {
+    "t_s": 18.66,
+    "cmd_closure": 0.262,
+    "state_closure": 0.232,
+    "dist_m": 0.0789,
+    "cmd_jitter": 0.0
+   }
+  ],
+  "right": [
+   {
+    "t_s": 0.64,
+    "cmd_closure": 0.498,
+    "state_closure": 0.447,
+    "dist_m": 0.0389,
+    "cmd_jitter": 0.018
+   },
+   {
+    "t_s": 3.34,
+    "cmd_closure": 0.508,
+    "state_closure": 0.471,
+    "dist_m": 0.0709,
+    "cmd_jitter": 0.019
+   },
+   {
+    "t_s": 4.02,
+    "cmd_closure": 0.443,
+    "state_closure": 0.437,
+    "dist_m": 0.0798,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 4.06,
+    "cmd_closure": 0.443,
+    "state_closure": 0.44,
+    "dist_m": 0.079,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 4.18,
+    "cmd_closure": 0.449,
+    "state_closure": 0.444,
+    "dist_m": 0.0736,
+    "cmd_jitter": 0.009
+   },
+   {
+    "t_s": 4.5,
+    "cmd_closure": 0.401,
+    "state_closure": 0.405,
+    "dist_m": 0.0763,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 4.68,
+    "cmd_closure": 0.465,
+    "state_closure": 0.437,
+    "dist_m": 0.0772,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 4.78,
+    "cmd_closure": 0.417,
+    "state_closure": 0.432,
+    "dist_m": 0.0795,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 5.0,
+    "cmd_closure": 0.427,
+    "state_closure": 0.424,
+    "dist_m": 0.0782,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 6.1,
+    "cmd_closure": 0.505,
+    "state_closure": 0.469,
+    "dist_m": 0.0685,
+    "cmd_jitter": 0.018
+   },
+   {
+    "t_s": 6.4,
+    "cmd_closure": 0.446,
+    "state_closure": 0.427,
+    "dist_m": 0.0749,
+    "cmd_jitter": 0.018
+   },
+   {
+    "t_s": 6.76,
+    "cmd_closure": 0.493,
+    "state_closure": 0.461,
+    "dist_m": 0.0753,
+    "cmd_jitter": 0.031
+   },
+   {
+    "t_s": 7.66,
+    "cmd_closure": 0.45,
+    "state_closure": 0.441,
+    "dist_m": 0.0762,
+    "cmd_jitter": 0.012
+   },
+   {
+    "t_s": 8.04,
+    "cmd_closure": 0.502,
+    "state_closure": 0.441,
+    "dist_m": 0.0729,
+    "cmd_jitter": 0.037
+   },
+   {
+    "t_s": 8.22,
+    "cmd_closure": 0.415,
+    "state_closure": 0.407,
+    "dist_m": 0.077,
+    "cmd_jitter": 0.013
+   },
+   {
+    "t_s": 8.46,
+    "cmd_closure": 0.43,
+    "state_closure": 0.43,
+    "dist_m": 0.0777,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 8.58,
+    "cmd_closure": 0.457,
+    "state_closure": 0.448,
+    "dist_m": 0.0782,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 8.7,
+    "cmd_closure": 0.495,
+    "state_closure": 0.458,
+    "dist_m": 0.0736,
+    "cmd_jitter": 0.028
+   },
+   {
+    "t_s": 9.46,
+    "cmd_closure": 0.469,
+    "state_closure": 0.454,
+    "dist_m": 0.0633,
+    "cmd_jitter": 0.012
+   },
+   {
+    "t_s": 11.68,
+    "cmd_closure": 0.449,
+    "state_closure": 0.426,
+    "dist_m": 0.0669,
+    "cmd_jitter": 0.009
+   },
+   {
+    "t_s": 11.76,
+    "cmd_closure": 0.405,
+    "state_closure": 0.427,
+    "dist_m": 0.0781,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 11.86,
+    "cmd_closure": 0.407,
+    "state_closure": 0.412,
+    "dist_m": 0.0764,
+    "cmd_jitter": 0.009
+   },
+   {
+    "t_s": 12.14,
+    "cmd_closure": 0.436,
+    "state_closure": 0.416,
+    "dist_m": 0.0776,
+    "cmd_jitter": 0.014
+   },
+   {
+    "t_s": 13.38,
+    "cmd_closure": 0.483,
+    "state_closure": 0.453,
+    "dist_m": 0.057,
+    "cmd_jitter": 0.017
+   },
+   {
+    "t_s": 13.72,
+    "cmd_closure": 0.429,
+    "state_closure": 0.426,
+    "dist_m": 0.0749,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 14.02,
+    "cmd_closure": 0.462,
+    "state_closure": 0.444,
+    "dist_m": 0.0639,
+    "cmd_jitter": 0.014
+   },
+   {
+    "t_s": 14.98,
+    "cmd_closure": 0.465,
+    "state_closure": 0.452,
+    "dist_m": 0.0778,
+    "cmd_jitter": 0.012
+   },
+   {
+    "t_s": 15.18,
+    "cmd_closure": 0.452,
+    "state_closure": 0.442,
+    "dist_m": 0.0752,
+    "cmd_jitter": 0.009
+   },
+   {
+    "t_s": 15.5,
+    "cmd_closure": 0.459,
+    "state_closure": 0.451,
+    "dist_m": 0.078,
+    "cmd_jitter": 0.011
+   },
+   {
+    "t_s": 16.42,
+    "cmd_closure": 0.422,
+    "state_closure": 0.411,
+    "dist_m": 0.0721,
+    "cmd_jitter": 0.002
+   },
+   {
+    "t_s": 16.72,
+    "cmd_closure": 0.495,
+    "state_closure": 0.473,
+    "dist_m": 0.0613,
+    "cmd_jitter": 0.017
+   },
+   {
+    "t_s": 17.1,
+    "cmd_closure": 0.446,
+    "state_closure": 0.446,
+    "dist_m": 0.0777,
+    "cmd_jitter": 0.003
+   },
+   {
+    "t_s": 17.52,
+    "cmd_closure": 0.429,
+    "state_closure": 0.428,
+    "dist_m": 0.079,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 17.6,
+    "cmd_closure": 0.421,
+    "state_closure": 0.424,
+    "dist_m": 0.0797,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 17.88,
+    "cmd_closure": 0.474,
+    "state_closure": 0.475,
+    "dist_m": 0.0744,
+    "cmd_jitter": 0.017
+   },
+   {
+    "t_s": 18.42,
+    "cmd_closure": 0.487,
+    "state_closure": 0.456,
+    "dist_m": 0.0645,
+    "cmd_jitter": 0.014
+   },
+   {
+    "t_s": 19.48,
+    "cmd_closure": 0.388,
+    "state_closure": 0.388,
+    "dist_m": 0.0773,
+    "cmd_jitter": 0.023
+   },
+   {
+    "t_s": 19.96,
+    "cmd_closure": 0.459,
+    "state_closure": 0.445,
+    "dist_m": 0.0665,
+    "cmd_jitter": 0.016
+   }
+  ],
+  "first_attempt": {
+   "t_s": 0.64,
+   "cmd_closure": 0.498,
+   "state_closure": 0.447,
+   "dist_m": 0.0389,
+   "cmd_jitter": 0.018
+  },
+  "n_attempts": 40,
+  "median_cmd_closure": 0.449,
+  "median_dist_m": 0.0758,
+  "median_cmd_jitter": 0.011
+ },
+ {
+  "episode": 3,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 7.56,
+    "cmd_closure": 0.486,
+    "state_closure": 0.415,
+    "dist_m": 0.0411,
+    "cmd_jitter": 0.013
+   }
+  ],
+  "first_attempt": {
+   "t_s": 7.56,
+   "cmd_closure": 0.486,
+   "state_closure": 0.415,
+   "dist_m": 0.0411,
+   "cmd_jitter": 0.013
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.486,
+  "median_dist_m": 0.0411,
+  "median_cmd_jitter": 0.013
+ },
+ {
+  "episode": 4,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 15.52,
+    "cmd_closure": 0.486,
+    "state_closure": 0.458,
+    "dist_m": 0.041,
+    "cmd_jitter": 0.01
+   }
+  ],
+  "first_attempt": {
+   "t_s": 15.52,
+   "cmd_closure": 0.486,
+   "state_closure": 0.458,
+   "dist_m": 0.041,
+   "cmd_jitter": 0.01
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.486,
+  "median_dist_m": 0.041,
+  "median_cmd_jitter": 0.01
+ },
+ {
+  "episode": 5,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 8.32,
+    "cmd_closure": 0.497,
+    "state_closure": 0.467,
+    "dist_m": 0.039,
+    "cmd_jitter": 0.009
+   }
+  ],
+  "first_attempt": {
+   "t_s": 8.32,
+   "cmd_closure": 0.497,
+   "state_closure": 0.467,
+   "dist_m": 0.039,
+   "cmd_jitter": 0.009
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.497,
+  "median_dist_m": 0.039,
+  "median_cmd_jitter": 0.009
+ },
+ {
+  "episode": 6,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 2.38,
+    "cmd_closure": 0.482,
+    "state_closure": 0.445,
+    "dist_m": 0.0397,
+    "cmd_jitter": 0.012
+   }
+  ],
+  "first_attempt": {
+   "t_s": 2.38,
+   "cmd_closure": 0.482,
+   "state_closure": 0.445,
+   "dist_m": 0.0397,
+   "cmd_jitter": 0.012
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.482,
+  "median_dist_m": 0.0397,
+  "median_cmd_jitter": 0.012
+ },
+ {
+  "episode": 7,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 5.22,
+    "cmd_closure": 0.518,
+    "state_closure": 0.465,
+    "dist_m": 0.0397,
+    "cmd_jitter": 0.014
+   }
+  ],
+  "first_attempt": {
+   "t_s": 5.22,
+   "cmd_closure": 0.518,
+   "state_closure": 0.465,
+   "dist_m": 0.0397,
+   "cmd_jitter": 0.014
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.518,
+  "median_dist_m": 0.0397,
+  "median_cmd_jitter": 0.014
+ },
+ {
+  "episode": 8,
+  "lift": false,
+  "left": [
+   {
+    "t_s": 2.22,
+    "cmd_closure": 0.399,
+    "state_closure": 0.37,
+    "dist_m": 0.0391,
+    "cmd_jitter": 0.017
+   },
+   {
+    "t_s": 7.12,
+    "cmd_closure": 0.275,
+    "state_closure": 0.272,
+    "dist_m": 0.0797,
+    "cmd_jitter": 0.0
+   },
+   {
+    "t_s": 7.3,
+    "cmd_closure": 0.305,
+    "state_closure": 0.292,
+    "dist_m": 0.0719,
+    "cmd_jitter": 0.01
+   }
+  ],
+  "right": [
+   {
+    "t_s": 3.0,
+    "cmd_closure": 0.503,
+    "state_closure": 0.468,
+    "dist_m": 0.0402,
+    "cmd_jitter": 0.015
+   },
+   {
+    "t_s": 14.98,
+    "cmd_closure": 0.381,
+    "state_closure": 0.361,
+    "dist_m": 0.0759,
+    "cmd_jitter": 0.018
+   },
+   {
+    "t_s": 15.14,
+    "cmd_closure": 0.351,
+    "state_closure": 0.36,
+    "dist_m": 0.0737,
+    "cmd_jitter": 0.003
+   },
+   {
+    "t_s": 17.92,
+    "cmd_closure": 0.451,
+    "state_closure": 0.41,
+    "dist_m": 0.0509,
+    "cmd_jitter": 0.014
+   }
+  ],
+  "first_attempt": {
+   "t_s": 2.22,
+   "cmd_closure": 0.399,
+   "state_closure": 0.37,
+   "dist_m": 0.0391,
+   "cmd_jitter": 0.017
+  },
+  "n_attempts": 7,
+  "median_cmd_closure": 0.381,
+  "median_dist_m": 0.0719,
+  "median_cmd_jitter": 0.014
+ },
+ {
+  "episode": 9,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 2.86,
+    "cmd_closure": 0.492,
+    "state_closure": 0.453,
+    "dist_m": 0.0388,
+    "cmd_jitter": 0.013
+   }
+  ],
+  "first_attempt": {
+   "t_s": 2.86,
+   "cmd_closure": 0.492,
+   "state_closure": 0.453,
+   "dist_m": 0.0388,
+   "cmd_jitter": 0.013
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.492,
+  "median_dist_m": 0.0388,
+  "median_cmd_jitter": 0.013
+ },
+ {
+  "episode": 10,
+  "lift": false,
+  "left": [],
+  "right": [
+   {
+    "t_s": 6.88,
+    "cmd_closure": 0.505,
+    "state_closure": 0.469,
+    "dist_m": 0.0399,
+    "cmd_jitter": 0.012
+   }
+  ],
+  "first_attempt": {
+   "t_s": 6.88,
+   "cmd_closure": 0.505,
+   "state_closure": 0.469,
+   "dist_m": 0.0399,
+   "cmd_jitter": 0.012
+  },
+  "n_attempts": 1,
+  "median_cmd_closure": 0.505,
+  "median_dist_m": 0.0399,
+  "median_cmd_jitter": 0.012
+ }
+]

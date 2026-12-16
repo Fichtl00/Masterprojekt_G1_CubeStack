@@ -1,0 +1,7 @@
+Checkpoint_X1c,Schritte_gesamt,n,Lift,Gelb_auf_Rot,Erfolg,Jerk_Mittel,Jerk_min,Jerk_max,Quellenart,Quelle
+10000,40000,10,0,0,0,1008.6,975.7,1058.6,results.json,eval_results/experiments/X1c_10000_wide_B/results.json
+20000,50000,10,2,0,0,815.0,743.0,911.4,results.json,eval_results/experiments/X1c_20000_wide_B/results.json
+30000,60000,10,3,1,1,689.6,613.4,879.4,results.json,eval_results/experiments/X1c_30000_wide_B/results.json
+40000,70000,10,7,1,1,590.3,501.4,752.5,results.json,eval_results/experiments/X1c_40000_wide_B/results.json
+50000,80000,10,5,2,1,533.6,420.3,836.3,results.json,eval_results/experiments/X1c_50000_wide_B/results.json
+60000,90000,10,7,3,1,511.4,324.2,899.1,results.json,eval_results/experiments/X1c_60000_wide_B/results.json

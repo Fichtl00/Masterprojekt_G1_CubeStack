@@ -3,23 +3,21 @@ Open-loop evaluation for the g1_dex3_blockstacking finetune: for a handful of tr
 feed the *recorded* observations at each sampled timestep and compare the model's predicted
 action chunk against the recorded ground-truth actions (no simulation, no closed-loop rollout).
 
-Mirrors the pattern used for the GR00T Referenz open-loop eval (gr00t/eval/open_loop_eval.py /
-referenz_agile_joint_space_finetuning_und_eval.md), adapted to UnifoLM-VLA's inference API
+Mirrors the pattern of the GR00T open-loop eval (gr00t/eval/open_loop_eval.py), adapted to UnifoLM-VLA's inference API
 (baseframework.from_pretrained + predict_action), reading directly from the already-converted
 HDF5 episodes (fast, no video decode needed).
 
 NOTE: episodes evaluated here are part of the 301 training episodes -- this is NOT a held-out
-split. Low error here shows good fit to training data, not generalization (same caveat as
-documented in referenz_agile_joint_space_finetuning_und_eval.md, Section 5).
+split. Low error here shows good fit to training data, not generalization.
 
 Usage:
     python open_loop_eval_g1_dex3.py \
-        --ckpt_path /home/omniverse-2/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt \
-        --vlm_pretrained_path /home/omniverse-2/UnifoLM-VLM-Base \
-        --hdf5_dir /home/omniverse-2/IsaacLab/Datasets/g1_dex3_blockstacking_hdf5 \
+        --ckpt_path <UNIFOLM_OUTPUTS>/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt \
+        --vlm_pretrained_path <UNIFOLM_VLM_BASE> \
+        --hdf5_dir <DATA_ROOT>/g1_dex3_blockstacking_hdf5 \
         --episode-ids 0 1 2 3 4 \
         --stride 20 \
-        --output-dir /home/omniverse-2/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/eval_open_loop
+        --output-dir <UNIFOLM_OUTPUTS>/g1_dex3_blockstacking_scratch/eval_open_loop
 """
 
 import os

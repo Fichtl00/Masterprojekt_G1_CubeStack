@@ -24,6 +24,6 @@ Wird das Backbone mittrainiert, kommen pro Backbone-Parameter zusätzlich Gradie
 | Backbone | eingefroren (`freeze_modules qwen_vl_interface`) | **mittrainiert** |
 | `per_device_batch_size` | 2 | konfigurierbar, per Default `GLOBAL_BATCH_SIZE / NUM_GPUS` |
 | Deployment | direkt via `accelerate launch` im Container/venv | Apptainer/SIF-Image, SLURM-Batch-Job (siehe [`Training/Kisski_Submit/`](../../Training/Kisski_Submit/)) |
-| Ergebnis-Kennzeichnung | [`eval_videos_unifolm_vla_action_head_only/`](eval_videos_unifolm_vla_action_head_only/) | noch ausstehend |
+| Ergebnis-Kennzeichnung | [`eval_results/unifolm_vla_action_head_only/`](../../eval_results/unifolm_vla_action_head_only/) | noch ausstehend |
 
 Details zum Deployment: [`Training/Kisski_Submit/README.md`](../../Training/Kisski_Submit/README.md).

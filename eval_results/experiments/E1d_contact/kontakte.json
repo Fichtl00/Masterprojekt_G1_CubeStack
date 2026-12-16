@@ -1,0 +1,208 @@
+===== E1d_contact_A
+{
+ "Ende Schliessen": {
+  "t_s": 2.58,
+  "cube_dz_cm": 0.05,
+  "contacts": [
+   {
+    "link": "middle_1",
+    "F_cube": 0.0,
+    "Fric_cube": 0.0,
+    "F_table": 32.39,
+    "face": null,
+    "z_rel_cm": null,
+    "pos_cube_cm": null,
+    "normal_dir": null
+   },
+   {
+    "link": "thumb_2",
+    "F_cube": 124.59,
+    "Fric_cube": 45.36,
+    "F_table": 0.0,
+    "face": "-x",
+    "z_rel_cm": 1.73,
+    "pos_cube_cm": [
+     -1.88,
+     1.86,
+     1.73
+    ],
+    "normal_dir": [
+     -0.5799999833106995,
+     0.4699999988079071,
+     0.6700000166893005
+    ]
+   }
+  ]
+ },
+ "Hub +0.5s": {
+  "t_s": 3.1,
+  "cube_dz_cm": 1.22,
+  "contacts": [
+   {
+    "link": "middle_1",
+    "F_cube": 89.34,
+    "Fric_cube": 94.0,
+    "F_table": 0.0,
+    "face": "+x",
+    "z_rel_cm": -1.17,
+    "pos_cube_cm": [
+     1.91,
+     -1.66,
+     -1.17
+    ],
+    "normal_dir": [
+     0.9900000095367432,
+     -0.07000000029802322,
+     -0.07000000029802322
+    ]
+   },
+   {
+    "link": "thumb_2",
+    "F_cube": 123.3,
+    "Fric_cube": 40.26,
+    "F_table": 0.0,
+    "face": "+y",
+    "z_rel_cm": 1.84,
+    "pos_cube_cm": [
+     -1.79,
+     2.04,
+     1.84
+    ],
+    "normal_dir": [
+     -0.5,
+     0.47999998927116394,
+     0.7200000286102295
+    ]
+   }
+  ]
+ },
+ "Haltephase Mitte": {
+  "t_s": 4.6,
+  "cube_dz_cm": 7.75,
+  "contacts": [
+   {
+    "link": "middle_1",
+    "F_cube": 90.61,
+    "Fric_cube": 93.03,
+    "F_table": 0.0,
+    "face": "+x",
+    "z_rel_cm": -1.0,
+    "pos_cube_cm": [
+     1.92,
+     -1.76,
+     -1.0
+    ],
+    "normal_dir": [
+     1.0,
+     -0.09000000357627869,
+     0.029999999329447746
+    ]
+   },
+   {
+    "link": "thumb_2",
+    "F_cube": 123.01,
+    "Fric_cube": 41.11,
+    "F_table": 0.0,
+    "face": "+z",
+    "z_rel_cm": 1.98,
+    "pos_cube_cm": [
+     -1.77,
+     1.95,
+     1.98
+    ],
+    "normal_dir": [
+     -0.5600000023841858,
+     0.5400000214576721,
+     0.6299999952316284
+    ]
+   }
+  ]
+ },
+ "max_Tischkraft_Absenken_Schliessen_N": {
+  "middle_1": 61.74
+ },
+ "max_Wuerfelkraft_Absenken_Schliessen_N": {
+  "thumb_2": 130.59
+ },
+ "erste_Kontakte_Absenken(link,s)": [
+  [
+   "middle_1",
+   0.32
+  ],
+  [
+   "middle_1",
+   0.34
+  ],
+  [
+   "middle_1",
+   0.36
+  ]
+ ]
+}
+===== E1d_contact_B
+{
+ "Ende Schliessen": {
+  "t_s": 2.58,
+  "cube_dz_cm": 0.32,
+  "contacts": [
+   {
+    "link": "middle_1",
+    "F_cube": 0.0,
+    "Fric_cube": 0.0,
+    "F_table": 26.47,
+    "face": null,
+    "z_rel_cm": null,
+    "pos_cube_cm": null,
+    "normal_dir": null
+   },
+   {
+    "link": "thumb_2",
+    "F_cube": 102.92,
+    "Fric_cube": 76.87,
+    "F_table": 0.0,
+    "face": "+z",
+    "z_rel_cm": 1.85,
+    "pos_cube_cm": [
+     -1.1,
+     1.28,
+     1.85
+    ],
+    "normal_dir": [
+     0.20000000298023224,
+     0.03999999910593033,
+     0.9800000190734863
+    ]
+   }
+  ]
+ },
+ "Hub +0.5s": {
+  "t_s": 3.1,
+  "cube_dz_cm": 0.0,
+  "contacts": []
+ },
+ "Haltephase Mitte": {
+  "t_s": 4.6,
+  "cube_dz_cm": 0.0,
+  "contacts": []
+ },
+ "max_Tischkraft_Absenken_Schliessen_N": {
+  "middle_1": 58.54
+ },
+ "max_Wuerfelkraft_Absenken_Schliessen_N": {
+  "thumb_2": 122.77
+ },
+ "erste_Kontakte_Absenken(link,s)": [
+  [
+   "middle_1",
+   0.34
+  ],
+  [
+   "thumb_2",
+   0.34
+  ],
+  [
+   "thumb_2",
+   0.36
+  ]
+ ]
+}

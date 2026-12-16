@@ -1,21 +1,22 @@
 #!/bin/bash
 # UnifoLM-VLA finetuning "von Scratch" (VLM-Backbone, kein G1-VLA-Checkpoint) auf
 # unitreerobotics/G1_Dex3_BlockStacking_Dataset. Siehe
-# Anleitung/Masterprojekt/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md
+# Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md
+# Pfade ueber Umgebungsvariablen: UNIFOLM_VLM_BASE, DATA_ROOT, UNIFOLM_OUTPUTS.
 
 # model
 Framework_name=unifolm_vla
-base_vlm=/home/omniverse-2/UnifoLM-VLM-Base
+base_vlm=${UNIFOLM_VLM_BASE:?set UNIFOLM_VLM_BASE (local copy of unitreerobotics/UnifoLM-VLM-Base)}
 model_type=qwen2_5_vl
 freeze_module_list='qwen_vl_interface'
 window_size=1
 
 # dataset (RLDS root -- must contain g1_dex3_blockstacking/1.0.0/)
-oxe_data_root=/home/omniverse-2/IsaacLab/Datasets/g1_dex3_blockstacking_rlds
+oxe_data_root=${DATA_ROOT:?set DATA_ROOT (dataset root)}/g1_dex3_blockstacking_rlds
 data_mix=g1_dex3_blockstacking
 
 # run save path
-run_root_dir=/home/omniverse-2/Groot/outputs_unifolm_vla
+run_root_dir=${UNIFOLM_OUTPUTS:-./outputs_unifolm_vla}
 run_id=g1_dex3_blockstacking_scratch
 
 output_dir=${run_root_dir}/${run_id}

@@ -1,0 +1,5 @@
+kamera,bezeichnung,zeit_s,frame_30fps,aufloesung,datei,quelle
+cam_left_high,Kopfkamera links,2.0,60,640x480,einzelbilder/B8_cam_left_high_ep000_t2_0s.png,<DATA_ROOT>/synth_expert_v1/videos/chunk-000/observation.images.cam_left_high/episode_000000.mp4
+cam_right_high,Kopfkamera rechts,2.0,60,640x480,einzelbilder/B8_cam_right_high_ep000_t2_0s.png,<DATA_ROOT>/synth_expert_v1/videos/chunk-000/observation.images.cam_right_high/episode_000000.mp4
+cam_left_wrist,Handgelenk links,2.0,60,640x480,einzelbilder/B8_cam_left_wrist_ep000_t2_0s.png,<DATA_ROOT>/synth_expert_v1/videos/chunk-000/observation.images.cam_left_wrist/episode_000000.mp4
+cam_right_wrist,Handgelenk rechts,2.0,60,640x480,einzelbilder/B8_cam_right_wrist_ep000_t2_0s.png,<DATA_ROOT>/synth_expert_v1/videos/chunk-000/observation.images.cam_right_wrist/episode_000000.mp4

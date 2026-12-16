@@ -1,4 +1,84 @@
+# --- Python / Tools ---
 __pycache__/
-*.pyc
+*.py[cod]
 *.egg-info/
+.pytest_cache/
+.venv/
 .vscode/
+.idea/
+.DS_Store
+
+# --- Arbeitsdateien ---
+/final cleanup.txt
+nohup.out
+work/
+
+# --- Große Artefakte (liegen auf Hugging Face oder lokal) ---
+*.tgz
+*.tar.gz
+*.zip
+*.hdf5
+*.h5
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.npz
+Dokumentation/Praesentation/*.mp4
+Dokumentation/Praesentation/real_blockstacking_videos/*.mp4
+
+# --- Eval-Videos: im Repo bleibt genau ein Video je trainiertem Checkpoint ---
+# Vollständiger Satz: https://huggingface.co/datasets/Fichtl00/Masterprojekt_G1_CubeStack_Eval_Videos
+# Auswahl und Beschreibung: README.md, Abschnitt „Modell-Trainingsversuche“
+eval_results/**/*.mp4
+# GR00T N1.7 synth/cotrain (vor Reset-Fix)
+!eval_results/groot_cubestack/eval_videos_groot_abs/episode_001_grid.mp4
+!eval_results/groot_cubestack/eval_videos_groot_rel/episode_001_grid.mp4
+!eval_results/groot_cubestack/eval_videos_groot_cotrain_abs/episode_001_grid.mp4
+!eval_results/groot_cubestack/eval_videos_groot_cotrain_rel/episode_001_grid.mp4
+# GR00T N1.7 Megamix
+!eval_results/groot_cubestack/eval_videos_megamix/episode_001_grid.mp4
+# GR00T N1.7 Run 0 / 0b / 0c
+!eval_results/experiments/E1_run0/episode_001_grid.mp4
+!eval_results/experiments/E2_run0b/episode_001_grid.mp4
+!eval_results/experiments/E2_run0c/episode_001_grid.mp4
+# GR00T N1.7 X1-Familie (nach Reset-Fix)
+!eval_results/experiments/X1_short2_wide_A/episode_001_grid.mp4
+!eval_results/experiments/X1c_10000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1c_20000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1c_30000_wide_B/episode_004_grid.mp4
+!eval_results/experiments/X1c_40000_wide_B/episode_007_grid.mp4
+!eval_results/experiments/X1c_50000_wide_B/episode_002_grid.mp4
+!eval_results/experiments/X1c_60000_wide_B/episode_003_grid.mp4
+!eval_results/experiments/X1c2_10000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1c2_20000_wide_B/episode_005_grid.mp4
+!eval_results/experiments/X1c2_30000_wide_B/episode_010_grid.mp4
+!eval_results/experiments/X1c2_40000_wide_B/episode_005_grid.mp4
+!eval_results/experiments/X1c2_50000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1c2_60000_wide_B/episode_010_grid.mp4
+!eval_results/experiments/X1h40_10000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1h40_20000_wide_B/episode_009_grid.mp4
+!eval_results/experiments/X1h40_30000_wide_B/episode_003_grid.mp4
+# UnifoLM-VLA
+!eval_results/unifolm_vla_action_head_only/eval_videos_unifolm_vla_action_head_only/episode_001_action_head_only_grid.mp4
+!eval_results/unifolm_vla_real_kisski_v4_softarms/eval_videos_unifolm_vla_real_v5_softarms/episode_001_grid.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_2000/*.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_8000/*.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_14000/*.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_20000/*.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_26000/*.mp4
+!eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/*.mp4
+
+# --- Lokale Checkpoints / Datensätze (nie ins Repo) ---
+outputs/
+outputs_*/
+Datasets/
+
+# --- Fremdprojekte (Schutz vor erneutem Einchecken) ---
+**/Assets_TwinMaP*/
+
+# --- Secrets ---
+.env
+*.token
+.hf_token

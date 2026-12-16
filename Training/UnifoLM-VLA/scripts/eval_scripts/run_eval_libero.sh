@@ -8,7 +8,7 @@ export PYTHONPATH=$(pwd):${PYTHONPATH}
 
 # your_ckpt=/path/to/your/Unifolm-VLA-Libero/checkpoints/pytorch_model.pt
 # vlm_pretrained_path=/path/to/your/Unifolm-VLM-Base
-your_ckpt=${YOUR_CKPT:-/home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt}
+your_ckpt=${YOUR_CKPT:?set YOUR_CKPT to <UnifoLM-VLA-Base>/checkpoints/pytorch_model.pt}
 vlm_pretrained_path=${VLM_PRETRAINED_PATH:-unitreerobotics/Unifolm-VLM-Base}
 ckpt_dir=$(dirname "$your_ckpt")
 run_dir=$(dirname "$ckpt_dir")

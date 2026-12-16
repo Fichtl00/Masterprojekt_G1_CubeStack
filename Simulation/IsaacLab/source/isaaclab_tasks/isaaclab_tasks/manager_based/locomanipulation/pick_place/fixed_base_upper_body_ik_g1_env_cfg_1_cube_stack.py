@@ -27,9 +27,10 @@ Gruppe-1-Repo) -- eigene Hand-Aktuator-Gains (empirisch fuer Dex3-Fingerkraft ka
 + Startpose aus Frame 0 des echten unitreerobotics/G1_Dex3_BlockStacking_Dataset.
 
 NICHT uebernommen (siehe Nutzer-Anweisung "nur Szenen-Env + Cube-Reset + Objekte/Umgebung"):
-Kameras (bleiben Referenz), sowie die RL-spezifische Env-Logik des Originals (g1_dex3_blockstack_env.py)
--- Domain-Randomization, Reach-Diagnostik, geshapte Rewards, USD-Kamera-Orientierungs-Fix,
-Finger-Limit-Weitung, Hand-Schwarz-Recolor. Diese Env nutzt wie ihr Vorbild die Standard-
+die RL-spezifische Env-Logik des Originals (g1_dex3_blockstack_env.py) -- Domain-Randomization,
+Reach-Diagnostik, geshapte Rewards, USD-Kamera-Orientierungs-Fix, Finger-Limit-Weitung.
+Kameras, Licht, Materialien und das Asset mit schwarzen Haenden kommen aus
+g1_dex3_cubestack_visuals.py (gegen reale Dataset-Frames kalibriert, gemeinsam mit den Eval-Envs). Diese Env nutzt wie ihr Vorbild die Standard-
 ObservationsCfg/EventCfg/TerminationsCfg-Manager statt eigener RL-Logik.
 
 start recording (Vorlage, Pfade ggf. anpassen):
@@ -66,8 +67,8 @@ from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.scene import InteractiveSceneCfg
-from isaaclab.sensors import CameraCfg, save_images_to_file
-from isaaclab.sim.spawners.from_files.from_files_cfg import GroundPlaneCfg, UsdFileCfg
+from isaaclab.sensors import save_images_to_file
+from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR, ISAACLAB_NUCLEUS_DIR, retrieve_file_path
 from isaaclab.utils.math import sample_uniform
@@ -93,6 +94,8 @@ from isaaclab_tasks.manager_based.locomanipulation.pick_place.g1_dex3_cfg_1_cube
     G1_DEX3_CFG_1_CUBE_STACK,
 )
 
+from . import g1_dex3_cubestack_visuals as visuals
+
 ##
 # Konstanten - Tisch/Wuerfel/Stapel-Band, portiert aus g1_dex3_blockstack_env.py
 # (Simulation/g1_dex3_sim/, siehe Docstring). Ersetzt die bisherigen Referenz-Konstanten
@@ -102,8 +105,12 @@ from isaaclab_tasks.manager_based.locomanipulation.pick_place.g1_dex3_cfg_1_cube
 # Tisch + Wuerfel 10 cm tiefer als vorherige Version gespawnt (Nutzer-Feedback), danach um
 # 5 cm wieder angehoben (weiteres Nutzer-Feedback) -- Tischoberflaeche jetzt bei z=0.82.
 # Wuerfel zudem von 5 cm ueber 4,5 cm auf 4 cm verkleinert.
-TABLE_SIZE: tuple[float, float, float] = (0.8, 0.6, 0.87)
-TABLE_POS: tuple[float, float, float] = (0.5, 0.0, 0.385)  # Tischoberflaeche bei z=0.82
+# Tisch wie im realen Aufbau: roboternahe Kante bei x=0.20 (im realen Kopfkamerabild direkt
+# unter den Haenden sichtbar, davor Boden), ferne Kante bei x=1.3 kurz vor der Wand, 1.4 m breit,
+# Oberflaeche z=0.82. Wuerfel liegen in allen Teleop-Demos bei x=0.29..0.46 -> weiterhin auf dem
+# Tisch. (Bis 2026-12-13: Kante bei x=0.1, 0.8 m tief, Mitte x=0.5.)
+TABLE_SIZE: tuple[float, float, float] = (1.1, 1.4, 0.87)
+TABLE_POS: tuple[float, float, float] = (0.75, 0.0, 0.385)  # Tischoberflaeche bei z=0.82
 
 CUBE_SIZE: float = 0.04
 CUBE_RED_INIT_POS: list[float] = [0.34, -0.15, 0.865]
@@ -134,8 +141,8 @@ STACK_EXCLUSION_HALF_Y: float = STACK_BAND_WORLD_Y_EXTENT / 2.0 + CUBE_SIZE / 2.
 TASK_DESCRIPTION: str = "Stack the cubes: red on the bottom, yellow in the middle, green on top."
 
 ##
-# Kamera-Hilfsfunktionen (UNVERAENDERT aus fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py --
-# Kamera-Config bleibt Referenz, siehe Docstring oben)
+# Kamera-Hilfsfunktionen (unveraendert aus fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py;
+# die Kamera-Configs selbst kommen aus g1_dex3_cubestack_visuals.py)
 ##
 
 _cameras_enabled_cache: bool | None = None
@@ -297,8 +304,8 @@ def cubes_stacked_trihand(
 class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
     """Scene configuration -- Task-Gruppe 1_cube_stack (G1 + Dex3, fixed base, Pink-IK).
 
-    Tisch/Wuerfel/Stapel-Band aus dem Gruppe-1-Repo (siehe Modul-Docstring); Kameras
-    unveraendert von der bestehenden Referenz-CubeStack-Env uebernommen.
+    Tisch/Wuerfel/Stapel-Band aus dem Gruppe-1-Repo (siehe Modul-Docstring); Kameras, Licht
+    und Materialien aus g1_dex3_cubestack_visuals.py.
     """
 
     # GEÄNDERT ggü. ...CubeStack.py: einfache Box statt Nucleus-``packing_table.usd``
@@ -310,7 +317,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),
             mass_props=sim_utils.MassPropertiesCfg(mass=50.0),
             collision_props=sim_utils.CollisionPropertiesCfg(),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.85, 0.85, 0.85)),
+            visual_material=visuals.table_material(),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(pos=TABLE_POS),
     )
@@ -325,7 +332,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.8, 0.1, 0.1), metallic=0.0),
+            visual_material=visuals.cube_material("red"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max", restitution_combine_mode="min",
                 static_friction=3.0, dynamic_friction=2.5, restitution=0.0,
@@ -343,7 +350,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.1, 0.6, 0.1), metallic=0.0),
+            visual_material=visuals.cube_material("green"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max", restitution_combine_mode="min",
                 static_friction=3.0, dynamic_friction=2.5, restitution=0.0,
@@ -361,7 +368,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.85, 0.70, 0.10), metallic=0.0),
+            visual_material=visuals.cube_material("yellow"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max", restitution_combine_mode="min",
                 static_friction=3.0, dynamic_friction=2.5, restitution=0.0,
@@ -381,7 +388,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             mass_props=sim_utils.MassPropertiesCfg(mass=1.0),
             # Kein Kollisionskoerper -- rein visuelle Platzier-Landmarke, kein Hindernis.
             collision_props=sim_utils.CollisionPropertiesCfg(collision_enabled=False),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.02, 0.02, 0.02)),
+            visual_material=visuals.stack_band_material(),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(pos=STACK_BAND_POS, rot=STACK_BAND_ROT),
     )
@@ -389,75 +396,25 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
     # GEÄNDERT ggü. ...CubeStack.py: G1_DEX3_CFG_1_CUBE_STACK (portierte Actuator-Gains +
     # Dataset-Startpose) statt G1_29DOF_CFG. prim_path fehlt in der portierten Config
     # (das Original setzt es an anderer Stelle) -- hier ergaenzt, analog zu G1_29DOF_CFG.
+    # Schwarze Dex3-Haende wie am realen Roboter (gleiche Kinematik wie Nucleus-g1.usd).
     robot: ArticulationCfg = G1_DEX3_CFG_1_CUBE_STACK.replace(prim_path="{ENV_REGEX_NS}/Robot")
+    robot.spawn = robot.spawn.replace(usd_path=visuals.G1_DEX3_BLACKHANDS_USD_PATH)
 
-    ground = AssetBaseCfg(
-        prim_path="/World/GroundPlane",
-        spawn=GroundPlaneCfg(),
-    )
+    # Rueckwand hinter dem Tisch (im Realaufbau eine schlichte hellgraue Wand).
+    backdrop = visuals.backdrop_cfg(TABLE_POS, TABLE_SIZE)
 
-    light = AssetBaseCfg(
-        prim_path="/World/light",
-        spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=3000.0),
-    )
+    ground = visuals.ground_cfg()
+    floor = visuals.floor_cfg()
 
-    # Kopf-Stereokameras -- UNVERAENDERT aus fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py
-    # (Referenz-Kalibrierung, ROS-Convention, am torso_link/d435_link montiert).
-    cam_left_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_left_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
+    # Licht, Materialien und alle vier Policy-Kameras kommen aus g1_dex3_cubestack_visuals
+    # (gemeinsam mit den Eval-Envs CubeStack/-JointSpace/-JointSpaceV2).
+    light = visuals.dome_light_cfg()
+    ceiling_light = visuals.ceiling_light_cfg(table_center_xy=TABLE_POS[:2])
 
-    cam_right_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_right_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
-
-    cam_left_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/left_wrist_yaw_link/cam_left_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=10.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, -0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
-
-    cam_right_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/right_wrist_yaw_link/cam_right_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=10.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, 0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
+    cam_left_high = visuals.head_camera_cfg("left")
+    cam_right_high = visuals.head_camera_cfg("right")
+    cam_left_wrist = visuals.wrist_camera_cfg("left")
+    cam_right_wrist = visuals.wrist_camera_cfg("right")
 
     # KEIN __post_init__ mit generischem Hand-Stiffness-Boost mehr noetig -- die portierte
     # G1_DEX3_CFG_1_CUBE_STACK bringt bereits eigene, empirisch kalibrierte Hand-Gains mit.

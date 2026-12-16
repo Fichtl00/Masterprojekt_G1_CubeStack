@@ -1,0 +1,88 @@
+art,quelle,episoden
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_next_state.json,16
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_next_state_gain_1.2.json,16
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_next_state_gain_1.5.json,16
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_next_state_gain_2.0.json,16
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_recorded_action.json,16
+Replay Teleop-Demos,eval_results/replay_upper_bound/replay_hand_recorded_action_30hz.json,16
+Replay Teleop-Demos,eval_results/experiments/R3_50hz_B/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R3b_calib/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R3c_contacts/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5a_hold_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5a_hold_A_rep/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5a_hold_B/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5b_maxclose_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5c_linear_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R5c_linear_B/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6_squeeze0.1_hold_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6_squeeze0.2_hold_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6_squeeze0.3_hold_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6i_sq0.5_eo_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6i_sq0.8_eo_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6i_squeeze0.5_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6i_squeeze0.5_B/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6t_eo_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6t_pre0_eo_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6t_template_hold_A/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/R6t_template_hold_B/summary.json,16
+Replay Teleop-Demos,eval_results/experiments/V2hold_replay_A/summary.json,16
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_A1.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_A2.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_A3.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_A4.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_B1.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_B2.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_B3.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_executed/replay_exec_B4.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_A1.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_A2.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_A3.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_A4.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_B1.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_B2.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_B3.json,25
+Replay Experte (Gate E4),eval_results/experiments/E4_gate/replay_labels/replay_B4.json,25
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E2_gate_A/expert.json,50
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E2_gate_B/expert.json,50
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3_gate_A/expert.json,100
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3_gate_B/expert.json,100
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3h30_smoke_A/expert.json,10
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3h30_smoke_B/expert.json,10
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3s_smoke2_A/expert.json,10
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3s_smoke2_B/expert.json,10
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3s_smoke_A/expert.json,5
+Skript-Experte Gesamtaufgabe (Tests/Gates),eval_results/experiments/E3v_A_video_s0/expert.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1_gate2_A/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1_gate2_B/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1_gate_A/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1_gate_B/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1b_tf_rot_B/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1b_ti_rot_B/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1b_tm_rot_B/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1d_contact_A/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1d_contact_B/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1e_calib_smoke_A/grasp.json,2
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1f_tf_A/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1f_tf_B/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1f_tm_A/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1f_tm_B/grasp.json,10
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1h_sq02_A/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1h_sq02_B/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1i_pad_r1_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1i_pad_r2_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1i_pad_r3_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1j_padidx_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1j_random_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1v_gate_A_video/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1v_gate_B_video/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1v_pad_r1_A_video/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1v_tcp_ti_A_video/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/E1v_ti_rot_A_video/grasp.json,1
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2_expert_A/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2_expert_B/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2_smoke/grasp.json,3
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2d_lift14/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2d_lift14_A50/grasp.json,50
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2d_lift14_B/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2d_off2/grasp.json,20
+Skript-Experte Einzelgriff (Tests/Gates),eval_results/experiments/X2d_off2_lift14/grasp.json,20

@@ -1,0 +1,9 @@
+datum,ereignis,beschreibung,quelle
+30.08.2026,Eval-Skript UnifoLM,"Jede Episode startet mit env.reset(), ohne Prüfung im Physikschritt",git 200be24: Simulation/IsaacLab/scripts/tools/eval_cubestack_unifolm_vla.py
+13.09.2026,Reset-Event ergänzt,reset_robot_joints schreibt die Startpose; Fehler 'Reset-Pose falsch' behoben,git 8c12797; Dokumentation/Simulation/cube_stack_eval_env.md (Abschnitt '2 reale Bugs')
+Sept.–Okt.,222 Eval-Episoden,"Mehrere Episoden je Lauf, keine Gelenklogs: Betroffenheit nicht nachmessbar",eval_results/metrics/results/report.md
+13.12.2026,Reset-Prüfung eingeführt,"reset_max_dev_rad misst VOR dem 1. Physikschritt: immer 0,0753 rad, Fehler unsichtbar",Dokumentation/Training/experiments.md (Regeln); results.json reset_max_dev_rad
+13.–14.12.,13 Evals der 3 Co-Training-Läufe,"Ab Episode 2 im 1. Schritt 0,15–0,48 rad (Median je Lauf 0,22–0,39), Episode 1: 0,11–0,24 rad",Belege/E_LessonsLearned/E21_reset_messwerte.csv
+15.12. ~12:50,Expert-Mix 30k (3 Ep.),"Episode 2/3: 0,89/1,07 rad im 1. Schritt, bis 1,35/1,47 rad in Schritt 1–10",eval_results/experiments/X1_short_wide_A/episode_logs
+15.12. vor 13:01,Entdeckt + Fix,"Nutzerhinweis: kein Szenen-Reset. hard_reset(): Startpose halten bis < 0,02 rad, dann Würfel streuen",eval_cubestack_groot.py: hard_reset() mit Docstring 'Befund 15.12.'
+15.12. 13:13,Verifiziert,"X1_short2: 11 Halteschritte, 0,008 rad; alle 64 Resets in den Eval-Logs bis 15.12. 23:43 gleich",scratchpad/eval_v6_X1_short2_wide_A.log; eval_v6_*.log ('Reset: 11 Halteschritte')

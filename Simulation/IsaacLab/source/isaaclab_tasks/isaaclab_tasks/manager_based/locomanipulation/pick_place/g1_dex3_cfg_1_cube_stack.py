@@ -30,7 +30,7 @@ from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 # ---------------------------------------------------------------------------
 # Joint-Namen (unverändert aus dem Original -- deckt sich mit unserem eigenen
 # g1_dex3_blockstacking-Datensatz-Schema, siehe
-# Anleitung/Masterprojekt/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md)
+# Dokumentation/Training/unifolm_vla_scratch_finetuning_g1_dex3_blockstacking.md)
 # ---------------------------------------------------------------------------
 
 LEFT_ARM_JOINTS = [

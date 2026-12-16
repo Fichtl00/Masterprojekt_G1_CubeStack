@@ -1,0 +1,17 @@
+batch,demo,success_flag,schritte,sim_dauer_s,quelle_hdf5,original
+batch01,demo_1,False,418,8.36,<DATA_ROOT>/cubestack_synth_handcmd_src/batch01_successful_28dim_v2_actions_states.hdf5,batch01/dataset_g1_1_cube_stack_successful_28dim_v2.hdf5
+batch01,demo_3,False,357,7.14,<DATA_ROOT>/cubestack_synth_handcmd_src/batch01_successful_28dim_v2_actions_states.hdf5,batch01/dataset_g1_1_cube_stack_successful_28dim_v2.hdf5
+batch01,demo_4,False,334,6.68,<DATA_ROOT>/cubestack_synth_handcmd_src/batch01_successful_28dim_v2_actions_states.hdf5,batch01/dataset_g1_1_cube_stack_successful_28dim_v2.hdf5
+batch01,demo_6,False,330,6.6,<DATA_ROOT>/cubestack_synth_handcmd_src/batch01_successful_28dim_v2_actions_states.hdf5,batch01/dataset_g1_1_cube_stack_successful_28dim_v2.hdf5
+batch02,demo_0,False,360,7.2,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_1,False,289,5.78,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_2,False,422,8.44,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_3,False,336,6.72,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_4,False,279,5.58,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_5,False,308,6.16,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_6,False,325,6.5,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_7,False,311,6.22,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_8,False,319,6.38,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_9,False,301,6.02,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_10,False,333,6.66,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5
+batch02,demo_11,False,303,6.06,<DATA_ROOT>/cubestack_synth_handcmd_src/batch02_28dim_v2_actions_states.hdf5,batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5

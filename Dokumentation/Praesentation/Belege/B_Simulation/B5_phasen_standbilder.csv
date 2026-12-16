@@ -1,0 +1,5 @@
+nr,zeit_s,frame_50hz,beschriftung,phase_laut_defaults,handgelenkkamera,datei_raster,datei,quelle
+1,1.1,55,"1  Anfahren (Rot, rechter Arm)","pre, Griff 1: 0,0–1,2 s",cam_right_wrist,einzelbilder/B5_standbild_1_t1_1s_raster.png,einzelbilder/B5_standbild_1_t1_1s_kopf_hand.png,eval_results/experiments/E3v_A_video_s0/videos/episode_000_ok.mp4
+2,2.25,112,2  Greifen (Pad-Pinch Daumen–Mittelfinger),"close, Griff 1: 1,8–2,3 s",cam_right_wrist,einzelbilder/B5_standbild_2_t2_25s_raster.png,einzelbilder/B5_standbild_2_t2_25s_kopf_hand.png,eval_results/experiments/E3v_A_video_s0/videos/episode_000_ok.mp4
+3,3.6,180,3  Heben und Tragen zum Stapel-Band,"lift/carry, Griff 1: 2,3–4,1 s",cam_right_wrist,einzelbilder/B5_standbild_3_t3_6s_raster.png,einzelbilder/B5_standbild_3_t3_6s_kopf_hand.png,eval_results/experiments/E3v_A_video_s0/videos/episode_000_ok.mp4
+4,10.6,530,4  Ablegen: Gelb auf Rot (linker Arm),"release, Griff 2: 10,5–10,9 s",cam_left_wrist,einzelbilder/B5_standbild_4_t10_6s_raster.png,einzelbilder/B5_standbild_4_t10_6s_kopf_hand.png,eval_results/experiments/E3v_A_video_s0/videos/episode_000_ok.mp4

@@ -6,17 +6,13 @@
 
 '''Cube-Stacking Evaluation Environment fuer GR00T / UniVLA (G1, fixed base, upper body IK).
 
-Zweck: Zweite, schlankere Eval-Umgebung neben
-fixed_base_upper_body_ik_g1_env_cfg_Referenz_Korb_ausladen.py, um GR00T/UniVLA-VLA-Policies
-am Standard-Benchmark-Task "Cube Stacking" (3 Wuerfel: rot/gelb/gruen) zu evaluieren,
-statt am Referenz-spezifischen Korb-Task. Beobachtungs-/Aktionsformat (4 Kameras,
-robot_joint_pos, left/right eef pos+quat, G1_UPPER_BODY_IK_ACTION_CFG) ist bewusst
-identisch zur Referenz-Ausladen-Umgebung gehalten, damit dasselbe Eval-Script
-(scripts/tools/eval_referenz_korb_ausladen.py bzw. eine Cube-Stack-Kopie davon) und
-derselbe GR00T-ZMQ-Client ohne Anpassung weiterverwendet werden koennen.
+Zweck: Schlanke Eval-Umgebung, um GR00T/UniVLA-VLA-Policies am Standard-Benchmark-Task
+"Cube Stacking" (3 Wuerfel: rot/gelb/gruen) zu evaluieren. Beobachtungs-/Aktionsformat
+(4 Kameras, robot_joint_pos, left/right eef pos+quat, G1_UPPER_BODY_IK_ACTION_CFG) folgt der
+Isaac-Lab-G1-PickPlace-Konvention, damit der GR00T-ZMQ-Client ohne Anpassung genutzt werden kann.
+Closed-Loop-Eval: scripts/tools/eval_cubestack_groot.py.
 
-Vorbereitet, NOCH NICHT ausgefuehrt/registriert-getestet (siehe
-Anleitung/Masterprojekt/ fuer die vollstaendige Dokumentation dieser Umgebung).
+Dokumentation: Dokumentation/Simulation/cube_stack_eval_env.md (im Projekt-Repo).
 
 start recording (Vorlage, Pfade ggf. anpassen):
 
@@ -51,8 +47,8 @@ from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.scene import InteractiveSceneCfg
-from isaaclab.sensors import CameraCfg, save_images_to_file
-from isaaclab.sim.spawners.from_files.from_files_cfg import GroundPlaneCfg, UsdFileCfg
+from isaaclab.sensors import save_images_to_file
+from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR, ISAACLAB_NUCLEUS_DIR, retrieve_file_path
 
@@ -60,6 +56,8 @@ from isaaclab_tasks.manager_based.locomanipulation.pick_place import mdp as loco
 from isaaclab_tasks.manager_based.manipulation.pick_place import mdp as manip_mdp
 
 from isaaclab_assets.robots.unitree import G1_29DOF_CFG
+
+from isaaclab_tasks.manager_based.locomanipulation.pick_place import g1_dex3_cubestack_visuals as visuals
 
 from isaaclab_tasks.manager_based.locomanipulation.pick_place.configs.pink_controller_cfg import (  # isort: skip
     G1_UPPER_BODY_IK_ACTION_CFG,
@@ -84,15 +82,13 @@ CUBE_RED_INIT_POS: list[float] = [-0.25, 0.23, CUBE_TABLE_HEIGHT]
 CUBE_YELLOW_INIT_POS: list[float] = [-0.25, 0.35, CUBE_TABLE_HEIGHT]
 CUBE_GREEN_INIT_POS: list[float] = [-0.25, 0.47, CUBE_TABLE_HEIGHT]
 
-# Sprachinstruktion fuer GR00T/UniVLA (identischer Language-Key wie in der Referenz-Ausladen-
-# Konvertierung: annotation.human.action.task_description -- siehe
-# Anleitung/closed_loop_evaluation_zusammenfassung.md).
+# Sprachinstruktion fuer GR00T/UniVLA (Language-Key der LeRobot-Konvertierung:
+# annotation.human.action.task_description).
 TASK_DESCRIPTION: str = "Stack the red cube on the yellow cube, then stack the green cube on top."
 
 ##
-# Kamera-Hilfsfunktionen (1:1 uebernommen aus
-# fixed_base_upper_body_ik_g1_env_cfg_Referenz_Korb_ausladen.py, da dieselbe G1-Hardware/
-# Kamerabestueckung -- siehe dortige Kommentare fuer Details zur Kalibrierung)
+# Kamera-Hilfsfunktionen (gleiche G1-Hardware/Kamerabestueckung wie in den
+# G1-PickPlace-Umgebungen; Kalibrierung siehe Dokumentation/Simulation/camera_calibration.md)
 ##
 
 _CAMERA_RECORD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera_recordings")
@@ -149,9 +145,8 @@ def _get_sensor_rgb(env, sensor_names):
     return _np.zeros((3, 480, 640), dtype=_np.uint8)
 
 
-# Channel-first (C, H, W) float32 in [0, 1] -- identisches Format zur Referenz-Ausladen-Env,
-# damit RLinf's GR00T-Obs-Konverter (convert_referenz_obs_to_gr00t_format) unveraendert
-# weiterverwendet werden kann.
+# Channel-first (C, H, W) float32 in [0, 1] -- das Format, das der GR00T-Obs-Konverter
+# (RLinf) erwartet.
 def get_cam_left_high(env):
     img = _get_sensor_rgb(env, ("cam_left_high", "front_camera", "PerspectiveCamera_robot", "d435_link"))
     n = getattr(env, "num_envs", 1)
@@ -270,7 +265,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 0.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("red"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -291,7 +286,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 1.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("yellow"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -312,7 +307,7 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
             collision_props=sim_utils.CollisionPropertiesCfg(
                 collision_enabled=True, contact_offset=0.01, rest_offset=0.0
             ),
-            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.0, 1.0, 0.0), metallic=0.0),
+            visual_material=visuals.cube_material("green"),
             physics_material=sim_utils.RigidBodyMaterialCfg(
                 friction_combine_mode="max",
                 restitution_combine_mode="min",
@@ -326,80 +321,27 @@ class FixedBaseUpperBodyIKG1SceneCfg(InteractiveSceneCfg):
     # Unitree G1 Humanoid - fixed base
     robot: ArticulationCfg = G1_29DOF_CFG
 
-    ground = AssetBaseCfg(
-        prim_path="/World/GroundPlane",
-        spawn=GroundPlaneCfg(),
-    )
+    ground = visuals.ground_cfg()
+    floor = visuals.floor_cfg()
 
-    light = AssetBaseCfg(
-        prim_path="/World/light",
-        spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=3000.0),
-    )
+    # Licht, Kameras und Wuerfelfarben aus g1_dex3_cubestack_visuals.py (gemeinsam mit
+    # 1_cube_stack und CubeStack-JointSpaceV2); Handgelenkskameras auf reale Dex3-Bilder
+    # kalibriert, siehe Dokumentation/Simulation/camera_calibration.md.
+    light = visuals.dome_light_cfg()
+    ceiling_light = visuals.ceiling_light_cfg(table_center_xy=(PACKING_TABLE_POS[0], PACKING_TABLE_POS[1]))
 
-    # Kopf-Stereokameras (identische Kalibrierung wie in der Referenz-Ausladen-Umgebung, siehe
-    # dortige Kommentare zu convention="ros" und den empirisch ermittelten Offsets)
-    cam_left_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_left_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
-
-    cam_right_high = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/torso_link/d435_link/cam_right_high",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(0.03, 0.0, 0.0),
-            rot=(0.5, -0.5, 0.5, -0.5),
-            convention="ros",
-        ),
-    )
-
-    cam_left_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/left_wrist_yaw_link/cam_left_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, -0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
-
-    cam_right_wrist = CameraCfg(
-        prim_path="{ENV_REGEX_NS}/Robot/right_wrist_yaw_link/cam_right_wrist",
-        update_period=1.0 / 30.0,
-        height=480,
-        width=640,
-        data_types=["rgb"],
-        spawn=sim_utils.PinholeCameraCfg(focal_length=12.0, clipping_range=(0.1, 1.0e5)),
-        offset=CameraCfg.OffsetCfg(
-            pos=(-0.04012, 0.07441, 0.15711),
-            rot=(0.00539, 0.86024, 0.0424, 0.50809),
-            convention="ros",
-        ),
-    )
+    cam_left_high = visuals.head_camera_cfg("left")
+    cam_right_high = visuals.head_camera_cfg("right")
+    cam_left_wrist = visuals.wrist_camera_cfg("left")
+    cam_right_wrist = visuals.wrist_camera_cfg("right")
 
     def __post_init__(self):
         """Post initialization."""
         self.robot.spawn.articulation_props.fix_root_link = True
+        # Schwarze Dex3-Haende wie am realen Roboter (Kinematik identisch zum Nucleus-g1.usd).
+        self.robot.spawn.usd_path = visuals.G1_DEX3_BLACKHANDS_USD_PATH
 
-        # Greifkraft/Reibung der Hand wie in der Referenz-Ausladen-Umgebung erhoehen, damit die
-        # (im Vergleich zum Korb-Inlay viel leichteren, aber kleineren) Wuerfel sicher
+        # Greifkraft/Reibung der Hand erhoehen, damit die kleinen, leichten Wuerfel sicher
         # gehalten werden koennen.
         hands_actuator = self.robot.actuators["hands"]
         hands_actuator.stiffness = 100.0  # standard = 20.0 (5x)
@@ -468,8 +410,8 @@ class ObservationsCfg:
         hand_joint_state = ObsTerm(func=manip_mdp.get_robot_joint_state, params={"joint_names": [".*_hand.*"]})
         head_joint_state = ObsTerm(func=manip_mdp.get_robot_joint_state, params={"joint_names": []})
 
-        # Kamera-Observations (CHW, 3x480x640) -- identische Schluessel wie in der
-        # Referenz-Ausladen-Umgebung, siehe deren Docstring fuer das erwartete GR00T-Format.
+        # Kamera-Observations (CHW, 3x480x640) -- Schluessel wie im GR00T-Datenformat
+        # (cam_left_high, cam_right_high, ...).
         cam_left_high = ObsTerm(func=get_cam_left_high)
         cam_right_high = ObsTerm(func=get_cam_right_high)
         cam_left_wrist = ObsTerm(func=get_cam_left_wrist)

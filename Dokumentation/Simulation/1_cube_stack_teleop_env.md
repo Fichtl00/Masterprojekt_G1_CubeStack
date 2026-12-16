@@ -6,11 +6,11 @@ Task-Gruppe innerhalb von `Simulation/IsaacLab/source/isaaclab_tasks/isaaclab_ta
 
 Portiert aus einer externen Referenz-Simulation (Gruppe-1-Repo, `g1_dex3_sim`), aber **nur** die Szenen-Objekte + Reset-Logik:
 
-- Tisch als einfache Box statt Nucleus-`packing_table.usd`.
+- Tisch als einfache Box statt Nucleus-`packing_table.usd` (seit 2026-12-13 wie real: 1.1 × 1.4 m, nahe Kante bei x=0.20).
 - 3 Würfel (rot/gelb/grün), randomisierter Reset mit disjunkten y-Bändern pro Würfel (verhindert Überlappung).
 - Schwarzes Stapel-Band als Platzier-Landmarke (rein visuell, kein Kollisionskörper).
 
-Kamera-Konfiguration (4 Kameras: `cam_left_high`, `cam_right_high`, `cam_left_wrist`, `cam_right_wrist`) stammt unverändert aus der bereits Teleop-getesteten `fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py` (ROS-Convention, an `torso_link`/Wrist-Links montiert).
+Kameras (4: `cam_left_high`, `cam_right_high`, `cam_left_wrist`, `cam_right_wrist`), Licht, Materialien und Boden kommen aus `g1_dex3_cubestack_visuals.py`, gemeinsam mit den Eval-Envs. Die Handgelenkskameras sind gegen reale Dex3-Frames kalibriert, der Stereo-Versatz der Kopfkamera ist korrigiert, und die Hände sind schwarz wie am realen Roboter. Herleitung: [`camera_calibration.md`](camera_calibration.md). Bis 2026-12-13 stammten die Kameras unverändert aus `fixed_base_upper_body_ik_g1_env_cfg_CubeStack.py`; mit diesem Stand wurden batch01/batch02 aufgenommen.
 
 Roboter-Config `g1_dex3_cfg_1_cube_stack.py`: Dataset-Startpose (Frame 0 aus `unitreerobotics/G1_Dex3_BlockStacking_Dataset`) + eigene Aktuator-Gains.
 
@@ -101,7 +101,7 @@ wird dort OHNE `preserve_order=True` aufgerufen, das Ergebnis liegt deshalb in r
 USD-Artikulationsreihenfolge (pro Fingertyp über beide Hände interleaved:
 `index_0/middle_0/thumb_0` L+R, dann die `_1`-Gelenke, dann die beiden `thumb_2`) --
 nicht nach Seite gruppiert wie `ALL_JOINTS_ORDERED`/`DEX3_ARM_HAND_JOINT_NAMES_ORDERED`
-(beide Realdatensatz-Konvention, siehe `...CubeStack_JointSpace.py`). Fix: neue
+(beide Realdatensatz-Konvention, siehe `Simulation/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/pick_place/fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace.py`). Fix: neue
 Konstante `STATE_JOINTS_ORDERED` in `g1_dex3_cfg_1_cube_stack.py` (Arme unverändert,
 Hand-Reihenfolge jetzt exakt wie `_hand_joint_names`) -- `ALL_JOINTS_ORDERED` bleibt
 unverändert bestehen (wird weiterhin für `DATASET_INIT_STATE` gebraucht).
@@ -128,6 +128,37 @@ trotzdem nötig, da dort noch gar keine Kamerabilder existieren.
   --task Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-1_cube_stack \
   --input_file ./datasets/1_cube_stack/batch02/dataset_g1_1_cube_stack.hdf5 \
   --output_file ./datasets/1_cube_stack/batch02/dataset_g1_1_cube_stack_28dim.hdf5 \
+  --enable_pinocchio --enable_cameras --headless
+```
+
+## Kamerabilder mit neuer Konfiguration neu rendern
+
+Wenn sich Kameras oder Szene ändern, werden bestehende Demos per **State-Replay** neu gerendert:
+[`scripts/tools/rerender_cameras_hdf5.py`](../../Simulation/IsaacLab/scripts/tools/rerender_cameras_hdf5.py).
+Pro Frame setzt das Skript den aufgezeichneten Szenenzustand (`scene.reset_to`) und rendert nur,
+es läuft keine Physik. Actions, States, Erfolgs-Flags und alle anderen Observations bleiben
+dadurch bitgleich, nur `obs/cam_*` werden ersetzt. Action-Replay (`replay_render_hdf5.py`) ist
+dafür ungeeignet, weil die Kontaktphysik nicht deterministisch ist (16 → 11 erfolgreiche Demos,
+siehe oben).
+
+- Zuordnung: `obs[t]` = `initial_state` für t=0, sonst `states[t-1]`.
+- Tisch und Stapel-Band (`--static_assets`) behalten ihre Pose aus der aktuellen Env-Config.
+  Dadurch wirken Szenenänderungen wie die neue Tischposition.
+- Pro Episode werden alle States einmal gelesen und alle Bilder im Speicher gepuffert
+  (uint8). Danach wird jede Kamera in einem Zug geschrieben, als float32 [0,1], CHW, gzip, ein
+  Chunk je Frame. Bilder einzeln in die Original-Chunks zu schreiben (27 Frames × 30×40 Pixel)
+  war um Größenordnungen langsamer.
+- Validierung an batch01/`demo_1` mit der Original-Env-Config: Der mittlere Fehler gegenüber den
+  Originalbildern beträgt bei der Kopfkamera 1–2 Graustufen, bei den Handgelenkskameras 6–10
+  (schnelle Kamerabewegung, anderer Render-Zeitpunkt innerhalb der Physik-Substeps). Der beste
+  Versatz liegt bei 0 Frames. Einzige Ausnahme ist t=1: Das Original zeigt dort noch die Würfel
+  vor dem Reset.
+
+```bash
+./isaaclab.sh -p scripts/tools/rerender_cameras_hdf5.py \
+  --task Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-1_cube_stack \
+  --input_file ./datasets/1_cube_stack/batch02/dataset_g1_1_cube_stack_28dim_v2.hdf5 \
+  --output_file ./datasets/1_cube_stack/batch02/dataset_g1_1_cube_stack_28dim_v2_rerender.hdf5 \
   --enable_pinocchio --enable_cameras --headless
 ```
 

@@ -14,8 +14,8 @@ so `vla_dds_client.py` runs completely UNCHANGED against this env.
 IMPORTANT -- despite the "dds" naming inherited from the real-robot deployment code, none
 of this uses actual DDS (no unitree_sdk2py ChannelPublisher/Subscriber) -- it is plain
 `multiprocessing.shared_memory`, the same kind of lightweight embedded-protocol approach
-already used for the GR00T ZMQ client in eval_referenz_korb_ausladen.py. See
-Anleitung/Masterprojekt/cube_stack_eval_env.md for the full investigation that led here
+also used by the GR00T ZMQ client in eval_cubestack_groot.py. See
+Dokumentation/Simulation/cube_stack_eval_env.md for the full investigation that led here
 (hand-command gap, proprio-composition bug, hardcoded 3-camera reader -- all fixed in
 vla_dds_client.py / tools/shared_memory_utils.py alongside this script).
 
@@ -24,7 +24,7 @@ constants below, each cross-referenced to the matching constant on the client si
 
 CONFIRMED WORKING end-to-end (SHM connects, vla_dds_client.py runs continuous inference
 against this bridge -- required `ipc: host` on the isaac-lab-base container, see
-Anleitung/Masterprojekt/cube_stack_eval_env.md). WebRTC livestream (`--livestream 2`) for
+Dokumentation/Simulation/cube_stack_eval_env.md). WebRTC livestream (`--livestream 2`) for
 live viewing hits an unrelated Isaac-Sim-internal crash (omni.services.livestream.nvcf vs.
 torch/libcusparseLt.so.0) -- use --save_video instead (see below), which needs no extra
 extensions and doesn't touch the working headless path.
@@ -40,7 +40,7 @@ bridge publishes raw RGB, not BGR):
         --save_video --video_dir /workspace/isaaclab/eval_videos
 
     python deployment/isaaclab_bridge/vla_dds_client.py \
-        --ckpt_path /home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
+        --ckpt_path <UNIFOLM_VLA_BASE>/checkpoints/pytorch_model.pt \
         --vlm_pretrained_path unitreerobotics/UnifoLM-VLM-Base \
         --instruction "stack the red cube on the yellow cube, then the green cube on top" \
         --device cuda --camera_color_space rgb \

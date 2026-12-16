@@ -1,0 +1,15 @@
+Modell,Block,Parameter,Flag,trainiert,Quelle
+GR00T N1.7 (alle GR00T-Läufe),Bild-Encoder (Qwen3-VL Vision),306242560,tune_visual=false,False,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+GR00T N1.7 (alle GR00T-Läufe),Vision-Sprach-Merger (VLM-Projektor),100714496,tune_visual=false,False,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+GR00T N1.7 (alle GR00T-Läufe),Sprachmodell (16 Schichten im Ckpt.),1116542976,tune_llm=false,False,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+GR00T N1.7 (alle GR00T-Läufe),VL-Self-Attention + VLLN,201437184,tune_vlln=true,True,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+GR00T N1.7 (alle GR00T-Läufe),"Projektoren: State-/Action-Encoder, Action-Decoder, Pos.-Embedding",327356544,tune_projector=true,True,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+GR00T N1.7 (alle GR00T-Läufe),"Diffusion Transformer (DiT, 32 Schichten)",1091722240,tune_diffusion_model=true,True,Safetensors-Header ~/Groot/outputs/cubestack_x1c/cubestack_x1c/checkpoint-60000; Flags experiment_cfg/conf.yaml
+"UnifoLM nur Action-Head (Aug., 1× L40S)",Bild-Encoder (Qwen2.5-VL Vision inkl. Merger),676550144,freeze_modules: qwen_vl_interface,False,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM nur Action-Head (Aug., 1× L40S)","Sprachmodell (Qwen2.5-VL, 28 Schichten)",7070619136,freeze_modules: qwen_vl_interface,False,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM nur Action-Head (Aug., 1× L40S)",LM-Head,544997376,freeze_modules: qwen_vl_interface,False,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM nur Action-Head (Aug., 1× L40S)","Action-Head (DiT, Flow Matching)",599600000,freeze_modules: qwen_vl_interface,True,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM real / mix (Sept., 4× A100)",Bild-Encoder (Qwen2.5-VL Vision inkl. Merger),676550144,freeze_modules: '',True,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM real / mix (Sept., 4× A100)","Sprachmodell (Qwen2.5-VL, 28 Schichten)",7070619136,freeze_modules: '',True,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM real / mix (Sept., 4× A100)",LM-Head,544997376,freeze_modules: '',True,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"
+"UnifoLM real / mix (Sept., 4× A100)","Action-Head (DiT, Flow Matching)",599600000,freeze_modules: '',True,"VLM: Safetensors-Header ~/UnifoLM-VLM-Base; Action-Head 599,6 Mio. laut Doku §5.2; Flags config.yaml"

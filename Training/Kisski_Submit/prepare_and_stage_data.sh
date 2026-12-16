@@ -14,7 +14,7 @@
 # stattdessen auf den GWDG VAST-Projekt-Storage (/mnt/vast-kisski/projects/<projekt>/).
 # Der Transfer laeuft ueber den dedizierten Transfer-Node, nicht den Login-Node.
 #
-# KISSKI_PROJECT_DIR ist das GEMEINSAME Projektverzeichnis (z.B. kisski-humrob) --
+# KISSKI_PROJECT_DIR ist das GEMEINSAME Projektverzeichnis (z.B. <kisski-projekt>) --
 # eine ANDERE Gruppe (Gruppe 1, GR00T-Workflow) hat dort ggf. schon eigene Daten/
 # Repos liegen. Landet deshalb bewusst in einem eigenen Unterordner
 # (KISSKI_GROUP_SUBDIR, Default "gruppe2"), nicht direkt in KISSKI_PROJECT_DIR.

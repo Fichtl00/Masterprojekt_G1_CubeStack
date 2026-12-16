@@ -1,6 +1,6 @@
 # CubeStack – Auswertung der gespeicherten Rollouts
 
-44 Ergebnisdateien, 43 verschiedene Dateiinhalte. Nach Abzug bytegleicher Kopien: 0 Erfolge in 215 Episodeneinträgen.
+46 Ergebnisdateien, 45 verschiedene Dateiinhalte. Nach Abzug bytegleicher Kopien: 0 Erfolge in 222 Episodeneinträgen.
 
 Die vollständigen Einstellungen, Quellen und Wilson-Intervalle stehen in matrix.csv. Eine markierte Kopie zählt in der Gesamtzahl einmal.
 
@@ -40,6 +40,7 @@ Die vollständigen Einstellungen, Quellen und Wilson-Intervalle stehen in matrix
 | groot_cubestack/validation_v4_grid_search/d200_h4_v025_s10/results.json | 0/5 | 500 | 71.68 |
 | groot_cubestack/validation_v4_grid_search/d200_h4_v10_s03/results.json | 0/5 | 500 | 75.02 |
 | groot_cubestack/validation_v4_grid_search/d200_h4_v10_s10/results.json | 0/5 | 500 | 77.73 |
+| unifolm_vla_action_head_only/eval_results_unifolm_vla_action_head_only.json | 0/2 | 112 | 13.16 |
 | unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/results.json | 0/5 | 500 | 69.35 |
 | unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_14000/results.json | 0/5 | 500 | 68.78 |
 | unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_2000/results.json | 0/5 | 500 | 71.34 |
@@ -47,6 +48,7 @@ Die vollständigen Einstellungen, Quellen und Wilson-Intervalle stehen in matrix
 | unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_26000/results.json | 0/5 | 500 | 71.07 |
 | unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_8000/results.json | 0/5 | 500 | 72.43 |
 | unifolm_vla_mix/eval_videos_unifolm_mix_final_default/results.json (Kopie) | 0/5 | 500 | 69.35 |
+| unifolm_vla_real_kisski_v1_baseline/eval_results_unifolm_vla_real_v1_baseline.json | 0/5 | 512 | 52.11 |
 | unifolm_vla_real_kisski_v2_blackhands/eval_results_unifolm_vla_real_v3_blackhands.json | 0/5 | 512 | 50.9 |
 | unifolm_vla_real_kisski_v3_scenefix/eval_results_unifolm_vla_real_v4.json | 0/5 | 512 | 50.48 |
 | unifolm_vla_real_kisski_v4_softarms/eval_results_unifolm_vla_real_v5_softarms.json | 0/5 | 512 | 52.96 |

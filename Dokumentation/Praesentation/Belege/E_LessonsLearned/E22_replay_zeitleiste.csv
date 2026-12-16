@@ -1,0 +1,9 @@
+datum,ereignis,beschreibung,quelle
+15.09.2026,Synth-Datensätze erstellt,Hand-Label = erreichter Folgezustand q[t+1]; gilt auch für Megamix-Synth (09.10.),"IsaacLab/Datasets/lerobot_cubestack_groot_{abs,cotrain}/meta/info.json (mtime); closed_loop_stabilitaet.md Abschnitt 1"
+13.12. 17:20,R1: 0/16,"Perfektes Abspielen der eigenen Labels stapelt nie. Gain 1,2/1,5/2,0: je 0/16 (17:28–17:38)",eval_results/replay_upper_bound/replay_hand_next_state*.json
+13.12. 17:20,R3: 10/16,"Gleiche Armbahnen, Hand = kommandiertes Teleop-Ziel: Greifkraft Kp·(Ziel − q) ist wieder da",eval_results/replay_upper_bound/replay_hand_recorded_action.json
+13.12. 17:36–17:44,Fix Hand-Labels,"Hand-Ziele neu gelabelt (kommandiert), Synth auf 30 Hz umgerechnet, Statistik neu (Skripte siehe .md)",IsaacLab/Datasets/*_handcmd*/meta/info.json (mtime); experiments.md D1
+13.12. 17:44,R4: 6/16,"Kommandierte Labels auf 30 Hz, linear zurück: grüner Würfel ≈ 10 cm daneben",eval_results/replay_upper_bound/replay_hand_recorded_action_30hz.json
+14.12. 00:09,R5a Hold: 11/16,"Hold-Abtastung der Hand; Wiederholung bitgleich. Linear+Hold 9/16, Max-Schließen 7/16","eval_results/experiments/R5a_hold_A{,_rep}/summary.json"
+14.12. 00:43,D4 v2hold: 11/16,"Datensatz für Co-Training Hand-Hold (Run 0b); starke Griffe (Vorlage, Squeeze) im Replay 0/16","eval_results/experiments/V2hold_replay_A/summary.json; experiments.md D4, S3"
+15.12. Nacht,Experte E4,"Replay-Werkzeug-Fix (Würfel parken): 20 % → 10/10. Labels A 86 / B 95, ausgeführt A 96 / B 99 von 100",status.md (15.12. Nacht); eval_results/experiments/E4_gate/gate.json

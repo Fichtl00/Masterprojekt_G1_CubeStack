@@ -1,14 +1,13 @@
-# Zweite Eval-Umgebung: Cube Stacking (GR00T / UniVLA Vergleich)
+# Eval-Umgebung Cube Stacking (GR00T / UniVLA Vergleich)
 
 ## Zweck
 
-Neben der Referenz-spezifischen Umgebung (`Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-Referenz-Korb-ausladen`)
-gibt es jetzt eine zweite, task-neutrale Eval-Umgebung fuer den Vergleich von
-**GR00T N1.7** und **UniVLA** am Standard-Benchmark "Cube Stacking" (3 Wuerfel:
-rot / gelb / gruen), statt am Referenz-Korb-Task. Grund: Cube Stacking ist ein
+Task-neutrale Eval-Umgebung fuer den Vergleich von **GR00T N1.7** und **UniVLA** am
+Standard-Benchmark "Cube Stacking" (3 Wuerfel: rot / gelb / gruen). Grund: Cube Stacking ist ein
 weit verbreiteter VLA-Benchmark-Task (siehe z.B. `unitree_sim_isaaclab/tasks/g1_tasks/
 stack_rgyblock_g1_29dof_dex3/`), wodurch sich beide Policies leichter mit
-Literatur-/Community-Ergebnissen vergleichen lassen als am proprietaeren Referenz-Task.
+Literatur-/Community-Ergebnissen vergleichen lassen. Ausgangspunkt war eine fruehere, nicht
+oeffentliche G1-Pick-and-Place-Umgebung mit gleicher Hardware-Konfiguration.
 
 ## Neue Datei
 
@@ -47,25 +46,27 @@ Richtung **+X** in Weltkoordinaten (lokal +X = vorne -> Welt +Y; lokal -Y = rech
 
 ## Design-Entscheidungen
 
-### Beobachtungs-/Aktionsformat identisch zur Referenz-Ausladen-Umgebung
+### Beobachtungs-/Aktionsformat (G1-PickPlace-Konvention)
 
-Damit das bestehende Eval-Script (`scripts/tools/eval_referenz_korb_ausladen.py`, siehe
-`closed_loop_evaluation_zusammenfassung.md`) und der eingebettete GR00T-ZMQ-Client
-moeglichst unveraendert (nur Task-ID + Language-Instruction anpassen) fuer den
-Cube-Stack-Vergleich weiterverwendet werden koennen, wurden 1:1 uebernommen:
+Die Umgebung nutzt das Beobachtungs- und Aktionsformat der Isaac-Lab-G1-PickPlace-Umgebungen. So passt sie
+direkt zum GR00T-Observation-Schema, und der ZMQ-Client in `scripts/tools/eval_cubestack_groot.py` braucht
+keine eigene Umrechnung:
 
 - **4 Kameras**: `cam_left_high`, `cam_right_high`, `cam_left_wrist`, `cam_right_wrist`
-  (gleiche Offsets/Konvention wie in der Referenz-Ausladen-Env, da dieselbe G1-Hardware/
-  Kamerabestueckung).
+  (G1-Standard-Offsets, gleiche Hardware/Kamerabestueckung).
+  **Update 2026-12-13:** Kameras, Licht, Materialien und Boden aller Dex3-CubeStack-Envs kommen
+  jetzt aus `g1_dex3_cubestack_visuals.py`. Die Handgelenkskameras sind gegen reale Dex3-Frames
+  kalibriert, der Stereo-Versatz der Kopfkamera ist korrigiert, und die Hände sind schwarz. Damit
+  gelten die Offsets oben nicht mehr, siehe [`camera_calibration.md`](camera_calibration.md).
 - **Action Term**: `G1_UPPER_BODY_IK_ACTION_CFG` (Pink-IK-Loeser, siehe
   `configs/pink_controller_cfg.py`) -- 28-dim rohe Policy-Ausgabe
   (`left_arm`/`right_arm` 6D-Pose + `left_hand`/`right_hand` Fingerziele).
 - **State-Observations**: `robot_joint_pos`, `left_eef_pos/quat`, `right_eef_pos/quat`
   (identische Keys zum GR00T-Observation-Schema).
 
-### Was sich gegenueber der Referenz-Ausladen-Umgebung geaendert hat
+### Szene und Task
 
-- **Objekte**: statt Montagekorb + Inlay jetzt 3 Wuerfel (`cube_red`, `cube_yellow`,
+- **Objekte**: 3 Wuerfel (`cube_red`, `cube_yellow`,
   `cube_green`), 4.5 cm Kantenlaenge, als `RigidObjectCfg`/`CuboidCfg` (kein externes
   USD-Asset noetig, analog zu `unitree_sim_isaaclab/tasks/common_scene/
   base_scene_stack_rgyblock.py`).
@@ -82,18 +83,16 @@ Cube-Stack-Vergleich weiterverwendet werden koennen, wurden 1:1 uebernommen:
   (Dex3/Trihand) hat kein solches Konzept, daher eigene Funktion ohne diesen Check.
 - **Sprachinstruktion**: `TASK_DESCRIPTION` in der neuen Datei
   ("Stack the red cube on the yellow cube, then stack the green cube on top.") --
-  muss beim Eval-Script als `annotation.human.action.task_description` (identischer
-  Language-Key wie beim Referenz-Task, siehe `closed_loop_evaluation_zusammenfassung.md`)
-  uebergeben werden.
+  muss beim Eval-Script als `annotation.human.action.task_description` (Language-Key der
+  LeRobot-Konvertierung) uebergeben werden.
 
 ### Bewusst NICHT uebernommen
 
 - Kontaktsensor-basierte Subtask-Signale (`reach_left/right`, `idle_left/right`) und
-  die zugehoerige Isaac-Lab-Mimic-Konfiguration der Referenz-Ausladen-Env -- fuer eine reine
-  Closed-Loop-Policy-Evaluation (kein Mimic-Annotieren) nicht noetig. Falls spaeter auch
-  fuer Cube Stacking Demonstrationsdaten per Mimic annotiert werden sollen, muesste
-  analog zu `referenz_korb_ausladen_g1_mimic_env_cfg.py` eine eigene Mimic-Env-Klasse mit
-  Subtask-Kontaktsensoren ergaenzt werden.
+  eine Isaac-Lab-Mimic-Konfiguration -- fuer eine reine Closed-Loop-Policy-Evaluation
+  (kein Mimic-Annotieren) nicht noetig. Falls spaeter Demonstrationsdaten per Mimic
+  annotiert werden sollen, muesste eine eigene Mimic-Env-Klasse mit Subtask-Kontaktsensoren
+  ergaenzt werden.
 
 ## Zweite Variante: Parallelgreifer (UniVLA-Test)
 
@@ -209,7 +208,7 @@ Datei angelegt, die dieselbe Dex3-Hand mit direkter Gelenkwinkel-Steuerung kombi
 
 **Gym-Task-ID:** `Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpace`
 
-**Vorabklaerung, Runde 1 (Recherche in `/home/omniverse-2/Unitree_VLA_stack/vla/unifolm-vla/`,
+**Vorabklaerung, Runde 1 (Recherche im UnifoLM-VLA-Upstream-Repo,
 generischer Repo-Code):** ergab zunaechst einen scheinbaren Widerspruch -- der generische
 `g1_stack_block`-Datensatzeintrag in `rlds_dataloader/datasets/rlds/oxe/configs.py` ist auf
 das **`EE_R6_G1`-Pose-Encoding** registriert (23-dim: pro Arm XYZ(3)+6D-Rotation(6)+
@@ -240,7 +239,7 @@ offenbar ein anderes/das Standard-Modality-Preset, nicht diesen Datensatz). Kame
 stimmen 1:1 mit denen dieser Env ueberein, keine Anpassung noetig.
 
 Zusaetzlich bestaetigt durch den bereits vom Nutzer gebauten Inferenz-Client
-(`/home/omniverse-2/unifolm-vla/unifolm-vla/deployment/isaaclab_bridge/vla_dds_client.py`):
+(`Training/UnifoLM-VLA/deployment/isaaclab_bridge/vla_dds_client.py`):
 schreibt das unnormalisierte Modell-Aktions-Array **direkt und ohne jede IK** in
 `ARM_JOINT_TARGET_INDICES = range(15, 29)` (die 14 Arm-Motor-Indizes im 29-DOF
 G1-Motor-Array) der DDS-`MotorCmd`-Struktur -- kein Pink/Pinocchio-Import im gesamten
@@ -308,7 +307,7 @@ ist nicht auf einen `isaaclab_tasks`-Gym-Env wie unseren anwendbar).
 `isaac_dex3_state`, ...) verwendet `vla_dds_client.py` **keine echte DDS-Kommunikation**
 (kein `unitree_sdk2py` `ChannelPublisher`/`Subscriber` im gesamten Skript) -- es ist reines
 `multiprocessing.shared_memory`, also derselbe Grundansatz wie der eingebettete ZMQ-Client
-fuer GR00T (`eval_referenz_korb_ausladen.py`), nur mit SHM statt ZMQ als Transport. Das
+fuer GR00T (`eval_cubestack_groot.py`), nur mit SHM statt ZMQ als Transport. Das
 erlaubt, `vla_dds_client.py` **unveraendert** gegen eine eigene Bruecke laufen zu lassen,
 die statt `sim_main.py` unseren IsaacLab-Env bedient.
 
@@ -362,9 +361,9 @@ kompatibel. Kamera-Encoding ist RAW RGB (kein JPEG/cv2), daher beim Client
 
 **Terminal 2 (Host, `conda activate unifolm-vla`):**
 ```bash
-cd /home/omniverse-2/unifolm-vla/unifolm-vla
+cd <UNIFOLM_VLA_ROOT>   # = Training/UnifoLM-VLA
 python deployment/isaaclab_bridge/vla_dds_client.py \
-    --ckpt_path /home/omniverse-2/UnifoLM-VLA-Base/checkpoints/pytorch_model.pt \
+    --ckpt_path <UNIFOLM_VLA_BASE>/checkpoints/pytorch_model.pt \
     --vlm_pretrained_path unitreerobotics/UnifoLM-VLM-Base \
     --instruction "stack the red cube on the yellow cube, then the green cube on top" \
     --device cuda --camera_color_space rgb \
@@ -427,9 +426,30 @@ Dex3-Hand -- mit den vorliegenden 5 Episoden nicht abschliessend unterscheidbar.
 
 5 Multicam-Grid-Videos (`cam_left_high`/`cam_right_high`/`cam_left_wrist`/`cam_right_wrist`,
 2x2) + Ergebnis-JSON:
-[`../Training/eval_videos_unifolm_vla_real_full_kisski/`](../Training/eval_videos_unifolm_vla_real_full_kisski/).
+[`eval_results/unifolm_vla_real_kisski_v1_baseline/`](../../eval_results/unifolm_vla_real_kisski_v1_baseline/).
 
-## Naechste Schritte
+## Aktueller Stand der Eval-Env `…-CubeStack-JointSpaceV2` (2026-12-13)
+
+Alle aktuellen Closed-Loop-Evals laufen in `fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace_v2.py`.
+Damit sich die Eval-Env so verhält wie die Teleop-Aufnahme, wurde Folgendes angeglichen:
+
+| Größe | vorher | jetzt (= Teleop-Env `1_cube_stack`) |
+|---|---|---|
+| Arm-Aktuatoren (Kp/Kd) | 100 / 0,3 | 750 / 10, Armature 0,01 |
+| Hand-Aktuatoren (Kp/Kd) | 100 / 4,47 | 60 / 4, Armature 0,001 |
+| Solver-Iterationen (Position/Velocity) | 8 / 4 | 8 / 1 |
+| Würfel | 0,1 kg, Reibung 1,0 / 0,8 | 0,05 kg, Reibung 3,0 / 2,5 |
+| Tisch | nahe Kante x = 0,10 | Größe (1,1, 1,4, 0,87), nahe Kante x = 0,20, Platte z = 0,82 |
+
+Die Aktuatoren wählt die Umgebungsvariable `CUBESTACK_ACTUATORS`: `teleop` (Default) oder `soft`
+(alter Stand, mit `GROOT_ARM_DAMPING`/`GROOT_VEL_LIMIT_SCALE` für die früheren Sweeps).
+Implizite Aktuatoren ignorieren `velocity_limit`; wirksam ist nur `velocity_limit_sim`.
+
+Ob die Env lösbar ist, prüft [`replay_demos_in_eval_env.py`](../../Simulation/IsaacLab/scripts/tools/replay_demos_in_eval_env.py).
+Mit kommandierten Handzielen gelingen 10/16 Demos, mit `state[t+1]`-Handzielen 0/16. Details in
+[`../Training/closed_loop_stabilitaet.md`](../Training/closed_loop_stabilitaet.md).
+
+## Naechste Schritte (urspruengliche Planung, historisch; Ergebnisse siehe `../Training/experiments.md`)
 
 1. Einmal headless starten, sowohl fuer
    `Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack` (Dex3) als auch fuer
@@ -439,11 +459,9 @@ Dex3-Hand -- mit den vorliegenden 5 Episoden nicht abschliessend unterscheidbar.
 2. Ggf. Wuerfelpositionen/Reset-Fenster gegen den tatsaechlich erreichbaren
    G1-Arbeitsbereich (fixed base) nachjustieren; bei der Dex1-Variante zusaetzlich die
    Handgelenkkamera-Offsets pruefen.
-3. Demonstrationen aufnehmen (`record_demos.py`, analog zum Referenz-Workflow in
-   `referenz_workflow2_no_camera_teleop_und_stitching.md`), GR00T-Fine-Tuning auf der
+3. Demonstrationen aufnehmen (`record_demos.py`, siehe `1_cube_stack_teleop_env.md`), GR00T-Fine-Tuning auf der
    Dex3-Variante und UniVLA-Fine-Tuning/-Test auf der Dex1-Variante durchfuehren.
-4. Kopie von `eval_referenz_korb_ausladen.py` fuer Cube Stacking anlegen (Task-ID +
-   `TASK_DESCRIPTION` austauschen, Rest des ZMQ-Eval-Protokolls unveraendert), sowohl
-   fuer GR00T- als auch fuer einen UniVLA-Policy-Server.
+4. Eval-Skripte fuer Cube Stacking anlegen -- erledigt: `scripts/tools/eval_cubestack_groot.py`
+   (GR00T, ZMQ) und `scripts/tools/eval_cubestack_unifolm_vla.py` (UnifoLM-VLA, HTTP).
 5. Ergebnisse (Open-/Closed-Loop Success Rate) vergleichend fuer GR00T (Dex3) vs. UniVLA
    (Parallelgreifer) dokumentieren.

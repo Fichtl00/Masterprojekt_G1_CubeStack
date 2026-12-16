@@ -1,0 +1,8 @@
+parameter,physik_A,physik_B,beleg_A,beleg_B
+Würfel Haftreibung (static),3.0,1.0,fixed_base_upper_body_ik_g1_env_cfg_CubeStack_JointSpace_v2.py Z. 168 (CUBE_STATIC_FRICTION),"--diag_cube_friction 1.0 (setzt static und dynamic; eval_cubestack_groot.py Z. 56, cubestack_scripted_expert.py Z. 64, replay_expert_hdf5.py Z. 33)"
+Würfel Gleitreibung (dynamic),2.5,1.0,Env-Cfg v2 Z. 169 (CUBE_DYNAMIC_FRICTION),--diag_cube_friction 1.0
+Finger Haftreibung (static),1.5,1.0,"Env-Cfg v2 Z. 679-687 (EventTerm increase_gripper_friction, static_friction_range)","--diag_finger_friction 1.0 (eval_cubestack_groot.py Z. 58, cubestack_scripted_expert.py Z. 65, replay_expert_hdf5.py Z. 34)"
+Finger Gleitreibung (dynamic),1.2,1.0,Env-Cfg v2 Z. 687 (dynamic_friction_range),--diag_finger_friction 1.0
+Reibungs-Kombination,max,max,"Env-Cfg v2 Z. 434/455/476 (friction_combine_mode='max'); wirksam Finger-Würfel A 3,0/2,5, B 1,0/1,0 laut eval_results/experiments/E1d_contact/README.md Z. 15",wie A
+Würfelmasse [kg],0.05,0.1,Env-Cfg v2 Z. 167 (CUBE_MASS),"--diag_cube_mass 0.1 (eval_cubestack_groot.py Z. 59, cubestack_scripted_expert.py Z. 66, replay_expert_hdf5.py Z. 35)"
+Würfelkante [m],0.04,0.04,Env-Cfg v2 Z. 163 (CUBE_SIZE),unverändert

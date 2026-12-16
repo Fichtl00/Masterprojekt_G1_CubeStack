@@ -1,0 +1,101 @@
+{
+ "model": "<GROOT_OUTPUTS>/cubestack_x1c/cubestack_x1c/checkpoint-60000",
+ "dataset": "<DATA_ROOT>/lerobot_cubestack_x1",
+ "action_horizon": 16,
+ "per_traj": [
+  {
+   "traj": 541,
+   "source": "real",
+   "steps": 1173,
+   "mse_arm": 0.002977508879685505,
+   "mse_hand": 0.055703110914837144,
+   "left_hand_jitter_excess_rad": 0.0032304643619428565,
+   "left_closure_pred_std_resid": 0.08200428864227206,
+   "left_grasp_t_gt_s": 10.666666666666666,
+   "left_grasp_t_pred_s": 10.666666666666666,
+   "left_grasp_timing_err_s": 0.0,
+   "right_hand_jitter_excess_rad": 0.005212181237286468,
+   "right_closure_pred_std_resid": 0.05347520181992585,
+   "right_grasp_t_gt_s": 2.966666666666667,
+   "right_grasp_t_pred_s": 2.6666666666666665,
+   "right_grasp_timing_err_s": -0.3
+  },
+  {
+   "traj": 555,
+   "source": "real",
+   "steps": 973,
+   "mse_arm": 0.0031300736831667507,
+   "mse_hand": 0.010482470293272433,
+   "left_hand_jitter_excess_rad": 0.01783111762458829,
+   "left_closure_pred_std_resid": 0.0980723425633106,
+   "left_grasp_t_gt_s": 3.2333333333333334,
+   "left_grasp_t_pred_s": 2.566666666666667,
+   "left_grasp_timing_err_s": -0.6666666666666666,
+   "right_hand_jitter_excess_rad": 0.01371309022034836,
+   "right_closure_pred_std_resid": 0.07727510689361279,
+   "right_grasp_t_gt_s": 13.333333333333334,
+   "right_grasp_t_pred_s": 13.733333333333333,
+   "right_grasp_timing_err_s": 0.4
+  },
+  {
+   "traj": 565,
+   "source": "real",
+   "steps": 980,
+   "mse_arm": 0.005324284280769566,
+   "mse_hand": 0.004194171947803117,
+   "left_hand_jitter_excess_rad": 0.008048788307781855,
+   "left_closure_pred_std_resid": 0.05673779978321247,
+   "left_grasp_t_gt_s": 2.7666666666666666,
+   "left_grasp_t_pred_s": 2.4,
+   "left_grasp_timing_err_s": -0.36666666666666664,
+   "right_hand_jitter_excess_rad": 0.016385845491406585,
+   "right_closure_pred_std_resid": 0.07600010282057072,
+   "right_grasp_t_gt_s": 12.5,
+   "right_grasp_t_pred_s": 12.6,
+   "right_grasp_timing_err_s": 0.1
+  },
+  {
+   "traj": 575,
+   "source": "real",
+   "steps": 948,
+   "mse_arm": 0.003383960968025115,
+   "mse_hand": 0.00645958789584924,
+   "left_hand_jitter_excess_rad": 0.0036149842389156354,
+   "left_closure_pred_std_resid": 0.05604437888471719,
+   "left_grasp_t_gt_s": 1.0333333333333334,
+   "left_grasp_t_pred_s": 3.033333333333333,
+   "left_grasp_timing_err_s": 2.0,
+   "right_hand_jitter_excess_rad": 0.015558013326398371,
+   "right_closure_pred_std_resid": 0.06797123986133695,
+   "right_grasp_t_gt_s": 12.833333333333334,
+   "right_grasp_t_pred_s": 12.666666666666666,
+   "right_grasp_timing_err_s": -0.16666666666666666
+  },
+  {
+   "traj": 590,
+   "source": "real",
+   "steps": 873,
+   "mse_arm": 0.0022799717666702897,
+   "mse_hand": 0.005188816464184857,
+   "left_hand_jitter_excess_rad": 0.008328287583765656,
+   "left_closure_pred_std_resid": 0.03841415420239803,
+   "left_grasp_t_gt_s": 21.133333333333333,
+   "left_grasp_t_pred_s": 21.0,
+   "left_grasp_timing_err_s": -0.13333333333333333,
+   "right_hand_jitter_excess_rad": 0.021050413691009184,
+   "right_closure_pred_std_resid": 0.10456049043816795,
+   "right_grasp_t_gt_s": 3.066666666666667,
+   "right_grasp_t_pred_s": 2.8666666666666667,
+   "right_grasp_timing_err_s": -0.2
+  }
+ ],
+ "aggregate": {
+  "real": {
+   "mse_arm": 0.003419159915663445,
+   "mse_hand": 0.01640563150318936,
+   "left_hand_jitter_excess_rad": 0.00821072842339886,
+   "right_hand_jitter_excess_rad": 0.014383908793289792,
+   "n": 5
+  }
+ }
+}

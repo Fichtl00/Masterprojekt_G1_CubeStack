@@ -1,0 +1,11 @@
+datensatz,verwendung,episoden,frames,fps,quelle
+G1_Dex3_BlockStacking_Dataset_v21,"Real (Unitree), Quelle aller 50 Real-Episoden",301,281196,30,IsaacLab/Datasets/G1_Dex3_BlockStacking_Dataset_v21/meta/info.json
+lerobot_cubestack_groot_abs,"16 Teleop-Demos (Synth), Sept.",16,5325,50,IsaacLab/Datasets/lerobot_cubestack_groot_abs/meta/info.json
+lerobot_cubestack_groot_cotrain,"16 Synth + 50 Real, Sept.",66,54629,50,IsaacLab/Datasets/lerobot_cubestack_groot_cotrain/meta/info.json
+lerobot_groot_megamix,13 Unitree-Datensätze + 16 Synth,3168,2592840,50,IsaacLab/Datasets/lerobot_groot_megamix/meta/info.json
+lerobot_cubestack_groot_abs_handcmd_30hz,Synth-abs Hand-Kommandos,16,3195,30.0,IsaacLab/Datasets/lerobot_cubestack_groot_abs_handcmd_30hz/meta/info.json
+lerobot_cubestack_groot_cotrain_handcmd_30hz,Co-Training Hand-Kommandos,66,52499,30.0,IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz/meta/info.json
+lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold,Co-Training Hand-Hold,66,52499,30.0,IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold/meta/info.json
+lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold_synthx3,Co-Training Hand-Hold Synth×3 (Synth-Episoden ×3),98,58889,30.0,IsaacLab/Datasets/lerobot_cubestack_groot_cotrain_handcmd_30hz_v2hold_synthx3/meta/info.json
+synth_expert_v1,"Skript-Experte, 541 Episoden (HF Fichtl00/Cube_Stacking_synth_expert_v1)",541,285329,30.0,IsaacLab/Datasets/synth_expert_v1/meta/info.json
+lerobot_cubestack_x1,"Expert-Mix (alle Stufen, inkl. Chunk-40): synth_expert_v1 + 50 Real",591,334633,30.0,IsaacLab/Datasets/lerobot_cubestack_x1/meta/info.json

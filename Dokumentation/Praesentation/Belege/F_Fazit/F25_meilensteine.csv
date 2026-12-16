@@ -1,0 +1,24 @@
+start,ende,phase,meilenstein,quelle
+2026-08-14 00:00,,Daten,Real-Datensatz G1_Dex3_BlockStacking lokal (301 Ep.),IsaacLab/Datasets/G1_Dex3_BlockStacking_Dataset_v21 (Änderungsdatum)
+2026-08-15 18:00,2026-08-15 21:00,Training,UnifoLM nur Action-Head (1× L40S),Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/tensorboard
+2026-08-30 00:00,2026-09-06 00:00,Infrastruktur,"Git-Repo angelegt, KISSKI-Deployment (SIF, SLURM)",git 200be24 … 5b94db1
+2026-09-09 21:00,2026-09-10 07:00,Training,"UnifoLM real (4× A100, KISSKI)",HF Fichtl00/Unifolm-VLA_real tensorboard
+2026-09-13 00:00,,Eval,"Erster Closed-Loop-Lauf, Env-Fehler behoben (Reset-Pose, Offset)",git 8c12797
+2026-09-15 00:00,,Training,GR00T synth/cotrain × abs/rel (4 Läufe),"Groot/outputs/finetune_cubestack_{abs,rel,cotrain_*}.log"
+2026-09-18 11:00,2026-09-18 21:00,Training,UnifoLM mix (4× A100),HF Fichtl00/Unifolm-VLA_mix tensorboard
+2026-10-09 15:00,2026-10-11 05:00,Training,"GR00T Multitask-Megamix 324k (38,2 h)",Groot/outputs/finetune_megamix_full.log
+2026-10-12 00:00,,Eval,"Multitask-Megamix: Open Loop, Sweeps, Gittersuche (0/5)","Groot/outputs/megamix_openloop_eval.png, server_megamix_sweep.log (12.10.)"
+2026-10-16 00:00,,Doku,Doku und Modelle auf GitHub/HF veröffentlicht,"git d259863, 23e7144; Groot/outputs/hf_upload_megamix.log"
+2026-12-04 00:00,,Eval,Eval-Framework mit Metriken (Gruppe 2),"git a49c6b1 (04.12.), Merge 8a3956d (13.12.)"
+2026-12-13 17:00,,Diagnose,"Replay-Test 0/16 → 10/16, Daten korrigiert, Eval-Env angeglichen","eval_results/replay_upper_bound; experiments.md R1–R4, D1"
+2026-12-13 17:30,2026-12-14 03:00,Training,Synth-abs und 3× Co-Training Hand-Kommandos/-Hold (je 0/10),Groot/outputs/finetune_*handcmd*/v2hold*.log; experiments.md
+2026-12-14 04:00,2026-12-15 05:00,Daten,"Skript-Experte: Gates E1–E3, Aufnahme E4 (541 Ep.)","status.md (14.12.), experiments.md E1–E4"
+2026-12-15 05:30,,Daten,"Gate E4 (Nutzerentscheid), synth_expert_v1 auf HF",status.md (15.12. Morgen)
+2026-12-15 08:44,2026-12-15 12:15,Training,"Expert-Mix 30k (3,5 h)",Groot/outputs/finetune_cubestack_x1.log
+2026-12-15 13:00,,Diagnose,Reset-Fehler entdeckt und behoben,Belege/E_LessonsLearned/E21_reset_fehler.md
+2026-12-15 13:46,2026-12-15 20:41,Training,"Expert-Mix bis 90k (+60k, 6,9 h)",$WORK_LOGS/chain_x1c_h40.log
+2026-12-15 22:25,,Eval,"Erfolgskriterium erstmals erfüllt (Expert-Mix 60k, 1/10)",eval_results/experiments/X1c_30000_wide_B/results.json
+2026-12-16 00:07,2026-12-16 03:36,Training,"Expert-Mix Chunk-40 30k (3,5 h): 3/10",$WORK_LOGS/chain_x1c_h40.log; experiments.md X1h40
+2026-12-16 06:07,2026-12-16 13:01,Training,"Expert-Mix bis 150k (+60k, 6,9 h)",$WORK_LOGS/chain_x1c2.log
+2026-12-16 16:15,,Eval,Abgabemodell Expert-Mix 150k: 5/10,eval_results/experiments/X1c2_60000_wide_B/results.json
+2026-12-16 17:33,,geplant,Expert-Mix Chunk-40 bis 90k (läuft),experiments.md X1h40c

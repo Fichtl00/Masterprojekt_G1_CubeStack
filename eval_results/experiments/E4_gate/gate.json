@@ -1,0 +1,1 @@
+{"replay": {"A": [86, 100], "B": [95, 100]}, "closure_frac_ge_0.8": 1.0, "closure_min": 0.855, "episodes": 541, "checks": {"replay_A": false, "replay_B": true, "closure": true, "episodes": true}}

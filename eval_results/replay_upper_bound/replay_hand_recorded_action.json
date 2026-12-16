@@ -1,0 +1,266 @@
+{
+ "task": "Isaac-PickPlace-FixedBaseUpperBodyIK-G1-Abs-CubeStack-JointSpaceV2",
+ "hand_source": "recorded_action",
+ "num_episodes": 16,
+ "num_success": 10,
+ "arm_tracking_mae_rad": 0.003542990642017685,
+ "hand_tracking_mae_rad": 0.0043327746680006385,
+ "episodes": [
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_1",
+   "demo_steps": 418,
+   "steps": 381,
+   "success": true,
+   "arm_tracking_mae_rad": 0.0037075381260365248,
+   "arm_tracking_max_rad": 0.3318819999694824,
+   "hand_tracking_mae_rad": 0.0012740648817270994,
+   "hand_tracking_max_rad": 0.2545938789844513,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1315,
+    "cube_yellow": 0.1321,
+    "cube_green": 0.0702
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_3",
+   "demo_steps": 357,
+   "steps": 330,
+   "success": true,
+   "arm_tracking_mae_rad": 0.0039151813834905624,
+   "arm_tracking_max_rad": 0.27965015172958374,
+   "hand_tracking_mae_rad": 0.0020474831108003855,
+   "hand_tracking_max_rad": 0.2270498275756836,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1303,
+    "cube_yellow": 0.1511,
+    "cube_green": 0.0668
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_4",
+   "demo_steps": 334,
+   "steps": 325,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003767910413444042,
+   "arm_tracking_max_rad": 0.24124015867710114,
+   "hand_tracking_mae_rad": 0.0015488974750041962,
+   "hand_tracking_max_rad": 0.1987999528646469,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1626,
+    "cube_yellow": 0.1362,
+    "cube_green": 0.0585
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_successful_28dim_v2.hdf5",
+   "episode": "demo_6",
+   "demo_steps": 330,
+   "steps": 325,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003426954848691821,
+   "arm_tracking_max_rad": 0.2011195421218872,
+   "hand_tracking_mae_rad": 0.002533935010433197,
+   "hand_tracking_max_rad": 0.19204799830913544,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1291,
+    "cube_yellow": 0.1436,
+    "cube_green": 0.0697
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_0",
+   "demo_steps": 360,
+   "steps": 351,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003488654037937522,
+   "arm_tracking_max_rad": 0.25446441769599915,
+   "hand_tracking_mae_rad": 0.004746518097817898,
+   "hand_tracking_max_rad": 0.20400159060955048,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1375,
+    "cube_yellow": 0.1301,
+    "cube_green": 0.0687
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_1",
+   "demo_steps": 289,
+   "steps": 278,
+   "success": true,
+   "arm_tracking_mae_rad": 0.0040499987080693245,
+   "arm_tracking_max_rad": 0.29506346583366394,
+   "hand_tracking_mae_rad": 0.005044297780841589,
+   "hand_tracking_max_rad": 0.1569962054491043,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1791,
+    "cube_yellow": 0.1533,
+    "cube_green": 0.0639
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_10",
+   "demo_steps": 333,
+   "steps": 383,
+   "success": false,
+   "arm_tracking_mae_rad": 0.003395135048776865,
+   "arm_tracking_max_rad": 0.012154784984886646,
+   "hand_tracking_mae_rad": 0.006287729367613792,
+   "hand_tracking_max_rad": 0.017515158280730247,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0068,
+    "cube_yellow": 0.0528,
+    "cube_green": 0.0916
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_11",
+   "demo_steps": 303,
+   "steps": 353,
+   "success": false,
+   "arm_tracking_mae_rad": 0.003212638897821307,
+   "arm_tracking_max_rad": 0.008152466267347336,
+   "hand_tracking_mae_rad": 0.004350240342319012,
+   "hand_tracking_max_rad": 0.006967267487198114,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0094,
+    "cube_yellow": 0.0624,
+    "cube_green": 0.0419
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_2",
+   "demo_steps": 422,
+   "steps": 472,
+   "success": false,
+   "arm_tracking_mae_rad": 0.002785766962915659,
+   "arm_tracking_max_rad": 0.00733698857948184,
+   "hand_tracking_mae_rad": 0.003899425733834505,
+   "hand_tracking_max_rad": 0.00599641352891922,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0137,
+    "cube_yellow": 0.053,
+    "cube_green": 0.0406
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_3",
+   "demo_steps": 336,
+   "steps": 311,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004051669966429472,
+   "arm_tracking_max_rad": 0.33951535820961,
+   "hand_tracking_mae_rad": 0.0049279313534498215,
+   "hand_tracking_max_rad": 0.26453420519828796,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1743,
+    "cube_yellow": 0.1608,
+    "cube_green": 0.0648
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_4",
+   "demo_steps": 279,
+   "steps": 329,
+   "success": false,
+   "arm_tracking_mae_rad": 0.003032271983101964,
+   "arm_tracking_max_rad": 0.00924163218587637,
+   "hand_tracking_mae_rad": 0.00457728561013937,
+   "hand_tracking_max_rad": 0.009790259413421154,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0086,
+    "cube_yellow": 0.0129,
+    "cube_green": 0.1246
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_5",
+   "demo_steps": 308,
+   "steps": 275,
+   "success": true,
+   "arm_tracking_mae_rad": 0.004102291073650122,
+   "arm_tracking_max_rad": 0.3118002116680145,
+   "hand_tracking_mae_rad": 0.0050525241531431675,
+   "hand_tracking_max_rad": 0.26058152318000793,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1451,
+    "cube_yellow": 0.1719,
+    "cube_green": 0.0646
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_6",
+   "demo_steps": 325,
+   "steps": 375,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0029679429717361927,
+   "arm_tracking_max_rad": 0.006855465937405825,
+   "hand_tracking_mae_rad": 0.006944104563444853,
+   "hand_tracking_max_rad": 0.021632855758070946,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0149,
+    "cube_yellow": 0.0139,
+    "cube_green": 0.0867
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_7",
+   "demo_steps": 311,
+   "steps": 289,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003788140369579196,
+   "arm_tracking_max_rad": 0.28176149725914,
+   "hand_tracking_mae_rad": 0.004756213165819645,
+   "hand_tracking_max_rad": 0.24197599291801453,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1536,
+    "cube_yellow": 0.1839,
+    "cube_green": 0.065
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_8",
+   "demo_steps": 319,
+   "steps": 292,
+   "success": true,
+   "arm_tracking_mae_rad": 0.003964604344218969,
+   "arm_tracking_max_rad": 0.2820304036140442,
+   "hand_tracking_mae_rad": 0.006866022944450378,
+   "hand_tracking_max_rad": 0.28599804639816284,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.1472,
+    "cube_yellow": 0.1393,
+    "cube_green": 0.0792
+   }
+  },
+  {
+   "file": "dataset_g1_1_cube_stack_28dim_v2.hdf5",
+   "episode": "demo_9",
+   "demo_steps": 301,
+   "steps": 351,
+   "success": false,
+   "arm_tracking_mae_rad": 0.0030311511363834143,
+   "arm_tracking_max_rad": 0.007547627203166485,
+   "hand_tracking_mae_rad": 0.004467721097171307,
+   "hand_tracking_max_rad": 0.008966830559074879,
+   "cube_final_pos_err_m": {
+    "cube_red": 0.0323,
+    "cube_yellow": 0.0463,
+    "cube_green": 0.0402
+   }
+  }
+ ]
+}

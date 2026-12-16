@@ -1,0 +1,15 @@
+schritt,default_dauer_s,beschreibung,zeilen_cubestack_scripted_expert_py
+Reset + Würfel-DR,,"Env-Reset, Würfel 'wide', Tempofaktor, 25 Halteschritte",181–187; Env-Cfg v2 Z. 287–331
+Würfel wählen,,"feste Reihenfolge Rot, Gelb, Grün; Ziel Band bzw. oberster Würfel","249, 258–262"
+Arm wählen,,"Tischseite des Würfels (y<0 rechts), Wechsel wenn IK-Fehler > 5 mm und anderer Arm besser",291–299
+Griff wählen,,pad_middle oder pad_index zufällig,256; cubestack_expert_lib.py Z. 26–31
+IK-Plan,,"Zielposen pre/grasp/lift/carry/place, Pinocchio-IK",264–290; lib Z. 64–118
+pre (Anfahren),1.2,"8 cm über Würfel, Hand vorformen","49, 53, 327"
+descend (Absenken),0.6,auf Greifpose,"54, 328"
+close (Greifen),0.5,Hand schließen (Pad-Pinch),"55, 329"
+lift (Heben),0.6,"8 cm anheben, Griffversatz messen","56, 330–339"
+carry (Tragen),1.2,7 cm über Ablageziel (Versatz ausgeglichen),"50, 57, 340–344"
+place (Ablegen),0.7,auf Ablagehöhe + 4 mm,"51, 58, 345"
+release (Loslassen),0.4,Hand öffnen auf Vorform,"59, 346"
+retreat (Zurückziehen),0.5,8 cm hoch; freier Arm fährt in Startpose,"52, 60, 347; 208–215"
+DART-Rauschen,,"glattes Rauschen sigma 0,01 rad auf ausgeführte Armziele, Stützwerte alle 0,5 s, Label = sauberes Ziel","74–78, 216–222"

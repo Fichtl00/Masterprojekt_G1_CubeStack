@@ -1,0 +1,13 @@
+Modell,Lauf_ID,Checkpoint,Schritt_gesamt,Erfolg,Episoden,Quelle
+Expert-Mix 40k,X1c,10000,40000,0,10,eval_results/experiments/X1c_10000_wide_B/results.json
+Expert-Mix 50k,X1c,20000,50000,0,10,eval_results/experiments/X1c_20000_wide_B/results.json
+Expert-Mix 60k,X1c,30000,60000,1,10,eval_results/experiments/X1c_30000_wide_B/results.json
+Expert-Mix 70k,X1c,40000,70000,1,10,eval_results/experiments/X1c_40000_wide_B/results.json
+Expert-Mix 80k,X1c,50000,80000,1,10,eval_results/experiments/X1c_50000_wide_B/results.json
+Expert-Mix 90k,X1c,60000,90000,1,10,eval_results/experiments/X1c_60000_wide_B/results.json
+Expert-Mix 100k,X1c2,10000,100000,0,10,eval_results/experiments/X1c2_10000_wide_B/results.json
+Expert-Mix 110k,X1c2,20000,110000,0,10,eval_results/experiments/X1c2_20000_wide_B/results.json
+Expert-Mix 120k,X1c2,30000,120000,0,10,eval_results/experiments/X1c2_30000_wide_B/results.json
+Expert-Mix 130k,X1c2,40000,130000,1,10,eval_results/experiments/X1c2_40000_wide_B/results.json
+Expert-Mix 140k,X1c2,50000,140000,1,10,eval_results/experiments/X1c2_50000_wide_B/results.json
+Expert-Mix 150k,X1c2,60000,150000,5,10,eval_results/experiments/X1c2_60000_wide_B/results.json

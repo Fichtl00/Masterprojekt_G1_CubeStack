@@ -1,4 +1,4 @@
-# GR00T N1.7 -- Multitask-Finetuning (Megamix) + Closed-Loop-Stabilitaets-Untersuchung
+# GR00T N1.7 -- Multitask-Finetuning (Modell „Multitask-Megamix 324k“) + Closed-Loop-Stabilitaets-Untersuchung
 
 Zweiter GR00T-N1.7-Strang des Projekts (nach den vier CubeStack-only-Checkpoints, siehe
 `groot_vs_unifolm_vla_vergleich.md`): ein grosses Multitask-Finetuning auf allen oeffentlich
@@ -37,7 +37,7 @@ fuer die Details des Hand-Joint-Remaps).
 | G1_Dex3_PickDoll_Dataset | 203 | "Put the doll into the plate." |
 | **Summe** | **3168** | **2.592.840 Frames** |
 
-Konvertierung: `convert_megamix.py` (lerobot>=0.3 native v3.0-Unterstuetzung, Episode-Parquet
+Konvertierung: [`Training/GR00T_Data/convert_megamix.py`](../../Training/GR00T_Data/convert_megamix.py) (lerobot>=0.3 native v3.0-Unterstuetzung, Episode-Parquet
 + Video direkt per-Episode kopiert statt dekodiert, mit Retry/Resume-Logik gegen HF-Rate-Limits
 und transiente Netzwerkfehler). **Wichtig:** `chunks_size=1000` -- bei >1000 Episoden muessen
 Parquet-/Video-Dateien in `chunk-001`, `chunk-002`, ... statt alle in `chunk-000` liegen, sonst

@@ -1,7 +1,7 @@
 # Unifolm-VLA_mix Checkpoint-Vergleich: steps_2000
 
 ## Settings
-- Checkpoint: /home/omniverse-2/Groot/outputs_unifolm_vla/unifolm_vla_mix_checkpoints/steps_2000/checkpoints/steps_2000_pytorch_model.pt
+- Checkpoint: <UNIFOLM_OUTPUTS>/unifolm_vla_mix_checkpoints/steps_2000/checkpoints/steps_2000_pytorch_model.pt
 - unnorm_key: g1_dex3_blockstacking_synth
 - Arm-Actuator Damping: 1.0 (Stiffness fix 100.0)
 - action_horizon: 4

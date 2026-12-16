@@ -6,24 +6,24 @@ Deployt dieses Repo per Apptainer/SIF-Container auf der KISSKI-HPC und startet d
 - `apptainer pull` läuft **auf dem Login-Node** (`glogin-gpu.hpc.gwdg.de`), **nicht** per `srun` auf einem Compute-Node.
 - **`/scratch/` wurde am 2026-03-31 abgeschaltet.** Alle Daten (Datensatz, Checkpoints) gehören auf den **VAST-Projekt-Storage** (`/mnt/vast-kisski/projects/<projekt>/`), nicht auf Scratch.
 - Große Dateien (Datensatz, Checkpoints) laufen für Up-/Download trotzdem über den **Transfer-Node** (`transfer.hpc.gwdg.de`), nicht per `scp`/`rsync` direkt auf den Login-Node.
-- **Geteilter Projekt-Storage mit einer anderen Gruppe** (z.B. `kisski-humrob`): Gruppe 1 (GR00T-Workflow) hat dort schon `data/`, `repo/`, `repo-groot/` liegen. Unsere Daten/Repos landen deshalb bewusst in einem eigenen Unterordner -- `KISSKI_GROUP_SUBDIR` (Default `gruppe2`) unter `KISSKI_PROJECT_DIR` -- statt direkt im gemeinsamen Wurzelverzeichnis.
+- **Geteilter Projekt-Storage mit einer anderen Gruppe** (z.B. `<kisski-projekt>`): Gruppe 1 (GR00T-Workflow) hat dort schon `data/`, `repo/`, `repo-groot/` liegen. Unsere Daten/Repos landen deshalb bewusst in einem eigenen Unterordner -- `KISSKI_GROUP_SUBDIR` (Default `gruppe2`) unter `KISSKI_PROJECT_DIR` -- statt direkt im gemeinsamen Wurzelverzeichnis.
 
-**Status:** Docker-Image baut erfolgreich und wurde lokal verifiziert -- alle Kernpakete importieren fehlerfrei (`torch`, `flash_attn`, `unifolm_vla`, `lerobot`, `tensorflow`, `deepspeed`), inkl. echtem GPU-Zugriff (`docker run --gpus all` erkennt die lokale GPU korrekt über CUDA). Nach Docker Hub gepusht (`fichtlff/unifolm-vla-kisski:latest`). Ein Test-Job (`MAX_STEPS=10`) wurde bereits eingereicht (siehe [Aktueller Stand](#aktueller-stand-laufender-testlauf) unten) -- der eigentliche Trainingslauf ist noch nicht bestätigt erfolgreich. Mechanik (SLURM-Direktiven, Token-Dateien, Apptainer-Bind-Muster) ist aus dem bereits produktiv laufenden GR00T-Workflow eines Kollegen übernommen, aber auf unser eigenes Image + UnifoLM-VLA-Trainingskommando umgeschrieben.
+**Status:** Docker-Image baut erfolgreich und wurde lokal verifiziert -- alle Kernpakete importieren fehlerfrei (`torch`, `flash_attn`, `unifolm_vla`, `lerobot`, `tensorflow`, `deepspeed`), inkl. echtem GPU-Zugriff (`docker run --gpus all` erkennt die lokale GPU korrekt über CUDA). Nach Docker Hub gepusht (`<dockerhub-user>/unifolm-vla-kisski:latest`). Ein Test-Job (`MAX_STEPS=10`) wurde bereits eingereicht (siehe [Aktueller Stand](#aktueller-stand-laufender-testlauf) unten) -- der eigentliche Trainingslauf ist noch nicht bestätigt erfolgreich. Mechanik (SLURM-Direktiven, Token-Dateien, Apptainer-Bind-Muster) ist aus dem bereits produktiv laufenden GR00T-Workflow eines Kollegen übernommen, aber auf unser eigenes Image + UnifoLM-VLA-Trainingskommando umgeschrieben.
 
 ## Aktueller Stand (laufender Testlauf)
 
 Konkretes Setup für diesen Account (Stand 2026-09-06):
-- **KISSKI-Projekt:** `kisski-humrob` (geteilt mit Gruppe 1) -- `KISSKI_PROJECT_DIR=/mnt/vast-kisski/projects/kisski-humrob`
-- **Repo-Checkout auf dem Cluster:** `/user/fabian.fichtl/u29848/.project/dir.project/repo_2/Masterprojekt_G1_CubeStack` (NICHT unter `KISSKI_PROJECT_DIR` -- deshalb `REPO_DIR=...` bei jedem `sbatch` explizit mitgeben)
+- **KISSKI-Projekt:** `<kisski-projekt>` (geteilt mit Gruppe 1) -- `KISSKI_PROJECT_DIR=/mnt/vast-kisski/projects/<kisski-projekt>`
+- **Repo-Checkout auf dem Cluster:** `<hpc-home>/.project/dir.project/repo_2/Masterprojekt_G1_CubeStack` (NICHT unter `KISSKI_PROJECT_DIR` -- deshalb `REPO_DIR=...` bei jedem `sbatch` explizit mitgeben)
 - **Login-Node:** `glogin9`/`glogin10` (mehrere Login-Knoten hinter `glogin-gpu.hpc.gwdg.de`)
-- **Docker Hub Image:** `fichtlff/unifolm-vla-kisski:latest`
+- **Docker Hub Image:** `<dockerhub-user>/unifolm-vla-kisski:latest`
 
 Checkliste, bevor ein Testlauf tatsächlich das Training erreicht:
 
 | # | Voraussetzung | Status (Stand 2026-09-06) | Befehl |
 |---|---|---|---|
 | 1 | `logs/`-Verzeichnis existiert in `Training/Kisski_Submit/` (sonst kann SLURM keine Log-Datei anlegen und der Job stirbt sofort) | zu prüfen | `mkdir -p logs` |
-| 2 | SIF-Image unter `$HOME/images/unifolm-vla-kisski.sif` | **fehlt noch** (`ls` bestätigt: nicht vorhanden) | `module load apptainer && apptainer pull $HOME/images/unifolm-vla-kisski.sif docker://fichtlff/unifolm-vla-kisski:latest` (auf dem Login-Node, ohne `srun`) |
+| 2 | SIF-Image unter `$HOME/images/unifolm-vla-kisski.sif` | **fehlt noch** (`ls` bestätigt: nicht vorhanden) | `module load apptainer && apptainer pull $HOME/images/unifolm-vla-kisski.sif docker://<dockerhub-user>/unifolm-vla-kisski:latest` (auf dem Login-Node, ohne `srun`) |
 | 3 | Datensatz + Basis-VLM unter `$KISSKI_PROJECT_DIR/gruppe2/data/` | **fehlt noch** (`prepare_and_stage_data.sh` noch nicht gelaufen) | `prepare_and_stage_data.sh` von einer Maschine mit Docker + Internet |
 
 Job `15766148` (`MAX_STEPS=10`, `sbatch --export=ALL`) wurde eingereicht, bevor 2 und 3 erledigt waren -- er wird daher voraussichtlich mit einem Fehler zum fehlenden SIF-Image bzw. fehlenden Daten abbrechen, sobald er einen Knoten bekommt. Das ist erwartet und kein neuer Bug; einfach nach Beheben von 1-3 neu einreichen.
@@ -166,7 +166,7 @@ KISSKI_LOGIN_HOST=... KISSKI_PROJECT_DIR=... RUN_ID=g1_dex3_blockstacking_cotrai
 - `docker build` läuft vollständig durch (Dockerfile + `requirements-frozen.txt`), ca. 25-30 Minuten (fast ausschließlich `flash_attn`-Kompilierung).
 - `torch`, `flash_attn`, `unifolm_vla`, `lerobot`, `tensorflow`, `deepspeed` importieren fehlerfrei im gebauten Image.
 - `docker run --gpus all` erkennt die GPU korrekt (`torch.cuda.is_available() == True`, `torch.cuda.get_device_name(0)` liefert die echte Karte).
-- Image erfolgreich zu Docker Hub gepusht (`fichtlff/unifolm-vla-kisski:latest`).
+- Image erfolgreich zu Docker Hub gepusht (`<dockerhub-user>/unifolm-vla-kisski:latest`).
 
 ## Offene Punkte / bekannte Unsicherheiten
 

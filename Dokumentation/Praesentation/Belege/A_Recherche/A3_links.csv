@@ -1,0 +1,24 @@
+abschnitt,name,url,typ,lizenz,lizenz_quelle,im_projekt_genannt_in,http_status,oeffentlich_erreichbar,geprueft_am
+A Recherche,"GR00T N1.5 (Basismodell, nicht genutzt)",https://huggingface.co/nvidia/GR00T-N1.5-3B,HF-Modell,NVIDIA OneWay Noncommercial,Model Card,Auftrag (Vergleich),200,ja,2026-12-16 22:29 CET
+A Recherche,"GR00T N1.6 (Basismodell, nicht genutzt)",https://huggingface.co/nvidia/GR00T-N1.6-3B,HF-Modell,NVIDIA OneWay Noncommercial,Model Card,Auftrag (Vergleich),200,ja,2026-12-16 22:29 CET
+A Recherche,GR00T N1.7 (Basismodell),https://huggingface.co/nvidia/GR00T-N1.7-3B,HF-Modell,NVIDIA Open Model License,HF-API license: other / Model Card,Projektdokumentation.md §2.3,200,ja,2026-12-16 22:29 CET
+A Recherche,Cosmos-Reason2-2B (Backbone N1.7),https://huggingface.co/nvidia/Cosmos-Reason2-2B,HF-Modell,nicht geprüft,–,Model Card GR00T N1.7,200,ja,2026-12-16 22:29 CET
+A Recherche,UnifoLM-VLM-Base (Backbone UnifoLM),https://huggingface.co/unitreerobotics/UnifoLM-VLM-Base,HF-Modell,CC BY-NC-SA 4.0,Model Card,Projektdokumentation.md §6.3,200,ja,2026-12-16 22:29 CET
+A Recherche,"UnifoLM-VLA-Base (G1-Checkpoint, nicht genutzt)",https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base,HF-Modell,CC BY-NC-SA 4.0,Model Card,Projektdokumentation.md §2.3,200,ja,2026-12-16 22:29 CET
+A Recherche,Isaac-GR00T (Code),https://github.com/NVIDIA/Isaac-GR00T,GitHub,Apache-2.0,GitHub-API,"README.md, trainingsmethodik_belege.md [6]",200,ja,2026-12-16 22:29 CET
+A Recherche,unifolm-vla (Code),https://github.com/unitreerobotics/unifolm-vla,GitHub,"BSD-3-Clause (pyproject.toml), keine LICENSE-Datei",GitHub-API license null; lokales pyproject.toml,README.md,200,ja,2026-12-16 22:29 CET
+A Recherche,G1_Dex3_BlockStacking_Dataset (+12 weitere G1_Dex3_*),https://huggingface.co/datasets/unitreerobotics/G1_Dex3_BlockStacking_Dataset,HF-Datensatz,Apache-2.0 (alle 13),HF-API cardData.license je Datensatz,"README.md, groot_n17_megamix_finetuning.md §1",200,ja,2026-12-16 22:29 CET
+B Simulation,Isaac Lab,https://github.com/isaac-sim/IsaacLab,GitHub,BSD-3-Clause (Haupt-LICENSE; GitHub-API: NOASSERTION),raw LICENSE (SPDX-Kopf),README.md,200,ja,2026-12-16 22:29 CET
+B Simulation,"unitree_sim_isaaclab (Referenz-Sim, nicht genutzt)",https://github.com/unitreerobotics/unitree_sim_isaaclab,GitHub,Apache-2.0 (LICENSE-Text; GitHub-API: NOASSERTION),raw LICENSE,groot_vs_unifolm_vla_vergleich.md §0,200,ja,2026-12-16 22:29 CET
+B Simulation,Eigene Teleop-Daten (16 Demos),https://huggingface.co/datasets/Fichtl00/Cube_Stacking_synth,HF-Datensatz (eigen),unknown (Card),HF-API cardData.license,README.md Z. 96,200,ja,2026-12-16 22:29 CET
+B Simulation,Experten-Daten synth_expert_v1 (541 Ep.),https://huggingface.co/datasets/Fichtl00/Cube_Stacking_synth_expert_v1,HF-Datensatz (eigen),keine Lizenz angegeben,HF-API cardData,status.md Z. 12–13,200,ja,2026-12-16 22:29 CET
+C Training,GR00T-N1.7-CubeStack-synth-abs,https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-abs,HF-Modell (eigen),apache-2.0 (Card),HF-API,groot_n17_megamix_finetuning.md,200,ja,2026-12-16 22:29 CET
+C Training,GR00T-N1.7-CubeStack-synth-rel,https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-rel,HF-Modell (eigen),apache-2.0 (Card),HF-API,Projektdokumentation.md §6.3,200,ja,2026-12-16 22:29 CET
+C Training,GR00T-N1.7-CubeStack-cotrain-abs,https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-abs,HF-Modell (eigen),apache-2.0 (Card),HF-API,Projektdokumentation.md §6.3,200,ja,2026-12-16 22:29 CET
+C Training,GR00T-N1.7-CubeStack-cotrain-rel,https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-rel,HF-Modell (eigen),apache-2.0 (Card),HF-API,Projektdokumentation.md §6.3,200,ja,2026-12-16 22:29 CET
+C Training,GR00T-N1.7-CubeStack-megamix,https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-megamix,HF-Modell (eigen),apache-2.0 (Card),HF-API,groot_n17_megamix_finetuning.md Z. 10,200,ja,2026-12-16 22:29 CET
+C Training,Unifolm-VLA_real,https://huggingface.co/Fichtl00/Unifolm-VLA_real,HF-Modell (eigen),"cc (Card, ohne Version)",HF-API,trainingsmethodik_belege.md §4,200,ja,2026-12-16 22:29 CET
+C Training,Unifolm-VLA_mix,https://huggingface.co/Fichtl00/Unifolm-VLA_mix,HF-Modell (eigen),apache-2.0 (Card),HF-API,gesamt_validierung.md Z. 87,200,ja,2026-12-16 22:29 CET
+C Training,NVIDIA GR00T E2E Reference Workflow (Fine-Tune),https://nvidia-isaac.github.io/GR00T-E2E-Reference-Workflow/how-to/fine-tune-gr00t.html,Webseite,nicht geprüft,–,trainingsmethodik_belege.md [5],200,ja,2026-12-16 22:29 CET
+D Evaluation,Eval-Videos (alle Episoden),https://huggingface.co/datasets/Fichtl00/Masterprojekt_G1_CubeStack_Eval_Videos,HF-Datensatz (eigen),keine Lizenz angegeben,HF-API cardData,groot_n17_megamix_finetuning.md Z. 12,200,ja,2026-12-16 22:29 CET
+Global,Projekt-Repo,https://github.com/Fichtl00/Masterprojekt_G1_CubeStack,GitHub (eigen),keine Lizenz angegeben,GitHub-API license null,git remote origin,200,ja,2026-12-16 22:29 CET

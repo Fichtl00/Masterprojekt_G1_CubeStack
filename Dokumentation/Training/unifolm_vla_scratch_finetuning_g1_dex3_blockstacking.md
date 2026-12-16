@@ -3,14 +3,14 @@
 Session-Log zum Vorhaben: UnifoLM-VLA **von Scratch** (kein G1-vortrainierter Checkpoint wie
 `UnifoLM-VLA-Base`/`-Libero`) auf
 [`unitreerobotics/G1_Dex3_BlockStacking_Dataset`](https://huggingface.co/datasets/unitreerobotics/G1_Dex3_BlockStacking_Dataset)
-finetunen, mit TensorBoard-Monitoring analog zu `gr00t_finetuning_anleitung.md`. Stand:
+finetunen, mit TensorBoard-Monitoring wie beim GR00T-Finetuning. Stand:
 **Training abgeschlossen** (Checkpoint `steps_24000` als final akzeptiert, siehe Abschnitt 6).
 
 ---
 
 ## 0. Ausgangslage
 
-- Repo: `/home/omniverse-2/unifolm-vla/unifolm-vla` (NVIDIA/Qwen2.5-VL-basiertes
+- Repo: `Training/UnifoLM-VLA` (lokal `<UNIFOLM_VLA_ROOT>`; NVIDIA/Qwen2.5-VL-basiertes
   UnifoLM-VLA-0, conda-env `unifolm-vla`, CUDA 12.4).
 - Ziel: **von Scratch** heißt hier konkret — als VLM-Backbone dient
   `unitreerobotics/UnifoLM-VLM-Base` (reines Vision-Language-Modell, kein
@@ -221,8 +221,8 @@ in ca. **2.3 Stunden** (viel schneller als zunächst befürchtet, da nur der kle
 trainiert wird).
 
 - **TensorBoard-Server:** `http://<host-ip>:6007` (Port 6007 statt 6006, da dort noch ein alter
-  GR00T-TensorBoard-Prozess lief), Logdir `/home/omniverse-2/Groot/outputs_unifolm_vla`.
-- **Output-Verzeichnis:** `/home/omniverse-2/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/`
+  GR00T-TensorBoard-Prozess lief), Logdir `<UNIFOLM_OUTPUTS>`.
+- **Output-Verzeichnis:** `<UNIFOLM_OUTPUTS>/g1_dex3_blockstacking_scratch/`
 - **Run-Script:** `scripts/run_scripts/run_unifolm_vla_train_g1_dex3.sh`
 
 ---
@@ -273,7 +273,7 @@ war bereits deutlich gesunken) als **finalen Checkpoint** akzeptieren, kein Weit
 
 ### 6.3 Ergebnis
 
-- **Finaler Checkpoint:** `/home/omniverse-2/Groot/outputs_unifolm_vla/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt`
+- **Finaler Checkpoint:** `<UNIFOLM_OUTPUTS>/g1_dex3_blockstacking_scratch/checkpoints/steps_24000_pytorch_model.pt`
 - **Alle Zwischencheckpoints** (2000–22000) sind ebenfalls vorhanden, falls ein früherer Stand
   zum Vergleich (z.B. Overfitting-Check) gebraucht wird.
 - **TensorBoard** (Trainingskurven bis Schritt ~26000, letzter unvollständiger Log-Eintrag
@@ -290,11 +290,11 @@ war bereits deutlich gesunken) als **finalen Checkpoint** akzeptieren, kein Weit
 
 Kein fertiges Open-Loop-Eval-Skript in UnifoLM-VLA vorhanden (nur LIBERO-Sim- und
 Real-Robot-Server-Eval unter `scripts/eval_scripts/`) — analog zu GR00Ts
-`gr00t/eval/open_loop_eval.py` (siehe `referenz_agile_joint_space_finetuning_und_eval.md`) neu
+`gr00t/eval/open_loop_eval.py` neu
 geschrieben: `scripts/tools/open_loop_eval_g1_dex3.py`.
 
 **Vorgehen:** Für 5 Trajektorien (Episoden 0-4, **Teil der 301 Trainings-Episoden, kein
-Hold-out** — gleicher Vorbehalt wie beim Referenz-Vorbild) wird an jedem `stride`-ten Zeitschritt
+Hold-out** — gleicher Vorbehalt wie bei der GR00T-Open-Loop-Eval) wird an jedem `stride`-ten Zeitschritt
 mit den *aufgezeichneten* Kamerabildern + Zustand ein Action-Chunk (16 Schritte) vorhergesagt
 und mit der aufgezeichneten Ground-Truth-Aktion verglichen (MSE/MAE), keine Simulation
 involviert. Nutzt `baseframework.from_pretrained(ckpt_path, vlm_pretrained_path=...)` +
@@ -313,13 +313,13 @@ HDF5-Episoden statt live über die Deployment-Server-API.
 | 4 | 0.0351 | 0.1187 |
 | **Ø** | **0.0440** | **0.1326** |
 
-Vergleichbar mit den GR00T/Referenz-Referenzwerten (MSE ⌀0.035, MAE ⌀0.125, siehe
-`referenz_agile_joint_space_finetuning_und_eval.md` Abschnitt 3) — konsistent niedrige Fehler über
+Vergleichbar mit den Werten eines frueheren GR00T-Joint-Space-Finetunings auf einer
+nicht oeffentlichen Pick-and-Place-Aufgabe (MSE ⌀0.035, MAE ⌀0.125; Quelle nicht im Repo) — konsistent niedrige Fehler über
 alle 5 Trajektorien, kein Ausreißer. Beschriftete Pro-Gelenk-Plots (GT vs. Vorhersage über die
 Zeit, alle 28 Dex3-Gelenke einzeln benannt) unter
 `.../g1_dex3_blockstacking_scratch/eval_open_loop/traj_{0..4}_open_loop.jpeg`.
 
-**Gleicher Vorbehalt wie beim Referenz-Vorbild:** niedriger Open-Loop-Fehler zeigt gutes Fitten der
+**Gleicher Vorbehalt wie bei GR00T:** niedriger Open-Loop-Fehler zeigt gutes Fitten der
 Trainingsdaten, **nicht** Generalisierung — kein Hold-out-Split vorhanden. Für eine echte
 Generalisierungsaussage bräuchte es 3-5 nie trainierte Episoden zum Vergleich.
 
@@ -353,13 +353,13 @@ FastAPI-HTTP-Server wiederverwendet:
 
 - **Server (Host)**: `deployment/model_server/run_real_eval_server.py` — unverändert, nur mit
   unseren Parametern gestartet (`--ckpt_path .../steps_24000_pytorch_model.pt`,
-  `--vlm_pretrained_path /home/omniverse-2/UnifoLM-VLM-Base`,
+  `--vlm_pretrained_path <UNIFOLM_VLM_BASE>`,
   `--unnorm_key g1_dex3_blockstacking`). Antwortet auf `POST /act` mit dem vollen
   16-Schritt-Action-Chunk (nicht nur einem Schritt) — passt exakt zum
   GR00T-Eval-Loop-Muster (Chunk anfordern, `action_horizon` Schritte selbst iterieren).
 - **Eval-Loop (Container)**: neu geschrieben, `scripts/tools/eval_cubestack_unifolm_vla.py`
-  (Vorbild: `eval_referenz_korb_ausladen_agile.py`) — `gym.make(...)`, `env.step()` und
-  HTTP-Client in einem Prozess. Kein Joint-Remapping nötig (anders als bei Referenz): die
+  (Vorbild: das GR00T-Eval-Skript, heute `eval_cubestack_groot.py`) — `gym.make(...)`, `env.step()` und
+  HTTP-Client in einem Prozess. Kein Joint-Remapping nötig (anders als bei GR00T): die
   JointSpace-Env liefert `arm_hand_joint_pos_ordered` (28-dim) und erwartet die Aktion
   bereits exakt in Datensatz-Reihenfolge.
 - **Stolperstein 1**: `--enable_pinocchio`-Flag existierte nur in der Bridge, nicht in einem
@@ -386,10 +386,10 @@ je Episode), RAM stabil (~16GB, kein Wachstum), Server antwortete durchgehend mi
 | 2 | nein | 112 | 12.7s |
 
 0/2 Erfolge bei nur 100 Schritten (≈6 Action-Chunks) für eine 3-Würfel-Stapelaufgabe ist
-für sich genommen nicht überraschend. Alle Artefakte gesichert unter
-`/home/omniverse-2/IsaacLab/eval_videos_unifolm_vla_action_head_only/`
+für sich genommen nicht überraschend. Alle Artefakte liegen unter
+[`eval_results/unifolm_vla_action_head_only/`](../../eval_results/unifolm_vla_action_head_only/)
 (`episode_001_action_head_only_grid.mp4`, `episode_002_action_head_only_grid.mp4`, `eval_results_unifolm_vla_action_head_only.json`,
-`frames_comparison/` — extrahierte Einzelbilder).
+`eval_videos_unifolm_vla_action_head_only/frames_comparison/` — extrahierte Einzelbilder).
 
 ### 8.4 Video-Review: vermutlich massive Sim-Real-Domain-Gap statt Modellfehler
 
@@ -409,6 +409,12 @@ einem echten weißen Tisch, sichtbares Robotergehäuse/Kabel. Die Isaac-Sim-Rend
 unserer Closed-Loop-Eval sehen dagegen stilisiert/kontrastarm aus (grau, kantige
 Low-Poly-Optik, Schachbrett-Boden, andere Materialien/Beleuchtung) — eine **massive visuelle
 Domänen-Lücke**, keine kosmetische Nebensache.
+
+> **Korrektur (2026-12-13):** Die Wrist-Bilder in `frames_comparison/train_ep0_*.jpg` zeigen
+> den **Dex1-Parallelgreifer**, nicht die Dex3-Hand. Als Referenz für die Dex3-Sim taugen sie
+> daher nicht. Die Kamera-Kalibrierung verwendet stattdessen Frames aus
+> `unitreerobotics/G1_Dex3_BlockStacking_Dataset`, siehe
+> [`camera_calibration.md`](../Simulation/camera_calibration.md).
 
 Da der VLM-Backbone (`qwen_vl_interface`) beim Finetuning eingefroren war (Abschnitt 5.2) und
 nie an synthetische Bilder angepasst wurde, sind die visuellen Repräsentationen, die er aus
