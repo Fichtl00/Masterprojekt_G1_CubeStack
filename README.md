@@ -6,7 +6,10 @@ LeRobot-Datensätze und das Finetuning von GR00T N1.7 und UnifoLM-VLA bis zur Op
 
 **Abgabemodell:** **GR00T N1.7 Expert-Mix 150k**: Expert- und Real-Daten, 150.000 Trainingsschritte insgesamt.
 Es schafft **5 von 10** Episoden im Closed Loop (Isaac Lab, Physik B, Würfel-Streuung `wide`, 40 s je Episode).
-Gewichte: [Fichtl00/GR00T-N1.7-CubeStack-X1](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-X1) (Root des Repos).
+
+Gewichte: [Fichtl00/GR00T-N1.7-CubeStack-X1](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-X1) 
+(Bestes Modell bisher).
+
 <a href="eval_results/experiments/X1c2_60000_wide_B/episode_010_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_150k.gif" width="420"></a>
 
 *Expert-Mix 150k, erfolgreiche Episode (17 s, hier 3-fach beschleunigt). Klick öffnet das volle Video.*
