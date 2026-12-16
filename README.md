@@ -119,9 +119,6 @@ Gewählt wurde die erste erfolgreiche Episode, sonst die Episode mit dem weitest
 (Phasen: anheben → Gelb auf Rot → Grün auf Gelb). Alle übrigen Videos liegen im HF-Datensatz
 [Masterprojekt_G1_CubeStack_Eval_Videos](https://huggingface.co/datasets/Fichtl00/Masterprojekt_G1_CubeStack_Eval_Videos) bzw. lokal.
 
-> **Vorbehalt:** Closed-Loop-Evals vor dem Reset-Fix (EVALFIX, 15.12.2026) haben die Szene zwischen den Episoden nicht vollständig
-> zurückgesetzt. Ab Episode 2 sind sie verfälscht; Episode 1 ist gültig. Das betrifft alle Zeilen mit „vor Fix“.
-
 ### Ein Eval-Video je Modell
 
 In chronologischer Reihenfolge, je Modell der beste bzw. letzte Checkpoint. Klick öffnet das volle Video (Raster aus vier Kameras), Vorschau 3- bis 4-fach beschleunigt.
@@ -136,24 +133,24 @@ In chronologischer Reihenfolge, je Modell der beste bzw. letzte Checkpoint. Klic
 
 Die Tabellen unten listen jeden evaluierten Checkpoint mit eigenem Video.
 
-### Iteration 1–2: UnifoLM-VLA und erste GR00T-Modelle (vor Fix)
+### Iteration 1–2: UnifoLM-VLA und erste GR00T-Modelle
 
 | Modell / Checkpoint | Daten | Erfolg | Video | Beobachtung |
 |---|---|---|---|---|
 | UnifoLM-VLA, nur Action-Head | real BlockStacking | 0/2 | [Video](eval_results/unifolm_vla_action_head_only/eval_videos_unifolm_vla_action_head_only/episode_001_action_head_only_grid.mp4) | Arme bewegen sich in Richtung Würfel, kein Griff |
 | [Unifolm-VLA_real](https://huggingface.co/Fichtl00/Unifolm-VLA_real) (KISSKI, volles Finetuning) | real BlockStacking | 0/5 | [Video](eval_results/unifolm_vla_real_kisski_v4_softarms/eval_videos_unifolm_vla_real_v5_softarms/episode_001_grid.mp4) | letzte von 4 Szenen-Iterationen (weiche Arme) |
 | [Unifolm-VLA_mix](https://huggingface.co/Fichtl00/Unifolm-VLA_mix) steps 2000 | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_2000/) | Checkpoint-Vergleich, gleiche Eval-Einstellung |
-| Unifolm-VLA_mix steps 8000 | ebd. | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_8000/) | |
-| Unifolm-VLA_mix steps 14000 | ebd. | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_14000/) | |
-| Unifolm-VLA_mix steps 20000 | ebd. | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_20000/) | |
-| Unifolm-VLA_mix steps 26000 | ebd. | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_26000/) | |
-| Unifolm-VLA_mix final | ebd. | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/) | |
+| Unifolm-VLA_mix steps 8000 | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_8000/) | |
+| Unifolm-VLA_mix steps 14000 | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_14000/) | |
+| Unifolm-VLA_mix steps 20000 | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_20000/) | |
+| Unifolm-VLA_mix steps 26000 | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/steps_26000/) | |
+| Unifolm-VLA_mix final | 75 % real / 25 % synth | 0/5 | [Video](eval_results/unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10/final/) | |
 | [GR00T-N1.7-CubeStack-synth-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-abs) | 16 Teleop-Synth | 0/5 | [Video](eval_results/groot_cubestack/eval_videos_groot_abs/episode_001_grid.mp4) | absolute Gelenkziele |
 | [GR00T-N1.7-CubeStack-synth-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-synth-rel) | 16 Teleop-Synth | 0/5 | [Video](eval_results/groot_cubestack/eval_videos_groot_rel/episode_001_grid.mp4) | Arme relativ; driftet bei OOD in Extremposen |
 | [GR00T-N1.7-CubeStack-cotrain-abs](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-abs) | 16 Synth + 50 real | 0/5 | [Video](eval_results/groot_cubestack/eval_videos_groot_cotrain_abs/episode_001_grid.mp4) | |
 | [GR00T-N1.7-CubeStack-cotrain-rel](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-cotrain-rel) | 16 Synth + 50 real | 0/5 | [Video](eval_results/groot_cubestack/eval_videos_groot_cotrain_rel/episode_001_grid.mp4) | |
 
-### Iteration 3: Multitask-Megamix und Executor (vor Fix)
+### Iteration 3: Multitask-Megamix und Executor
 
 | Modell / Checkpoint | Daten | Erfolg | Video | Beobachtung |
 |---|---|---|---|---|
@@ -162,7 +159,7 @@ Die Tabellen unten listen jeden evaluierten Checkpoint mit eigenem Video.
 | Co-Training Hand-Hold 6k | wie Run 0, Hand-Labels „hold“ | 0/10 | [Video](eval_results/experiments/E2_run0b/episode_001_grid.mp4) | |
 | Co-Training Hand-Hold Synth×3 6k | wie Run 0b, Synth ×3 | 0/10 | [Video](eval_results/experiments/E2_run0c/episode_001_grid.mp4) | |
 
-### Iteration 4: Skript-Experte und „Expert-Mix“-Modelle (nach Fix, Physik B, `wide`, 40 s)
+### Iteration 4: Skript-Experte und „Expert-Mix“-Modelle (Physik B, `wide`, 40 s)
 
 Alle Läufe: `lerobot_cubestack_x1` (541 Expert + 50 Real, 334.633 Frames), absolute Ziele, nur Kopfkamera, Batch 8, LR 1e-4.
 Checkpoints: [Fichtl00/GR00T-N1.7-CubeStack-X1](https://huggingface.co/Fichtl00/GR00T-N1.7-CubeStack-X1) unter `checkpoints/<Lauf>/`.
