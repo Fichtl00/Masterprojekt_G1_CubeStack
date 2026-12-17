@@ -60,6 +60,12 @@ eval_results/**/*.mp4
 !eval_results/experiments/X1h40_10000_wide_B/episode_001_grid.mp4
 !eval_results/experiments/X1h40_20000_wide_B/episode_009_grid.mp4
 !eval_results/experiments/X1h40_30000_wide_B/episode_003_grid.mp4
+!eval_results/experiments/X1h40c_10000_wide_B/episode_002_grid.mp4
+!eval_results/experiments/X1h40c_20000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1h40c_30000_wide_B/episode_001_grid.mp4
+!eval_results/experiments/X1h40c_40000_wide_B/episode_009_grid.mp4
+!eval_results/experiments/X1h40c_50000_wide_B/episode_007_grid.mp4
+!eval_results/experiments/X1h40c_60000_wide_B/episode_004_grid.mp4
 # UnifoLM-VLA
 !eval_results/unifolm_vla_action_head_only/eval_videos_unifolm_vla_action_head_only/episode_001_action_head_only_grid.mp4
 !eval_results/unifolm_vla_real_kisski_v4_softarms/eval_videos_unifolm_vla_real_v5_softarms/episode_001_grid.mp4

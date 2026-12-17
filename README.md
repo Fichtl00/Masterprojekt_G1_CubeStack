@@ -133,6 +133,7 @@ In chronologischer Reihenfolge, je Modell der beste bzw. letzte Checkpoint. Klic
 | <a href="eval_results/groot_cubestack/eval_videos_groot_cotrain_rel/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_cotrain_rel.gif" width="260"></a><br>GR00T cotrain-rel · 0/5 | <a href="eval_results/groot_cubestack/eval_videos_megamix/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_megamix.gif" width="260"></a><br>Multitask-Megamix 324k · 0/5 | <a href="eval_results/experiments/E1_run0/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_cotrain_handcmd.gif" width="260"></a><br>Co-Training Hand-Kommandos · 0/10 |
 | <a href="eval_results/experiments/E2_run0b/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_cotrain_hold.gif" width="260"></a><br>Co-Training Hand-Hold · 0/10 | <a href="eval_results/experiments/E2_run0c/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_cotrain_hold_x3.gif" width="260"></a><br>Co-Training Hand-Hold Synth×3 · 0/10 | <a href="eval_results/experiments/X1_short2_wide_A/episode_001_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_30k.gif" width="260"></a><br>Expert-Mix 30k · 0/3 |
 | <a href="eval_results/experiments/X1c_60000_wide_B/episode_003_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_90k.gif" width="260"></a><br>Expert-Mix 90k · 1/10 (Erfolg) | <a href="eval_results/experiments/X1h40_30000_wide_B/episode_003_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_ch40_30k.gif" width="260"></a><br>Expert-Mix Chunk-40 30k · 3/10 (Erfolg) | <a href="eval_results/experiments/X1c2_60000_wide_B/episode_010_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_150k.gif" width="260"></a><br><b>Expert-Mix 150k (Abgabe) · 5/10 (Erfolg)</b> |
+| <a href="eval_results/experiments/X1h40c_60000_wide_B/episode_004_grid.mp4"><img src="Dokumentation/media/readme/eval_expertmix_ch40_90k.gif" width="260"></a><br>Expert-Mix Chunk-40 90k · 2/10 (Erfolg) | | |
 
 Die Tabellen unten listen jeden evaluierten Checkpoint mit eigenem Video.
 
@@ -185,7 +186,12 @@ Checkpoints: [Fichtl00/GR00T-N1.7-CubeStack-X1](https://huggingface.co/Fichtl00/
 | Expert-Mix Chunk-40 10k | 10k | 0/10 | [Video](eval_results/experiments/X1h40_10000_wide_B/episode_001_grid.mp4) | Action-Chunk 40 statt 16 |
 | Expert-Mix Chunk-40 20k | 20k | 0/10 | [Video](eval_results/experiments/X1h40_20000_wide_B/episode_009_grid.mp4) | Gelb auf Rot |
 | Expert-Mix Chunk-40 30k | 30k | 3/10 | [Video](eval_results/experiments/X1h40_30000_wide_B/episode_003_grid.mp4) | bestes Ergebnis pro Trainingsschritt |
-| Expert-Mix Chunk-40 40k–90k | 40k–90k | läuft | – | Chunk 40 länger trainiert (Ergebnis folgt) |
+| Expert-Mix Chunk-40 40k | 40k | 0/10 | [Video](eval_results/experiments/X1h40c_10000_wide_B/episode_002_grid.mp4) | weitertrainiert ab Chunk-40 30k, neuer Warmup kostet Leistung |
+| Expert-Mix Chunk-40 50k | 50k | 0/10 | [Video](eval_results/experiments/X1h40c_20000_wide_B/episode_001_grid.mp4) |  |
+| Expert-Mix Chunk-40 60k | 60k | 0/10 | [Video](eval_results/experiments/X1h40c_30000_wide_B/episode_001_grid.mp4) | kein Anheben |
+| Expert-Mix Chunk-40 70k | 70k | 1/10 | [Video](eval_results/experiments/X1h40c_40000_wide_B/episode_009_grid.mp4) | Erfolg |
+| Expert-Mix Chunk-40 80k | 80k | 1/10 | [Video](eval_results/experiments/X1h40c_50000_wide_B/episode_007_grid.mp4) | Erfolg |
+| Expert-Mix Chunk-40 90k | 90k | 2/10 | [Video](eval_results/experiments/X1h40c_60000_wide_B/episode_004_grid.mp4) | Erfolg; ruhigste Bewegung, bleibt unter 150k (5/10) |
 
 **Namensschema.** Die Modelle heißen nach Trainingsdaten und Gesamtschritten. Ordner, Logs und `experiments.md` nutzen noch die
 internen Lauf-IDs; die Zuordnung:
@@ -196,7 +202,7 @@ internen Lauf-IDs; die Zuordnung:
 | Expert-Mix 40k–90k | X1c ckpt-10000…60000 | `checkpoints/X1c/checkpoint-*` |
 | Expert-Mix 100k–150k | X1c2 ckpt-10000…60000 | `checkpoints/X1c2/checkpoint-*` (150k = Root) |
 | Expert-Mix Chunk-40 10k–30k | X1h40 ckpt-10000…30000 | `checkpoints/X1h40/checkpoint-*` |
-| Expert-Mix Chunk-40 40k–90k | X1h40c ckpt-10000…60000 | `checkpoints/X1h40c/checkpoint-*` (folgt) |
+| Expert-Mix Chunk-40 40k–90k | X1h40c ckpt-10000…60000 | `checkpoints/X1h40c/checkpoint-*` |
 | Co-Training Hand-Kommandos / Hand-Hold / Hand-Hold Synth×3 | Run 0 / 0b / 0c (T0–T2) | nur lokal |
 | Multitask-Megamix 324k | megamix_full | eigenes Repo `GR00T-N1.7-CubeStack-megamix` |
 

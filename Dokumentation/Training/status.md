@@ -2,6 +2,18 @@
 
 Details und Zahlen pro Experiment: [`experiments.md`](experiments.md).
 
+## 2026-12-17: Expert-Mix Chunk-40 40k–90k (X1h40c) fertig: höchstens 2/10, Abgabemodell bleibt Expert-Mix 150k
+
+- **Ergebnisse** (Closed Loop: Physik B, `wide`, 40 s, je 10 Episoden, h4):
+
+  | Modell (Lauf-ID) | Schritte gesamt | Erfolg | Lift | Gelb auf Rot |
+  |---|---|---|---|---|
+  | Expert-Mix Chunk-40 40k–90k (X1h40c) | 40k–90k | 0, 0, 0, 1, 1, 2 /10 | 6, 3, 0, 5, 7, 7 /10 | 1, 0, 0, 2, 3, 4 /10 |
+
+- **Folgerung:** Wie bei X1c bricht die Leistung nach dem neuen Warmup zunächst ein (0/10 bei 40k–60k gesamt) und erholt sich bis 90k auf 2/10. Das ist schlechter als Chunk-40 30k (3/10) und als Expert-Mix 150k (5/10). Bei n = 10 ist der Unterschied zu 3/10 nicht signifikant. Die Bewegungen sind glatter (Arm-Jerk-Median 343 bei 90k).
+- **Abgabemodell bleibt Expert-Mix 150k (X1c2 ckpt-60000).**
+- Checkpoints 10k–60k (bf16) auf HF unter `Fichtl00/GR00T-N1.7-CubeStack-X1`, `checkpoints/X1h40c/`. Model Card, README und `RUNS_MANIFEST` sind aktualisiert.
+
 ## 2026-12-16 (Nachmittag): Expert-Mix 150k (X1c2 ckpt-60000) bestes Modell (5/10), Expert-Mix Chunk-40 30k (X1h40) 3/10
 
 - **Ergebnisse** (Closed Loop: Physik B, `wide`, 40 s, je 10 Episoden, h4, Reset korrigiert). Werte je Checkpoint aus

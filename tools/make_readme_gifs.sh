@@ -42,4 +42,5 @@ gif eval_expertmix_30k 4 360 "$E/experiments/X1_short2_wide_A/episode_001_grid.m
 gif eval_expertmix_90k 3 360 "$E/experiments/X1c_60000_wide_B/episode_003_grid.mp4"
 gif eval_expertmix_150k 3 360 "$E/experiments/X1c2_60000_wide_B/episode_010_grid.mp4"
 gif eval_expertmix_ch40_30k 3 360 "$E/experiments/X1h40_30000_wide_B/episode_003_grid.mp4"
+gif eval_expertmix_ch40_90k 3 360 "$E/experiments/X1h40c_60000_wide_B/episode_004_grid.mp4"
 du -sh "$OUT"
