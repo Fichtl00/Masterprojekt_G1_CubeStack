@@ -31,6 +31,9 @@ Die Zuordnung Ergebnisordner → Modell (Klarname) → Checkpoint steht in [`../
 | [`pull_eval.sh`](pull_eval.sh) | alle Ordner unter `eval_results/experiments/` ab 15.12. | holt den Eval-Ordner aus dem Container, kodiert Videos nach H.264, kopiert `results.json` und Logs |
 | [`mp_sync.sh`](mp_sync.sh) | alle Evals | spiegelt `Simulation/IsaacLab/{source,scripts,apps}` nach `/workspace/mp` im Container (`FULL=1`: auch Assets) |
 | [`openloop_all.sh`](openloop_all.sh) | `OL_all`: 15 Checkpoints (Expert-Mix, Co-Training, Multitask-Megamix 324k) × 3 Sets | `groot_open_loop_split.py` auf Expert-Trainingsdaten, gesehenen und ungesehenen Realdaten |
+| [`run_stability_sweep.sh`](run_stability_sweep.sh) | Multitask-Megamix 324k: [`validation_v3_stability_sweep`](../groot_cubestack/validation_v3_stability_sweep) | Action-Horizon × Gelenk-Geschwindigkeitsgrenze, `hand_action_multiplier` 1,2 (vor dem Reset-Fix) |
+| [`run_grid_search.sh`](run_grid_search.sh) | Multitask-Megamix 324k: [`validation_v4_grid_search`](../groot_cubestack/validation_v4_grid_search) | 2⁴-Gitter: Arm-Dämpfung × Horizon × Geschwindigkeitsgrenze × Glättung (vor dem Reset-Fix) |
+| [`run_unifolm_mix_checkpoint_sweep.sh`](run_unifolm_mix_checkpoint_sweep.sh) | UnifoLM-VLA mix: [`checkpoint_comparison_d10_h4_v025_s10`](../unifolm_vla_mix/checkpoint_comparison_d10_h4_v025_s10) | 6 Checkpoints bei fester Einstellung; startet den UnifoLM-Server je Checkpoint |
 | [`make_manifest.py`](make_manifest.py) | `RUNS_MANIFEST.csv/.md` | erzeugt das Manifest aus den Ergebnisordnern und der Lauf-Tabelle; nach neuen Evals erneut ausführen |
 
 Policy-Evals vor dem Reset-Fix (15.12.2026) sind ab Episode 2 verfälscht; das Manifest markiert sie mit `pre EVALFIX`.
